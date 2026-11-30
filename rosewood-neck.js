@@ -49,6 +49,8 @@
       ".neck-outer.rw-skinned .nut,",
       ".neck-outer.rw-skinned > .nut,",
       ".neck-outer.rw-skinned .strings-wrap > .nut{visibility:hidden !important;opacity:0 !important;background:none !important;box-shadow:none !important;border:none !important;}",
+      /* playback: the lab's string-vibrate animation still shows on the plucked string */
+      ".neck-outer.rw-skinned .string-row.vibrate .string-line{visibility:visible !important;opacity:.9 !important;}",
       ".neck-outer.rw-skinned .fret-numbers,",
       ".neck-outer.rw-skinned .string-row,",
       ".neck-outer.rw-skinned .strings-wrap{position:relative;z-index:5;background:transparent !important;}",
