@@ -165,7 +165,16 @@ button,select,.file{min-height:36px;touch-action:manipulation}
       document.body.classList.add("phone-collapsed");
       document.body.classList.remove("phone-expanded");
     }
-    try{ window.dispatchEvent(new Event("resize")); }catch(e){}
+    /* v1.93: do not dispatch resize unless the chrome class actually changed.
+       The resize listener called sync(), and sync() dispatched resize — a 50 ms loop
+       that called frameCam() and reset the orbit ~20 times a second. */
+    var changed = document.body.className !== (sync._cls||"");
+    sync._cls = document.body.className;
+    if(changed){
+      sync._busy=1;
+      try{ window.dispatchEvent(new Event("resize")); }catch(e){}
+      sync._busy=0;
+    }
   }
   function hook(){
     var b=document.querySelector(".ml-ctltoggle");
@@ -188,7 +197,7 @@ button,select,.file{min-height:36px;touch-action:manipulation}
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", tick);
   else tick();
   var n=0, iv=setInterval(function(){ tick(); if(++n>40) clearInterval(iv); }, 200);
-  window.addEventListener("resize", function(){ clearTimeout(sync._t); sync._t=setTimeout(sync, 50); });
+  window.addEventListener("resize", function(){ if(sync._busy) return; clearTimeout(sync._t); sync._t=setTimeout(sync, 50); });
   window.addEventListener("orientationchange", function(){ setTimeout(sync, 100); });
   window.LAB3D_PHONE={isPhone:isPhone,sync:sync};
 })();
@@ -2809,8 +2818,8 @@ function mirrorCam(){ S3.cam.updateProjectionMatrix(); if(MIRROR&&window.CAMV!==
 /* where the narrow view centres: between the fretting fingers and the wrist (wrist sits toward the body), clamped to the guitar */
 function narrowX(){ const I=INSTR[INST]; let x; try{ x=padPoint(2).x-4.5; }catch(e){ x=null; } if(!(x>-1e3)) x=CM(I,fretPx(I,5)); const xn=CM(I,fretPx(I,-1.6)), xb=CM(I,fretPx(I,22)); return Math.max(Math.min(x,xn-12),xb+4); }
 function narrowFollow(dt){ if(!window.NARROW||window.CAMV||window.ORBITED||!S3||!TGT||window.FREEZE) return; const want=narrowX(); const hx=window._camHX!=null?_camHX:want; const k=1-Math.exp(-dt*2.5); const nx=hx+(want-hx)*k; if(Math.abs(nx-hx)<1e-4) return; const d=nx-hx; window._camHX=nx; S3.cam.position.x+=d; if(ORB){ ORB.target.x+=d; } S3.cam.lookAt(ORB?ORB.target:new S3.THREE.Vector3(nx,S3.cam.position.y,0)); if(typeof mirrorCam==='function') mirrorCam(); }
-function frameCam(){
-  const I=INSTR[INST], st=$('stage'), r=st.getBoundingClientRect(); S3.renderer.setSize(r.width,r.height,false); S3.cam.aspect=r.width/r.height;
+function frameCam(force){
+  const I=INSTR[INST], st=$('stage'), r=st.getBoundingClientRect(); S3.renderer.setSize(r.width,r.height,false); S3.cam.aspect=r.width/Math.max(1,r.height);
   const xa=CM(I,fretPx(I,-1.6)), xb=CM(I,fretPx(I,LAB3D_FRAME_HI(I.bass?14:17))); const yc=-CM(I,(strY(I,0,I.nut[0][0])+strY(I,I.nut.length-1,I.nut[0][0]))/2);
   const span=Math.abs(xa-xb); S3.cam.fov=22; const dist=(span/2)/Math.tan(S3.cam.fov*Math.PI/360)/S3.cam.aspect*1.04;
   const cx=(xa+xb)/2, cy=yc-3.2;
@@ -2821,7 +2830,10 @@ function frameCam(){
     if(CAMV==='front') { cp=[zx,zy-3,46]; la=[zx,zy,0]; }                 // face-on close-up (audience-mirrored = player tab view)
     if(CAMV==='player'){ cp=[zx,zy+44,24]; la=[zx,zy,0]; }                // over the top of the neck, looking down like the player
     if(CAMV==='side')  { cp=[zx-6,zy-44,6]; la=[zx,zy+1,0]; } }
-  S3.cam.position.set(...cp); S3.cam.up.set(0,1,0); if(window.CAMV==='player') S3.cam.up.set(0,0,1); S3.cam.lookAt(...la); if(ORB){ ORB.target.set(...la); ORB.update(); } window.ORBITED=0; S3.cam.near=0.5; S3.cam.far=dist*8; mirrorCam(); render3d();
+  S3.cam.near=0.5; S3.cam.far=dist*8;
+  const keep=window.ORBITED && force!==true && force!==1;
+  if(keep){ S3.cam.updateProjectionMatrix(); if(ORB) ORB.update(); mirrorCam(); render3d(); return; }
+  S3.cam.position.set(...cp); S3.cam.up.set(0,1,0); if(window.CAMV==='player') S3.cam.up.set(0,0,1); S3.cam.lookAt(...la); if(ORB){ ORB.target.set(...la); ORB.update(); } window.ORBITED=0; mirrorCam(); render3d();
 }
 /* ---- separated-finger hand: capsule segments (phalanges, metacarpals) + palm slab, driven by the rig's joints every frame.
    Built in code (no third-party model, nothing to license); proportions = the rig's own joint lengths (adult hand) x 0.88.
@@ -3418,7 +3430,7 @@ window.verify=(ids)=>{ const I=INSTR[INST], nS=I.nut.length, out=[];
 window.labelNut=()=>{ const I=INSTR[INST], nS=I.nut.length, L=$('tipLbl'); const names=Array.from({length:nS},(_,i)=>NAMES[((opens[nS-1-i]+CAPO)%12+12)%12]+(CAPO?'*':'')); let h='';
   for(let i=0;i<nS;i++){ const p=W(I,I.nut[i][0]-30,I.nut[i][1],strTopZ(nS-1-i)); const [x,y]=project(p); h+=`<b style="left:${x}px;top:${y}px;width:auto;height:auto;padding:1px 5px;border-radius:6px;background:#fff;font-size:11px">${names[i]} · s${nS-i} · ${(I.gauge[i]*10).toFixed(2)}mm</b>`; }
   L.innerHTML=h; window.NOLABEL=1; };
-window.camView=v=>{ window.CAMV=v; frameCam(); };
+window.camView=v=>{ window.CAMV=v; window.ORBITED=0; frameCam(true); };
 /* precompute every pose in small idle chunks so playback never waits on the IK */
 let POSEFILE=null; async function loadPoseFile(){ if(POSEFILE!==null||/nocache/.test(location.search)) return; try{ POSEFILE={}; }catch(_){ POSEFILE={}; } importPoses(POSEFILE); try{ const L=JSON.parse(localStorage.getItem('h3dposes_'+SOLVER_VER)||'null'); if(L) importPoses(L); }catch(_){} POSES={}; }   /* drop per-event poses solved before the file arrived */
 /* idle/stopped: rest in the solved pose of the first fretted event (same rules as playing), never the unposed bind hand */
@@ -3462,7 +3474,7 @@ KL_HANDSTUDIO.make($('stage'),{}).then(S=>{ S3=S; window.S3=S; tpMark('hand-rig'
   if(/[?&]hand=seg/.test(location.search)) buildCaps();   /* default: the Study Lab Techniques hand mesh (skinned WebXR hand), segmented hand only behind ?hand=seg */
   if(window.PR) PR.boot(S).then(()=>{ if(GUIT) PR.upgrade(GUIT,INSTR[INST],INST); if(window.GCTL) GCTL.attach3d(); render3d(); });
   if(window.GCTL){ GCTL.pointer(); GCTL.panel(); }
-  orbitInit(); if(/[?&]debug=1/.test(location.search)) $('dots').style.display=''; $('dots').onclick=()=>toggleDots(); $('resetView').onclick=()=>{ window.CAMV=null; frameCam(); }; buildGuitar(); frameCam(); window.addEventListener('resize',()=>frameCam()); requestAnimationFrame(loop);
+  orbitInit(); if(/[?&]debug=1/.test(location.search)) $('dots').style.display=''; $('dots').onclick=()=>toggleDots(); $('resetView').onclick=()=>{ window.CAMV=null; window.ORBITED=0; frameCam(true); }; buildGuitar(); frameCam(); window.addEventListener('resize',()=>frameCam()); requestAnimationFrame(loop);
   if(RES){ showEvent(CURI||0); warm(); } tpMark('hand-ready'); requestAnimationFrame(()=>tpMark('hand-frame')); window.S3=S; if(window.RH&&!/[?&]rh=0/.test(location.search)) RH.init();
 }).catch(e=>{ console.error('3D boot',e&&e.stack||e); const m=$('stageMsg'); if(m) m.textContent='3D unavailable: '+(e&&e.message||e); });
 
@@ -4319,7 +4331,7 @@ select,button,.file{padding:3px 6px!important;font-size:11px!important}
 #stage{border-radius:0!important;border:none!important;position:relative!important}
 #tabStrip{position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:190px!important;z-index:30!important;overflow:hidden!important;pointer-events:none!important;
   background:linear-gradient(to bottom, rgba(6,5,4,0) 0%, rgba(6,5,4,0) 18%, rgba(6,5,4,0.55) 32%, rgba(6,5,4,0.88) 55%, rgba(6,5,4,0.94) 100%)!important}
-#tabWrap{position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:180px!important;overflow:hidden!important;background:transparent!important}
+#tabWrap{position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:180px!important;overflow:hidden!important;background:transparent!important;pointer-events:none!important}
 @media (max-height:650px){ #tabStrip{height:160px!important} #tabWrap{height:150px!important} }
 @media (max-width:480px){ #tabStrip{height:170px!important} #tabWrap{height:160px!important} }
 `; document.head.appendChild(st); })();
@@ -6433,4 +6445,5 @@ window.HSSTR=(function(){
   setInterval(function(){ if(!document.getElementById('instPills')) build(); }, 1000);   /* the bar is rebuilt after a song/scale hand-off */
 })();
 </script>
+<script src="pwa.js?v=1.93" defer></script>
 </body></html>
