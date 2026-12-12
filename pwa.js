@@ -4,7 +4,7 @@
   "use strict";
   var SITE="https://modelab.app";
   var SHARE_TEXT="Share to 5 of your friends. ModeLab is free. It does not store any of your data or track you. We\u2019re just trying to share the love of music.";
-  var SAY="Add Mode Lab to your Home Screen so your practice stays on this iPad.";
+  var SAY="";
   var standalone=false;
   try{ standalone=(matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true; }catch(e){}
   function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
@@ -116,7 +116,19 @@
   window.addEventListener("appinstalled",function(){ ls("modelab.installed","1"); close(); });
   var ua=navigator.userAgent||"";
   var iOS=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
-  var device=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"iPad":/iPhone|iPod/.test(ua)?"iPhone":"device";
+  var device=(function(){
+    var tp=navigator.maxTouchPoints||0;
+    if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1&&!/iPhone/.test(ua))) return "iPad";
+    if(/iPhone|iPod/.test(ua)) return "iPhone";
+    if(/Android/.test(ua)) return /Mobile/.test(ua)?"Android phone":"tablet";
+    if(/Tablet|Silk|Kindle|PlayBook/.test(ua)) return "tablet";
+    if(/Windows|Macintosh|Linux|CrOS|X11/.test(ua)&&tp<=1) return "computer";
+    if(/Windows|Macintosh|CrOS/.test(ua)) return "computer";
+    return "device";
+  })();
+  var desktopLike=device==="computer";
+  SAY=desktopLike?"Install Mode Lab on this computer so your practice stays here.":"Add Mode Lab to your Home Screen so your practice stays on this "+device+".";
+
   var CSS='\
 #mlx{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);opacity:0;transition:opacity .28s ease;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif}\
 #mlx.in{opacity:1}\
@@ -174,8 +186,8 @@
     var enc=encodeURIComponent, msg=SHARE_TEXT+" "+SITE;
     box=document.createElement("div"); box.id="mlx"; box.setAttribute("role","dialog"); box.setAttribute("aria-modal","true"); box.setAttribute("aria-labelledby","mlxT");
     if(light()) box.classList.add("lt");
-    var install=(standalone||ls("modelab.installed")==="1")?'':'<h2 id="mlxT">Add ModeLab to your Home Screen</h2><p>'+esc(device==="device"?SAY.replace("this iPad","this device"):SAY.replace("this iPad","this "+device))+'</p>'+
-      '<button class="b big" id="mlxAdd" type="button"><svg class="sh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg> Add to Home Screen</button>';
+    var install=(standalone||ls("modelab.installed")==="1")?'':'<h2 id="mlxT">'+(desktopLike?'Install ModeLab on this computer':'Add ModeLab to your Home Screen')+'</h2><p>'+esc(SAY)+'</p>'+
+      '<button class="b big" id="mlxAdd" type="button"><svg class="sh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg> '+(desktopLike?'Install ModeLab':'Add to Home Screen')+'</button>';
     box.innerHTML='<div class="c"><button class="x" type="button" aria-label="Close" id="mlxX">\u2715</button>'+
       '<div class="hd"><img class="ic" src="icon-192.png" alt="" width="64" height="64"><div><div class="wm" aria-label="Mode Lab"><span class="m">MODE</span><span class="l">LAB</span></div>'+
       '<div class="by">'+(daleSrc?'<img src="'+esc(daleSrc).replace(/"/g,"&quot;")+'" alt="Dale Taylor">':'Dale Taylor')+'</div></div></div>'+
