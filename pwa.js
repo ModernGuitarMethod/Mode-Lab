@@ -73,10 +73,18 @@
       "@media (min-width:701px) and (max-width:880px){html body header.suite .rail-right{max-width:none!important;gap:2px!important;column-gap:2px!important}html body header.suite .rail-right .swap{min-width:32px!important;width:32px!important;padding-left:0!important;padding-right:0!important;font-size:.6rem!important}}"+
       "@media (max-width:700px) and (orientation:portrait){#mlNxRow a.swap{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-height:40px!important;min-width:40px!important;padding:0 .6rem!important;font-size:.7rem!important;line-height:1!important}}"+
       "html body header .rail-right a#lessonsSwap{display:none!important}"+
-      "@media (max-width:1199px){html body header .rail-right a.swap.ml-nx{display:none!important}#mlNxRow{display:flex}}"+
+      "html body header .rail-right a.swap.ml-nx{display:none!important}html body #mlNxRow{display:none!important}"+
+      "header .rail-left a#lessonsSwapLeft{margin-left:10px!important}header.suite .rail-left a#lessonsSwapLeft{margin-left:0!important}"+
+      "header .rail-left a#lab3dLeft{display:inline-flex;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-height:40px!important;min-width:40px!important;line-height:1!important;flex:0 0 auto;cursor:pointer;text-decoration:none;margin-left:6px!important}"+
+      "@media (min-width:701px) and (max-width:900px) and (orientation:portrait){header .rail-left{gap:4px!important}header .rail-left .logo-dale-full{max-width:64px!important;height:18px!important}header .rail-left .ml-by{margin-left:-6px!important}header .rail-left a#lessonsSwapLeft{margin-left:6px!important;padding-left:.45rem!important;padding-right:.45rem!important}header.suite .rail-left a#lessonsSwapLeft{margin-left:0!important}header .rail-left a#lab3dLeft{margin-left:4px!important;padding-left:.4rem!important;padding-right:.4rem!important;min-width:36px!important}}"+
+      "@media (min-width:701px) and (max-width:1100px){header .rail-left a#lessonsSwapLeft{margin-left:8px!important}header.suite .rail-left a#lessonsSwapLeft{margin-left:0!important}header .rail-left a#lab3dLeft{margin-left:4px!important}header .rail-left{gap:6px!important}}"+
+      "@media (max-width:700px) and (orientation:portrait){html body header{grid-template-rows:44px 40px 40px!important}header .rail-left a#lessonsSwapLeft,header .rail-left a#lab3dLeft{display:inline-flex!important;grid-row:3!important;justify-self:center!important;align-self:center!important;min-height:36px!important;height:36px!important;margin:0!important;font-size:.7rem!important}"+
+      "header .rail-left a#lessonsSwapLeft{grid-column:1 / 3!important;justify-self:end!important;margin-right:5px!important;padding:0 .8rem!important}"+
+      "header .rail-left a#lab3dLeft{grid-column:3 / -1!important;justify-self:start!important;margin-left:5px!important;padding:0 .8rem!important}}"+
       "header .rail-left a#lessonsSwapLeft{flex:0 0 auto;cursor:pointer;text-decoration:none}"+
       "#lessonsSwapRow{display:none!important}"+
-      "@media (max-width:700px) and (orientation:portrait){header .rail-left a#lessonsSwapLeft{display:none!important}#lessonsSwapRow{display:inline-flex!important}}"+
+      "@media (max-width:700px) and (orientation:portrait){header .rail-left a#lessonsSwapLeft{display:none!important}#lessonsSwapRow{display:inline-flex!important}"+
+      "@media (max-width:700px) and (orientation:portrait){header .rail-left a#lessonsSwapLeft{display:inline-flex!important}}"+
       (rail?"":"#mlNxRow{display:flex!important;margin:4px auto}");
     document.head.appendChild(st);
     var les=document.createElement("a"); les.className="swap ml-nx"; les.id="lessonsSwap"; les.target="_top"; les.textContent="Lessons";
@@ -101,6 +109,15 @@
       if(here==="Lessons"){ ll.className="swap on"; ll.setAttribute("aria-current","page"); }
       ll.addEventListener("click",function(e){ e.preventDefault(); location.href=lessonsUrl(); });
       left.appendChild(ll);
+    }
+    if(left){
+      var d3l=d3.cloneNode(true); d3l.id="lab3dLeft"; d3l.className="swap"+(here==="3D"?" on":"");
+      d3l.addEventListener("click",function(e){
+        if(here==="3D"){ e.preventDefault(); return; }
+        var p=document.getElementById("play3d")||document.getElementById("play3dDock");
+        if(p){ e.preventDefault(); p.click(); }
+      });
+      left.appendChild(d3l);
     }
     if(rail){
       var first=rail.querySelector(".swap");
