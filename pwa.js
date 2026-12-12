@@ -55,7 +55,7 @@
   }
   function navExtra(){
     if(m) ss("ml-last-lab", location.href);          /* 3D Lab's Back button returns here */
-    if(document.getElementById("lessonsSwap")||document.getElementById("lessonsSwapRow")||document.getElementById("mlNxRow")) return;
+    if(document.getElementById("lessonsSwap")||document.getElementById("lessonsSwapLeft")||document.getElementById("lessonsSwapRow")||document.getElementById("mlNxRow")) return;
     var rail=document.querySelector("header .rail-right");
     var header=document.querySelector("header");
     if(!header) return;
@@ -67,7 +67,15 @@
       "header .rail-right .ml-nx.on{background:#e6b422!important;color:#111!important}"+
       "#mlNxRow{display:none;justify-content:center;gap:10px;margin:6px auto 4px;padding:0 10px}"+
       "#mlNxRow a{display:inline-flex;align-items:center;padding:.34rem 1.1rem;border:1px solid #e6b422;border-radius:999px;color:#e6b422;background:rgba(230,180,34,.10);font:800 .78rem/1.1 system-ui,sans-serif;text-decoration:none}"+
+      "#mlNxRow a{min-height:40px;box-sizing:border-box;padding:.4rem 1.2rem;font-size:.85rem}"+
+      "html body header .rail-right a#lessonsSwap{display:none!important}"+
       "@media (max-width:1199px){html body header .rail-right a.swap.ml-nx{display:none!important}#mlNxRow{display:flex}}"+
+      "header .rail-left a#lessonsSwapLeft{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:40px;min-width:44px;box-sizing:border-box;padding:0 1.1rem;margin-left:4px;border:1px solid #e6b422;border-radius:999px;color:#e6b422;background:rgba(230,180,34,.10);font:800 .85rem/1 system-ui,-apple-system,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}"+
+      "header .rail-left a#lessonsSwapLeft.on{background:#e6b422;color:#111}"+
+      "@media (max-width:1000px){header .rail-left a#lessonsSwapLeft{padding:0 .8rem;margin-left:0;font-size:.8rem}header .rail-left{gap:8px!important}}"+
+      "@media (min-width:701px) and (max-width:1000px){html body header .rail-right{gap:4px!important}html body header .rail-center .ml-title{font-size:1.5rem!important}html body header.suite{grid-template-columns:auto minmax(0,1fr) auto!important;column-gap:8px!important}html body header.suite .rail-center{justify-content:center}html body header.suite .rail-center .ml-title{font-size:1.35rem!important;white-space:nowrap}}"+
+      "#lessonsSwapRow{display:none!important}"+
+      "@media (max-width:700px) and (orientation:portrait){header .rail-left a#lessonsSwapLeft{display:none!important}#lessonsSwapRow{display:inline-flex!important}}"+
       (rail?"":"#mlNxRow{display:flex!important;margin:4px auto}");
     document.head.appendChild(st);
     var les=document.createElement("a"); les.className="swap ml-nx"; les.id="lessonsSwap"; les.target="_top"; les.textContent="Lessons";
@@ -86,6 +94,13 @@
       var p=document.getElementById("play3d")||document.getElementById("play3dDock");
       if(p){ e.preventDefault(); p.click(); }
     });
+    var left=document.querySelector("header .rail-left");
+    if(left){
+      var ll=document.createElement("a"); ll.id="lessonsSwapLeft"; ll.target="_top"; ll.textContent="Lessons"; ll.href=lessonsUrl();
+      if(here==="Lessons"){ ll.className="on"; ll.setAttribute("aria-current","page"); }
+      ll.addEventListener("click",function(e){ e.preventDefault(); location.href=lessonsUrl(); });
+      left.appendChild(ll);
+    }
     if(rail){
       var first=rail.querySelector(".swap");
       rail.insertBefore(les, first);
