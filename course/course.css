@@ -2,8 +2,8 @@
 :root{--ui:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
 :root[data-theme="dark"],:root:not([data-theme]){--bg:#0b0b0b;--panel:#141414;--panel-2:#111;--line:#2a2a2a;--line-2:#3a3a3a;--ink:#f2f2f2;--ink-dim:#b4b4b4;--label:#9a9a9a;--gold:#e0b13a;--gold-soft:rgba(224,177,58,.12);--good:#46c25a}
 :root[data-theme="light"]{--bg:#f4f1ea;--panel:#fff;--panel-2:#f7f3ea;--line:#ddd4c3;--line-2:#cfc4ae;--ink:#191714;--ink-dim:#5f584d;--label:#7a7264;--gold:#b8891f;--gold-soft:rgba(184,137,31,.12);--good:#2f8f3f}
-:root{--k-check:#38bdf8;--k-skill:#e0b13a;--k-song:#22c55e;--k-create:#c084fc;--k-homework:#2dd4bf;--k-prove:#fb923c;--k-why:#e0b13a}
-:root[data-theme="light"]{--k-check:#0369a1;--k-skill:#a16207;--k-song:#15803d;--k-create:#7e22ce;--k-homework:#0f766e;--k-prove:#c2410c;--k-why:#a16207}
+:root{--k-check:#38bdf8;--k-skill:#e0b13a;--k-song:#22c55e;--k-create:#c084fc;--k-practice:#2dd4bf;--k-prove:#fb923c;--k-why:#e0b13a}
+:root[data-theme="light"]{--k-check:#0369a1;--k-skill:#a16207;--k-song:#15803d;--k-create:#7e22ce;--k-practice:#0f766e;--k-prove:#c2410c;--k-why:#a16207}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -70,7 +70,7 @@ dl.wl dd{margin:0;color:var(--ink-dim)}
 .sec{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;margin:0 0 16px;border-top:4px solid var(--kc,var(--gold));scroll-margin-top:16px;transition:box-shadow .2s}
 .sec.narr{box-shadow:0 0 0 2px var(--kc,var(--gold))}
 .why.narr{box-shadow:0 0 0 2px var(--k-why)}
-.sec[data-k="check"]{--kc:var(--k-check)}.sec[data-k="skill"]{--kc:var(--k-skill)}.sec[data-k="song"]{--kc:var(--k-song)}.sec[data-k="create"]{--kc:var(--k-create)}.sec[data-k="homework"]{--kc:var(--k-homework)}.sec[data-k="prove"]{--kc:var(--k-prove)}
+.sec[data-k="check"]{--kc:var(--k-check)}.sec[data-k="skill"]{--kc:var(--k-skill)}.sec[data-k="song"]{--kc:var(--k-song)}.sec[data-k="create"]{--kc:var(--k-create)}.sec[data-k="practice"]{--kc:var(--k-practice)}.sec[data-k="prove"]{--kc:var(--k-prove)}
 .sec .tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--kc)}
 .sec .tag .time{letter-spacing:0;text-transform:none;font-weight:700;color:var(--ink-dim);font-size:13px}
 .sec h2{font-size:21px;margin:4px 0 10px}
@@ -91,21 +91,21 @@ ol.steps>li.narr{outline:2px solid var(--kc,var(--gold));outline-offset:1px}
 .fixes{list-style:none;padding:0;margin:6px 0 0}
 .fixes li{padding:10px 12px;border-radius:10px;background:var(--panel-2);margin:0 0 6px;font-size:15.5px}
 .note{font-size:15px;color:var(--ink-dim)}
-/* homework */
+/* practice and study */
 .hwdays{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
-.day{width:48px;height:48px;border-radius:50%;border:1.6px solid var(--k-homework);background:transparent;color:var(--k-homework);font-weight:900;cursor:pointer}
-.day.on{background:var(--k-homework);color:#062a26}
+.day{width:48px;height:48px;border-radius:50%;border:1.6px solid var(--k-practice);background:transparent;color:var(--k-practice);font-weight:900;cursor:pointer}
+.day.on{background:var(--k-practice);color:#062a26}
 .hwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .hw{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel-2);display:flex;flex-direction:column;gap:6px}
 .hw .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .hw .part{font-weight:900}
-.hw .min{font-weight:800;color:var(--k-homework);white-space:nowrap}
+.hw .min{font-weight:800;color:var(--k-practice);white-space:nowrap}
 .hw .what{margin:0}
 .hw .done{font-size:14.5px;margin:0}
-.hw .done b{color:var(--k-homework)}
+.hw .done b{color:var(--k-practice)}
 .hw details summary{min-height:36px;font-size:14px}
 .hw details p{font-size:14.5px;color:var(--ink-dim);margin:0}
-.bring{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px dashed var(--k-homework)}
+.bring{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px dashed var(--k-practice)}
 /* prove it */
 .items{display:grid;gap:12px}
 .item{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel-2)}

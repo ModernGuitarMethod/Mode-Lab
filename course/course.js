@@ -1,4 +1,4 @@
-/* Mode Lab Lessons: four-year weekly course (Year > Week browser, narration player, homework,
+/* Mode Lab Lessons: four-year weekly course (Year > Week browser, narration player, practice and study cards,
    Prove it tracker, results record and year certificates). Progress stays in this browser (localStorage). */
 (function(){
 "use strict";
@@ -71,7 +71,7 @@ function renderHome(ySel){
   var y=ySel||(Ycur?Ycur.year:1); var Y=IDX.years[y-1]||IDX.years[0];
   var curT=cur?(function(){ var t=""; IDX.years.forEach(function(Yy){ Yy.weeks.forEach(function(w){ if(w.w===cur) t=w.title; }); }); return t; })():"";
   var h='<section class="hero"><div class="intro"><div class="kicker">Lessons</div><h1>Your four-year guitar course</h1>'+
-    '<p>Two hundred weekly lessons, about 20 to 30 minutes each: a quick check-in, one new skill, then the song you are learning. Each week ends with homework and a short Prove it check.</p>'+
+    '<p>Two hundred weekly lessons, about 20 to 30 minutes each: a quick check-in, one new skill, then the song you are learning. Each week ends with practice and study for the days ahead and a short Prove it check.</p>'+
     '<p>Every week is open. Start at week 1, or jump to whatever you need.</p></div>'+
     '<div class="card resume">'+(cur?'<div class="kicker">Pick up where you left off</div><h2>Week '+cur+': '+esc(curT)+'</h2>':'<div class="kicker">Start here</div><h2>Week 1: '+esc(IDX.years[0].weeks[0].title)+'</h2>')+
     '<div class="row"><a class="btn fill" href="?w='+(cur||1)+'" data-go="w='+(cur||1)+'">'+(cur?'Continue week '+cur:'Start week 1')+'</a>'+
@@ -95,12 +95,12 @@ function renderHome(ySel){
 }
 function VER(){ return (D.querySelector('header .rail-right a[href*="Mode-Lab-v"]')||{getAttribute:function(){return "Mode-Lab-v1.93.html";}}).getAttribute("href").replace(/^.*-v([\d.]+)\.html.*$/,"$1"); }
 /* ---------- week ---------- */
-var KLABEL={check:"Check-in",skill:"New skill",song:"Song study",create:"Create",homework:"Homework",prove:"Prove it"};
+var KLABEL={check:"Check-in",skill:"New skill",song:"Song study",create:"Create",practice:"Practice and study",prove:"Prove it"};
 function blocksHTML(bl){ return (bl||[]).map(function(b){
   if(b[0]==="p") return "<p>"+b[1]+"</p>";
   if(b[0]==="code") return "<pre>"+esc(b[1])+"</pre>";
   if(b[0]==="ul") return "<ul>"+b[1].map(function(x){ return "<li>"+x+"</li>"; }).join("")+"</ul>";
-  if(b[0]==="ol") return "<ol>"+b[1].map(function(x){ return "<li>"+x+"</li>"; }).join("")+"</ol>";
+  if(b[0]==="ol") return "<ol>"+(b[2]||b[1]).map(function(x){ return "<li>"+x+"</li>"; }).join("")+"</ol>";
   if(b[0]==="quote") return '<p class="note">'+b[1]+"</p>";
   if(b[0]==="table") return '<div style="overflow-x:auto"><table class="rtable">'+b[1].map(function(r,i){ return "<tr>"+r.map(function(c){ return (i?"<td>":"<th>")+c+(i?"</td>":"</th>"); }).join("")+"</tr>"; }).join("")+"</table></div>";
   return ""; }).join(""); }
@@ -122,7 +122,7 @@ function taskHTML(s){
 }
 function hwHTML(s, w){
   var days=S.hw[w]||[], n=days.filter(Boolean).length;
-  var h='<section class="sec" data-k="homework" id="sec-homework"><div class="tag">Homework</div><h2>'+(s.sub||"This week")+'</h2>';
+  var h='<section class="sec" data-k="practice" id="sec-practice"><div class="tag">Practice and study</div><h2>'+(s.sub||"This week")+'</h2>';
   if(s.why) h+='<p><span class="lbl">Why this order: </span>'+s.why+'</p>';
   h+='<div class="hwdays" role="group" aria-label="Practice days"><b style="margin-right:4px">Practice days</b>';
   for(var i=0;i<5;i++) h+='<button type="button" class="day'+(days[i]?' on':'')+'" data-day="'+i+'" aria-pressed="'+!!days[i]+'" aria-label="Day '+(i+1)+'">'+(i+1)+'</button>';
@@ -161,14 +161,14 @@ function renderWeek(w, fresh, keepY){
       (prev?'<a class="btn sm" href="?w='+prev+'" data-go="w='+prev+'">Week '+prev+'</a>':'')+(next?'<a class="btn sm" href="?w='+next+'" data-go="w='+next+'">Week '+next+' &#8594;</a>':'')+'</nav>';
     h+='<div class="whead"><div class="kicker">Year '+Y.year+' · Week '+w+' of 200</div><h1>'+W0.title+'</h1>'+(W0.meta?'<p class="meta">'+W0.meta+'</p>':'')+'</div>';
     h+='<div class="wactions"><button type="button" class="btn fill" id="narStart">&#9654; Start the lesson with narration</button>'+
-      '<a class="btn" href="#sec-prove" data-jump="sec-prove">Prove it</a><a class="btn" href="#sec-homework" data-jump="sec-homework">Homework</a></div>';
+      '<a class="btn" href="#sec-prove" data-jump="sec-prove">Prove it</a><a class="btn" href="#sec-practice" data-jump="sec-practice">Practice and study</a></div>';
     var pos=(S.pos||{})[w]; if(pos && pos!=="why" && $("sec-"+pos)===null) {}
     if(pos && pos!=="why") h+='<div class="pickup"><button type="button" class="btn sm" data-jump="sec-'+esc(pos)+'">Pick up where you left off: '+esc(KLABEL[pos]||pos)+'</button></div>';
     if(W0.why) h+='<div class="why" id="sec-why"><b class="l">Why this week matters</b><p>'+W0.why+'</p></div>';
     if(W0.pre) h+=blocksHTML(W0.pre);
     if(W0.words&&W0.words.length) h+='<details class="words"><summary>New words this week ('+W0.words.length+')</summary><dl class="wl">'+W0.words.map(function(x){ return "<dt>"+x[0]+"</dt><dd>"+x[1]+"</dd>"; }).join("")+'</dl></details>';
     W0.sections.forEach(function(s){
-      if(s.kind==="homework") h+=hwHTML(s,w); else if(s.kind==="prove") h+=proveHTML(s); else h+=taskHTML(s);
+      if(s.kind==="practice") h+=hwHTML(s,w); else if(s.kind==="prove") h+=proveHTML(s); else h+=taskHTML(s);
     });
     if(W0.hard||W0.easy) h+='<div class="hardeasy">'+(W0.hard?'<div class="card"><p><span class="lbl" style="color:var(--k-check)">If this week felt hard: </span>'+W0.hard+'</p></div>':'')+(W0.easy?'<div class="card"><p><span class="lbl" style="color:var(--k-song)">If it felt easy: </span>'+W0.easy+'</p></div>':'')+'</div>';
     h+='<div class="wfoot"><button type="button" class="btn'+(S.done[w]?' fill':'')+'" id="wDone" aria-pressed="'+!!S.done[w]+'">'+(S.done[w]?'&#10003; Week done':'Mark this week done')+'</button>'+
@@ -257,7 +257,7 @@ function narSay(){
   var it=NQ[NI]; if(!it){ narFinish(); return; }
   narGen++; var gen=narGen; helpCue=null;
   NST="speaking"; $("narText").textContent=it.t; $("narCount").textContent=(NI+1)+" of "+NQ.length;
-  $("narWhere").textContent=({why:"Why this week matters",check:"Check-in",skill:"New skill",song:"Song study",create:"Create",prove:"Prove it",homework:"Homework and wrap-up"})[it.sec]||"Lesson";
+  $("narWhere").textContent=({why:"Why this week matters",check:"Check-in",skill:"New skill",song:"Song study",create:"Create",prove:"Prove it",practice:"Practice and study"})[it.sec]||"Lesson";
   $("narProg").style.width=Math.round(100*(NI+1)/NQ.length)+"%";
   narHighlight(it); narButtons();
   var N=narr();
@@ -283,7 +283,7 @@ function narHelp(){
   var N=narr(); if(N&&N.hasTTS&&voiceOn()) N.speak(t);
 }
 function narStop(quiet){ narGen++; if(NAR) NAR.stop(); talking=false; NST="idle"; NQ=[]; NI=0; var n=$("nar"); if(n) n.hidden=true; D.body.classList.remove("nar-on"); [].forEach.call(D.querySelectorAll(".narr"),function(x){ x.classList.remove("narr"); }); }
-function narFinish(){ NST="idle"; narStop(); toast("That's the lesson. Your homework is below."); var h=$("sec-homework"); if(h) h.scrollIntoView({behavior:"smooth",block:"start"}); }
+function narFinish(){ NST="idle"; narStop(); toast("That's the lesson. Your practice and study is below."); var h=$("sec-practice"); if(h) h.scrollIntoView({behavior:"smooth",block:"start"}); }
 function narButtons(){
   var r=$("narReady"), p=$("narPlay"), hp=$("narHelp"), it=NQ[NI]||{}, v=$("narVoice");
   r.classList.toggle("wait",NST==="waiting");
