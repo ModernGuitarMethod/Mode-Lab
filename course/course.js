@@ -251,6 +251,22 @@ function importJSON(e){ var f=e.target.files&&e.target.files[0]; if(!f) return; 
 /* ---------- narration player: reads the week like a teacher, pausing at each [wait] until Ready ---------- */
 var NAR=null, NQ=[], NI=0, NST="idle", NW=0, talking=false, spokeAt=0, helpCue=null, narGen=0;
 function narr(){ if(NAR||!W.MLNarrator) return NAR; NAR=W.MLNarrator.create({ talking:function(on){ var was=talking; talking=!!on; if(was&&!on) narSpoken(); }, isTalking:function(){ return talking; } }); return NAR; }
+/* Week 1 welcome: the teacher is named for the chosen narrator. Female narrator (the default) = Brie, male narrator = Dale.
+   The choice is the same kl-instructor setting Study Lab uses. */
+function teacherGender(){ try{ var s=localStorage.getItem("kl-instructor"); if(s==="f"||s==="m") return s; }catch(e){} return "f"; }
+function teacherName(){ return teacherGender()==="m"?"Dale":"Brie"; }
+function withTeacher(t){ return NW===1 && typeof t==="string" ? t.replace(/\bmy name is (Brie|Dale)\b/, "my name is "+teacherName()) : t; }
+function teacherSync(){ var g=teacherGender(); ["f","m"].forEach(function(x){ var b=$("narT_"+x); if(b) b.setAttribute("aria-pressed", x===g?"true":"false"); }); }
+function teacherSet(g){
+  if(g===teacherGender()) return;
+  try{ localStorage.setItem("kl-instructor",g); }catch(e){}
+  teacherSync();
+  if(NST!=="idle" && NQ[NI]){
+    var was=NST; if(NAR) NAR.stop(); talking=false;
+    if(was==="paused"){ $("narText").textContent=withTeacher(NQ[NI].t); return; }
+    narSay();
+  }
+}
 function voiceOn(){ try{ return localStorage.getItem("anat-voice")!=="off"; }catch(e){ return true; } }
 function narPrefetch(w){ narrData(w).catch(function(){}); }
 function narBuild(cues){
@@ -262,12 +278,12 @@ function narStart(w){
 function narSay(){
   var it=NQ[NI]; if(!it){ narFinish(); return; }
   narGen++; var gen=narGen; helpCue=null;
-  NST="speaking"; $("narText").textContent=it.t; $("narCount").textContent=(NI+1)+" of "+NQ.length;
+  NST="speaking"; $("narText").textContent=withTeacher(it.t); teacherSync(); $("narCount").textContent=(NI+1)+" of "+NQ.length;
   $("narWhere").textContent=({why:"Why this week matters",check:"Check-in",skill:"New skill",song:"Song study",create:"Create",prove:"Prove it",practice:"Practice and study"})[it.sec]||"Lesson";
   $("narProg").style.width=Math.round(100*(NI+1)/NQ.length)+"%";
   narHighlight(it); narButtons();
   var N=narr();
-  if(N && N.hasTTS && voiceOn()){ spokeAt=Date.now(); talking=false; N.speak(it.t); if(!talking){ /* the engine did not start (no voices yet): fall back to reading */ setTimeout(function(){ if(gen===narGen && NST==="speaking" && !talking) narSpoken(); },1200); } }
+  if(N && N.hasTTS && voiceOn()){ spokeAt=Date.now(); talking=false; N.speak(withTeacher(it.t)); if(!talking){ /* the engine did not start (no voices yet): fall back to reading */ setTimeout(function(){ if(gen===narGen && NST==="speaking" && !talking) narSpoken(); },1200); } }
   else { narSpoken(true); }
 }
 function narSpoken(silent){
@@ -314,6 +330,8 @@ $("narBack").addEventListener("click",narBack);
 $("narPlay").addEventListener("click",narPause);
 $("narHelp").addEventListener("click",narHelp);
 $("narClose").addEventListener("click",function(){ narStop(); });
+["f","m"].forEach(function(x){ var b=$("narT_"+x); if(b) b.addEventListener("click",function(){ teacherSet(x); }); });
+W.addEventListener("storage",function(e){ if(e.key==="kl-instructor"){ teacherSync(); if(NST!=="idle"&&NQ[NI]) $("narText").textContent=withTeacher(NQ[NI].t); } });
 $("narVoice").addEventListener("click",function(){ var on=!voiceOn(); try{ localStorage.setItem("anat-voice",on?"on":"off"); }catch(e){} if(!on){ if(NAR) NAR.stop(); talking=false; if(NST==="speaking"){ NST="waiting"; } } narButtons(); });
 /* header: theme toggle and light/dark logos, like the labs */
 (function(){ var root=D.documentElement, t=$("theme");
