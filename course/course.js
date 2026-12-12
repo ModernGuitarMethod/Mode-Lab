@@ -10,7 +10,7 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ ret
 function strip(h){ var d=D.createElement("div"); d.innerHTML=h||""; return (d.textContent||"").trim(); }
 /* ---------- state ---------- */
 function load(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||"null"); if(o&&o.v===1) return o; }catch(e){} return {v:1,cur:0,seen:{},done:{},items:{},hw:{},name:"",pos:{}}; }
-var S=load();
+var S=load(); if(!Array.isArray(S.styles)) S.styles=[];
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 function today(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function niceDate(iso){ if(!iso) return ""; var p=iso.split("-"); var M=["January","February","March","April","May","June","July","August","September","October","November","December"]; return (+p[2])+" "+M[(+p[1])-1]+" "+p[0]; }
@@ -104,8 +104,8 @@ function blocksHTML(bl){ return (bl||[]).map(function(b){
   if(b[0]==="quote") return '<p class="note">'+b[1]+"</p>";
   if(b[0]==="table") return '<div style="overflow-x:auto"><table class="rtable">'+b[1].map(function(r,i){ return "<tr>"+r.map(function(c){ return (i?"<td>":"<th>")+c+(i?"</td>":"</th>"); }).join("")+"</tr>"; }).join("")+"</table></div>";
   return ""; }).join(""); }
-function linksHTML(ls){ if(!ls||!ls.length) return ""; return '<div class="go">'+ls.map(function(l){ return '<a href="'+esc(l.href)+'" target="_top">'+esc(l.label)+'</a>'; }).join("")+'</div>'; }
-function stepsHTML(st, k){ if(!st||!st.length) return ""; return '<ol class="steps" data-list="'+k+'">'+st.map(function(s){ return "<li>"+s.h+linksHTML(s.links)+"</li>"; }).join("")+"</ol>"; }
+function linksHTML(ls, ctx){ if(!ls||!ls.length) return ""; var g=ctx&&/Genre(<\/b>|<\/strong>|\*\*)?\s/i.test(ctx); return '<div class="go">'+ls.map(function(l){ var j=/[?&]lab=jam\b/.test(l.href); return '<a href="'+esc(j?jamHref(l.href,ctx):l.href)+'"'+(j?' data-jbase="'+esc(l.href)+'"'+(g?' data-jctx="1"':''):'')+' target="_top">'+esc(l.label)+'</a>'; }).join("")+'</div>'; }
+function stepsHTML(st, k){ if(!st||!st.length) return ""; return '<ol class="steps" data-list="'+k+'">'+st.map(function(s){ return "<li>"+s.h+linksHTML(s.links, s.h)+"</li>"; }).join("")+"</ol>"; }
 var ASIDE_ICON={"Story corner":"&#128214;","Where this music comes from":"&#127759;","Practice and rehearsal":"&#127928;"};
 function asidesHTML(as){ if(!as||!as.length) return ""; return as.map(function(a){
   var t=a.title?a.title.charAt(0).toUpperCase()+a.title.slice(1):"";
@@ -124,6 +124,7 @@ function taskHTML(s){
   if(s.fixes&&s.fixes.length) h+='<details class="fx"><summary>If something\'s not right</summary><ul class="fixes">'+s.fixes.map(function(x){ return "<li>"+x+"</li>"; }).join("")+"</ul></details>";
   if(s.note) h+='<div class="note">'+blocksHTML(s.note)+'</div>';
   if(s.more) h+=blocksHTML(s.more);
+  if(s.menu) h+='<div class="smenu" data-sec="'+s.kind+'">'+menuHTML(s.menu)+'</div>';
   return h+'</section>';
 }
 function hwHTML(s, w){
@@ -247,7 +248,53 @@ function exportJSON(){ dl("mode-lab-lessons-progress.json","application/json",JS
 function importJSON(e){ var f=e.target.files&&e.target.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){ try{ var o=JSON.parse(rd.result); if(!o||o.v!==1||typeof o.items!=="object") throw 0;
   Object.keys(o.items).forEach(function(k){ var a=o.items[k], b=S.items[k]; if(a&&/^\d{4}-\d{2}-\d{2}$/.test(a.date)&&(!b||a.date<b.date)) S.items[k]={date:a.date,src:a.src==="testme"?"testme":"self"}; });
   ["done","seen","hw"].forEach(function(k){ if(o[k]&&typeof o[k]==="object") Object.keys(o[k]).forEach(function(x){ if(!S[k][x]) S[k][x]=o[k][x]; }); });
-  if(!S.name&&typeof o.name==="string") S.name=o.name.slice(0,40); save(); renderResults(); toast("Progress restored"); }catch(err){ toast("That file isn't a Mode Lab progress backup"); } }; rd.readAsText(f); }
+  if(!S.name&&typeof o.name==="string") S.name=o.name.slice(0,40);
+  if(!(S.styles&&S.styles.length)&&Array.isArray(o.styles)) S.styles=o.styles.filter(function(x){ return STYLE_OK[x]; }).slice(0,12); save(); renderResults(); toast("Progress restored"); }catch(err){ toast("That file isn't a Mode Lab progress backup"); } }; rd.readAsText(f); }
+
+/* ---------- song menus and "Your styles" (Dale, 12 Dec 2026): saved in ml-course-v1 as S.styles, so backup and restore carry it ---------- */
+var STYLES=[["rock","Rock"],["metal","Metal"],["punk","Punk"],["indie","Indie"],["pop","Pop"],["funk","Funk"],["blues","Blues"],["folk","Folk"],["country","Country"],["jazz","Jazz"],["rnb","R&B and soul"],["latin","Latin"]];
+var STYLE_OK={}; STYLES.forEach(function(x){ STYLE_OK[x[0]]=1; });
+var JAMG={rock:"rock",metal:"metal",punk:"rock",indie:"rock",pop:"folk",funk:"funk",blues:"blues",folk:"folk",country:"country",jazz:"jazz",rnb:"funk",latin:"explore"};
+function myStyles(){ return (S.styles||[]).filter(function(x){ return STYLE_OK[x]; }); }
+function styleName(k){ for(var i=0;i<STYLES.length;i++) if(STYLES[i][0]===k) return STYLES[i][1]; return k; }
+function jamHref(base, ctx){
+  if(!/[?&]lab=jam\b/.test(base) || /[?&]genre=/.test(base)) return base;
+  if(ctx && /Genre(<\/b>|<\/strong>|\*\*)?\s/i.test(ctx)) return base; /* the step already names a Jam Lab genre */
+  var st=myStyles(); if(!st.length) return base;
+  return base+"&genre="+encodeURIComponent(JAMG[st[0]]||"explore");
+}
+function jamRefresh(){ [].forEach.call(D.querySelectorAll("a[data-jbase]"),function(a){ a.setAttribute("href", jamHref(a.getAttribute("data-jbase"), a.getAttribute("data-jctx")==="1"?"Genre ":"")); }); }
+function menuItem(it){
+  return '<li class="sm-it"><div class="sm-t"><b>'+esc(it.t)+'</b><span class="sm-a">'+esc(it.a)+'</span></div>'+
+    '<div class="sm-meta"><span class="sm-g">'+esc(it.g)+'</span>'+(it.later?'<span class="sm-later">Ready from week '+it.later+'</span>':'')+'</div>'+
+    (it.note&&!it.later?'<p class="sm-note">'+esc(it.note)+'</p>':'')+
+    (it.href?'<a class="sm-link" href="'+esc(it.href)+'" target="_blank" rel="noopener">Find a licensed tab &#8599;</a>':'')+'</li>';
+}
+function menuHTML(m){
+  var st=myStyles(), mine=[], other=[];
+  m.items.forEach(function(it,i){ var best=99; (it.s||[]).forEach(function(x){ var k=st.indexOf(x); if(k>=0&&k<best) best=k; }); (st.length&&best<99?mine:other).push({it:it,b:best,i:i}); });
+  mine.sort(function(a,b){ return (a.it.later?1:0)-(b.it.later?1:0)||a.b-b.b||a.i-b.i; });
+  var h='<div class="sm-head"><h3>Song menu</h3><button type="button" class="btn sm sm-stbtn" data-styles-toggle aria-expanded="false">'+(st.length?'Your styles: '+esc(st.map(styleName).join(", ")):'Choose your styles')+'</button></div>';
+  h+='<div class="sm-styles" hidden><p class="muted">Tap the styles you like. Songs in your styles come first, and Jam Lab links start in your first style. You can change this any time.</p><div class="sm-chips">'+
+    STYLES.map(function(x){ var on=st.indexOf(x[0])>=0; return '<button type="button" class="chip sm-chip'+(on?' on':'')+'" data-style="'+x[0]+'" aria-pressed="'+on+'">'+esc(x[1])+'</button>'; }).join("")+
+    '</div><button type="button" class="btn sm" data-styles-clear>Clear my styles</button></div>';
+  h+='<p class="muted sm-lead">Pick one song, bring your own, or use the Mode Lab option. The skill is the same whichever you choose.</p>';
+  if(!m.items.length) h+='<p class="sm-none">No set songs for this one. Bring your own, or use the Mode Lab option below.</p>';
+  if(mine.length) h+='<p class="sm-sub">Your styles</p><ul class="sm-list">'+mine.map(function(x){ return menuItem(x.it); }).join("")+'</ul>';
+  if(other.length) h+=(mine.length?'<p class="sm-sub">Other styles</p>':'')+'<ul class="sm-list">'+other.map(function(x){ return menuItem(x.it); }).join("")+'</ul>';
+  h+='<details class="sm-byo"'+(m.first?' open':'')+'><summary>Bring your own song</summary><p class="muted">'+esc(m.byo.name)+'</p><ol>'+m.byo.steps.map(function(x){ return "<li>"+esc(x)+"</li>"; }).join("")+'</ol></details>';
+  h+='<p class="sm-fb"><span class="lbl">Mode Lab option (no song needed): </span>'+esc(m.fallback)+'</p>';
+  h+='<p class="sm-legal">Song names and links only. Mode Lab never shows the tab of a real song, so get it from a licensed site.</p>';
+  return h;
+}
+function menusRefresh(){ if(!CUR) return; [].forEach.call(D.querySelectorAll(".smenu"),function(el){ var k=el.getAttribute("data-sec"); var s=CUR.sections.filter(function(x){ return x.kind===k; })[0]; if(s&&s.menu){ var open=!el.querySelector(".sm-styles").hidden; el.innerHTML=menuHTML(s.menu); if(open){ el.querySelector(".sm-styles").hidden=false; el.querySelector("[data-styles-toggle]").setAttribute("aria-expanded","true"); } } }); jamRefresh(); }
+D.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest("[data-styles-toggle],[data-style],[data-styles-clear]"); if(!t) return;
+  e.preventDefault();
+  if(t.hasAttribute("data-styles-toggle")){ var box=t.closest(".smenu").querySelector(".sm-styles"); box.hidden=!box.hidden; t.setAttribute("aria-expanded",String(!box.hidden)); return; }
+  if(t.hasAttribute("data-styles-clear")){ S.styles=[]; save(); menusRefresh(); toast("Styles cleared"); return; }
+  var k=t.getAttribute("data-style"), a=myStyles(), i=a.indexOf(k); if(i>=0) a.splice(i,1); else a.push(k); S.styles=a; save(); menusRefresh();
+});
 /* ---------- narration player: reads the week like a teacher, pausing at each [wait] until Ready ---------- */
 var NAR=null, NQ=[], NI=0, NST="idle", NW=0, talking=false, spokeAt=0, helpCue=null, narGen=0;
 function narr(){ if(NAR||!W.MLNarrator) return NAR; NAR=W.MLNarrator.create({ talking:function(on){ var was=talking; talking=!!on; if(was&&!on) narSpoken(); }, isTalking:function(){ return talking; } }); return NAR; }

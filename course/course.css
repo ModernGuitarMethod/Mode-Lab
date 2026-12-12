@@ -193,3 +193,29 @@ ol.steps>li.narr{outline:2px solid var(--kc,var(--gold));outline-offset:1px}
 html[data-theme="light"] .story .st-kind{color:#9a7200}
 html[data-theme="light"] .story[data-t="Practice and rehearsal"] .st-kind{color:#0f766e}
 @media (max-width:480px){.nar-top{flex-wrap:wrap;align-items:center}.nar-where{flex:1 1 auto;order:1}.nar-count{order:2}.nar-teacher{order:3;flex:1 0 100%;justify-content:center;margin:4px auto 0}}
+
+/* song menu and Your styles */
+.smenu{margin:16px 0 4px;padding:14px 16px 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--k-song) 45%,transparent);background:color-mix(in srgb,var(--k-song) 7%,transparent)}
+.smenu .sm-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.smenu .sm-head h3{margin:0}
+.smenu .sm-stbtn{min-height:44px;white-space:normal;text-align:left;max-width:100%}
+.smenu .sm-styles{margin:10px 0 4px}
+.smenu .sm-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.smenu .sm-chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.6px solid var(--line,#444);background:transparent;color:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.smenu .sm-chip.on{border-color:var(--k-song);background:color-mix(in srgb,var(--k-song) 22%,transparent)}
+.smenu .sm-lead{margin:8px 0 6px}
+.smenu .sm-sub{margin:12px 0 4px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--k-song)}
+.smenu .sm-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.smenu .sm-it{padding:10px 12px;border-radius:12px;border:1px solid var(--line,#333);background:var(--card,rgba(255,255,255,.02))}
+.smenu .sm-t{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.smenu .sm-a{color:var(--ink-dim)}
+.smenu .sm-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.smenu .sm-g,.smenu .sm-later{font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--k-song) 55%,transparent)}
+.smenu .sm-later{border-color:var(--line,#555);color:var(--ink-dim)}
+.smenu .sm-note{margin:6px 0 0;font-size:14.5px}
+.smenu .sm-link{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-weight:700;color:var(--k-song)}
+.smenu .sm-byo{margin:12px 0 6px}
+.smenu .sm-byo summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:800}
+.smenu .sm-byo ol{margin:4px 0 6px 1.2em;padding:0}
+.smenu .sm-fb{margin:8px 0 4px}
+.smenu .sm-legal{margin:6px 0 0;font-size:13px;color:var(--ink-dim)}
