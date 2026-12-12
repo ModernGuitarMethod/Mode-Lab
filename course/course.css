@@ -172,3 +172,18 @@ ol.steps>li.narr{outline:2px solid var(--kc,var(--gold));outline-offset:1px}
  .cert img{display:none}
 }
 @media print{.nar,header,.wactions,.crumbs,.status button,.go{display:none!important}.sec{break-inside:avoid}}
+#mlNxRow a.on{background:#e6b422;color:#111}
+
+/* Story corner / Where this music comes from / Practice and rehearsal notes */
+.story{margin:18px 0 4px;padding:16px 18px 14px;border-radius:14px;border:1px solid rgba(230,180,34,.35);background:linear-gradient(180deg,rgba(230,180,34,.09),rgba(230,180,34,.03))}
+.story[data-t="Practice and rehearsal"]{border-color:rgba(45,212,191,.4);background:linear-gradient(180deg,rgba(45,212,191,.09),rgba(45,212,191,.03))}
+.story .st-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
+.story .st-ic{font-size:20px;line-height:1}
+.story .st-kind{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#e6b422}
+.story[data-t="Practice and rehearsal"] .st-kind{color:#2dd4bf}
+.story .st-tag{font-size:13px;color:var(--ink-dim)}
+.story h3{margin:2px 0 8px;font-size:19px;text-transform:none;letter-spacing:0;color:var(--ink,inherit);font-weight:800}
+.story p{margin:0 0 10px}
+.story .st-src{font-size:13.5px;color:var(--ink-dim);font-style:italic;margin:6px 0 0}
+html[data-theme="light"] .story .st-kind{color:#9a7200}
+html[data-theme="light"] .story[data-t="Practice and rehearsal"] .st-kind{color:#0f766e}

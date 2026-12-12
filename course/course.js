@@ -106,6 +106,12 @@ function blocksHTML(bl){ return (bl||[]).map(function(b){
   return ""; }).join(""); }
 function linksHTML(ls){ if(!ls||!ls.length) return ""; return '<div class="go">'+ls.map(function(l){ return '<a href="'+esc(l.href)+'" target="_top">'+esc(l.label)+'</a>'; }).join("")+'</div>'; }
 function stepsHTML(st, k){ if(!st||!st.length) return ""; return '<ol class="steps" data-list="'+k+'">'+st.map(function(s){ return "<li>"+s.h+linksHTML(s.links)+"</li>"; }).join("")+"</ol>"; }
+var ASIDE_ICON={"Story corner":"&#128214;","Where this music comes from":"&#127759;","Practice and rehearsal":"&#127928;"};
+function asidesHTML(as){ if(!as||!as.length) return ""; return as.map(function(a){
+  var t=a.title?a.title.charAt(0).toUpperCase()+a.title.slice(1):"";
+  return '<aside class="story" data-t="'+esc(a.type)+'"><div class="st-top"><span class="st-ic" aria-hidden="true">'+(ASIDE_ICON[a.type]||"&#9733;")+'</span><span class="st-kind">'+esc(a.type)+'</span>'+(a.tag?'<span class="st-tag">'+a.tag+'</span>':'')+'</div>'+
+    (t?'<h3>'+t+'</h3>':'')+(a.why?'<p><span class="lbl">Why this matters: </span>'+a.why+'</p>':'')+blocksHTML(a.body)+(a.sources?'<p class="st-src">Sources: '+a.sources+'</p>':'')+'</aside>'; }).join(""); }
+function withAsides(html,s){ return s.asides&&s.asides.length?html.replace(/<\/section>$/, asidesHTML(s.asides)+"</section>"):html; }
 function taskHTML(s){
   var h='<section class="sec" data-k="'+s.kind+'" id="sec-'+s.kind+'"><div class="tag">'+KLABEL[s.kind]+(s.time?'<span class="time">'+esc(s.time)+'</span>':'')+'</div>';
   h+='<h2>'+(s.sub||KLABEL[s.kind])+'</h2>';
@@ -168,7 +174,7 @@ function renderWeek(w, fresh, keepY){
     if(W0.pre) h+=blocksHTML(W0.pre);
     if(W0.words&&W0.words.length) h+='<details class="words"><summary>New words this week ('+W0.words.length+')</summary><dl class="wl">'+W0.words.map(function(x){ return "<dt>"+x[0]+"</dt><dd>"+x[1]+"</dd>"; }).join("")+'</dl></details>';
     W0.sections.forEach(function(s){
-      if(s.kind==="practice") h+=hwHTML(s,w); else if(s.kind==="prove") h+=proveHTML(s); else h+=taskHTML(s);
+      h+=withAsides(s.kind==="practice"?hwHTML(s,w):s.kind==="prove"?proveHTML(s):taskHTML(s),s);
     });
     if(W0.hard||W0.easy) h+='<div class="hardeasy">'+(W0.hard?'<div class="card"><p><span class="lbl" style="color:var(--k-check)">If this week felt hard: </span>'+W0.hard+'</p></div>':'')+(W0.easy?'<div class="card"><p><span class="lbl" style="color:var(--k-song)">If it felt easy: </span>'+W0.easy+'</p></div>':'')+'</div>';
     h+='<div class="wfoot"><button type="button" class="btn'+(S.done[w]?' fill':'')+'" id="wDone" aria-pressed="'+!!S.done[w]+'">'+(S.done[w]?'&#10003; Week done':'Mark this week done')+'</button>'+
