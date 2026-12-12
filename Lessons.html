@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<title>Lessons · Mode Lab</title>
+<meta name="application-name" content="ModeLab"/>
+<meta name="apple-mobile-web-app-title" content="ModeLab"/>
+<meta name="description" content="Mode Lab lessons: a four-year weekly guitar course with narrated lessons, homework, Prove it checks and year certificates."/>
+<link rel="icon" href="icon-192.png"/><link rel="manifest" href="manifest.webmanifest"/><link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+<script>(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';var s=localStorage.getItem('ml-theme');if(s)document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+<link rel="stylesheet" href="course/header.css?v=1.93-1"/>
+<link rel="stylesheet" href="course/course.css?v=1.93-1"/>
+</head>
+<body class="course">
+<div class="wrap">
+<header class="top suite" id="suiteHeader">
+    <div class="rail-left">
+      <button class="moon" id="theme" aria-label="Switch between light and dark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4 6.6 6.6 0 0 0 20 14.5z"/></svg>
+      </button>
+      <img class="logo-gl logo-gl-guitar" alt="Guitar Lab" src="course/img/h-77872484a0.png" data-src-light="course/img/h-f6d830ffb1.png"/>
+      <img class="logo-gl logo-gl-bass" alt="Bass Lab" src="course/img/h-cdfac1df0d.png" data-src-light="course/img/h-2700f05970.png"/>
+      <span class="ml-by">by</span>
+      <img class="logo-dale-full" alt="Dale Taylor Instrumental Music" src="course/img/h-42c32f985b.webp" data-src-light="course/img/h-80b0e1ddeb.png"/>
+    </div>
+    <div class="rail-center"><div class="ml-title" aria-label="Mode Lab"><span class="m">MODE</span> <span class="l">LAB</span></div></div>
+    <nav class="rail-right" aria-label="Mode Lab apps">
+      <a class="swap" href="Study-Lab-v1.93.html" target="_top">Study</a>
+      <a class="swap" href="Mode-Lab-v1.93.html" target="_top">Mode</a>
+      <a class="swap" href="Fret-Lab-v1.93.html" target="_top">Fret</a>
+      <a class="swap" href="Jam-Lab-v1.93.html?lab=jam&amp;genre=rock" target="_top">Jam</a>
+      <a class="swap" href="Chord-Lab-v1.93.html" target="_top">Chord</a>
+      <a class="swap" href="Tab-Lab-v1.93.html" target="_top">Tab</a>
+      <a class="swap" href="Songwriter-Lab-v1.93.html" target="_top">Song</a>
+    </nav>
+  </header>
+<main id="app" aria-live="polite"><div class="loading">Loading lessons…</div></main>
+</div>
+<div id="nar" class="nar" hidden role="region" aria-label="Lesson narration">
+  <div class="nar-in">
+    <div class="nar-top"><span class="nar-where" id="narWhere"></span><span class="nar-count" id="narCount"></span></div>
+    <div class="nar-bar"><i id="narProg"></i></div>
+    <p class="nar-text" id="narText"></p>
+    <div class="nar-acts">
+      <button type="button" class="nb" id="narBack" aria-label="Back one part">&#8630;<span>Back</span></button>
+      <button type="button" class="nb" id="narPlay" aria-label="Pause">&#10074;&#10074;<span>Pause</span></button>
+      <button type="button" class="nb go" id="narReady"><b>Ready</b></button>
+      <button type="button" class="nb" id="narHelp" aria-label="Help with this step">?<span>Help</span></button>
+      <button type="button" class="nb" id="narVoice" aria-label="Voice on or off">&#128266;<span>Voice</span></button>
+      <button type="button" class="nb" id="narClose" aria-label="Close narration">&#10005;<span>Close</span></button>
+    </div>
+  </div>
+</div>
+<script src="ml-narrator.js?v=1.93"></script>
+<script src="course/course.js?v=1.93-1"></script>
+<script src="pwa.js?v=1.93"></script>
+</body>
+</html>

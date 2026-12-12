@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<link rel="icon" href="../../icon-192.png"/>
+<title>Mode Lab · Certificates of Completion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+<style>
+@font-face{font-family:"ML Black";src:url("assets/fonts/ArchivoBlack-Regular.ttf");font-weight:400}
+@font-face{font-family:"ML Serif";src:url("assets/fonts/Gelasio-VariableFont_wght.ttf");font-weight:400 700;font-style:normal}
+@font-face{font-family:"ML Serif";src:url("assets/fonts/Gelasio-Italic-VariableFont_wght.ttf");font-weight:400 700;font-style:italic}
+
+/* Mode Lab tokens, copied from the site's :root */
+:root{--bg:#080808;--card:#111;--panel:#161616;--line:#2a2a2a;--gold:#d4a017;--gold-dim:rgba(212,160,23,.14);--gold-border:rgba(212,160,23,.35);--white:#f5f5f5;--muted:#9ca3af;--green:#22c55e;--cyan:#22d3ee;--blue:#38bdf8;
+  --foil:linear-gradient(135deg,#7a5a07 0%,#d4a017 18%,#f6dc7c 34%,#d4a017 50%,#a97c0c 66%,#e9c24a 82%,#8a6508 100%);
+  --sans:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;
+  --black:"ML Black","Arial Black","Helvetica Neue Black",Impact,Arial,sans-serif;
+  --serif:"ML Serif",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#2b2b2b}
+body{font-family:var(--sans);color:var(--white);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:297mm 210mm;margin:0}
+.sheet{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+@media print{html,body{background:#000}.sheet{display:block;padding:0}.cert{break-after:page;page-break-after:always;box-shadow:none!important}.cert:last-child{break-after:auto;page-break-after:auto}}
+
+/* ---------- the certificate page ---------- */
+.cert{position:relative;width:297mm;height:210mm;overflow:hidden;background:var(--bg);box-shadow:0 10px 40px rgba(0,0,0,.6);isolation:isolate}
+.cert>*{position:absolute}
+.bg-glow{inset:0;z-index:-3;background:
+  radial-gradient(ellipse 60% 55% at 50% 44%,rgba(212,160,23,.10),transparent 70%),
+  radial-gradient(ellipse 90% 80% at 50% 50%,#121212 0%,#080808 70%)}
+.bg-neck{inset:0;z-index:-2;width:100%;height:100%}
+.vignette{inset:0;z-index:-1;background:radial-gradient(ellipse 85% 85% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+
+/* frames */
+.frame{inset:0;pointer-events:none}
+.frame i{position:absolute;display:block}
+.frame .corner{position:absolute}
+.cert[data-tier="1"] .f1{inset:22px;border:1.5px solid var(--gold)}
+.cert[data-tier="1"] .f2{inset:30px;border:1px solid var(--gold-border)}
+.cert[data-tier="2"] .f1{inset:20px;border:3px solid transparent;border-image:var(--foil) 1}
+.cert[data-tier="2"] .f2{inset:29px;border:1px solid var(--gold)}
+.cert[data-tier="2"] .f3{inset:34px;border:1px solid var(--gold-border)}
+.cert[data-tier="3"] .f1{inset:15px;border:8px solid transparent;border-image:var(--foil) 1}
+.cert[data-tier="3"] .f2{inset:30px;border:2px solid var(--gold)}
+.cert[data-tier="3"] .f3{inset:37px;border:1px solid var(--gold-border)}
+.cert[data-tier="3"] .f4{inset:43px;border:1px dashed rgba(212,160,23,.28)}
+.corner{width:64px;height:64px}
+.corner.tl{left:14px;top:14px}.corner.tr{right:14px;top:14px;transform:scaleX(-1)}
+.corner.bl{left:14px;bottom:14px;transform:scaleY(-1)}.corner.br{right:14px;bottom:14px;transform:scale(-1,-1)}
+.cert[data-tier="3"] .corner{width:86px;height:86px}
+.cert[data-tier="3"] .corner.tl{left:8px;top:8px}.cert[data-tier="3"] .corner.tr{right:8px;top:8px}
+.cert[data-tier="3"] .corner.bl{left:8px;bottom:8px}.cert[data-tier="3"] .corner.br{right:8px;bottom:8px}
+
+/* header lockup: guitar-and-flask + MODE LAB wordmark, Dale Taylor to the right */
+.top{left:72px;right:72px;top:40px;height:116px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.top .colL{justify-self:start}
+.top .colR{justify-self:end}
+.lockup{display:flex;align-items:center;justify-content:center;gap:14px}
+.logo-gl{height:116px;width:auto;display:block;object-fit:contain;filter:drop-shadow(0 0 12px rgba(47,152,83,.32))}
+.ml-title{font-family:var(--black);font-weight:900;letter-spacing:-0.045em;font-size:60px;line-height:.95;text-transform:uppercase;white-space:nowrap;-webkit-text-stroke:1.1px currentColor;paint-order:stroke fill;transform:scaleY(1.05);text-align:center}
+.wm-flask{left:50%;top:40%;width:auto;height:310px;transform:translate(-50%,-50%);opacity:.08;pointer-events:none;z-index:0;object-fit:contain}
+.ml-title .m{color:var(--green);-webkit-text-stroke-color:var(--green)}
+.ml-title .l{color:#fff;-webkit-text-stroke-color:#e5e5e5}
+/* shared wordmark: Dale Taylor script PNG in white, INSTRUMENTAL MUSIC as gold text */
+.wordmark{text-align:center;line-height:1;display:block}
+.wordmark .logo-dale{display:block;margin:0 auto;height:auto;width:154px}
+.wm-byline{color:#d4a017;font-size:0.52rem;letter-spacing:0.16em;font-weight:600;margin-top:5px;text-transform:uppercase;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;white-space:nowrap;padding-left:.16em}
+.by{display:flex;align-items:flex-end;gap:9px}
+.by .byw{font:600 11.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);padding-bottom:18px}
+
+/* body copy */
+.kicker{left:0;right:0;top:170px;text-align:center;font-size:12.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:700;padding-left:.34em}
+.kicker:before,.kicker:after{content:"";display:inline-block;vertical-align:middle;width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));margin:0 18px 2px}
+.kicker:after{background:linear-gradient(270deg,transparent,var(--gold))}
+.certifies{left:0;right:0;top:200px;text-align:center;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted)}
+.name{left:80px;right:80px;top:226px;text-align:center;font-family:var(--serif);font-style:italic;font-weight:500;font-size:58px;line-height:1.1;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 0 6px}
+.nameline{left:50%;top:301px;width:520px;margin-left:-260px;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent)}
+.nameline:after{content:"";position:absolute;left:50%;top:-3.5px;margin-left:-3.5px;width:7px;height:7px;background:var(--bg);border:1px solid var(--gold);transform:rotate(45deg)}
+.has{left:0;right:0;top:319px;text-align:center;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted)}
+.stage{left:70px;right:70px;top:349px;text-align:center;font-family:var(--black);text-transform:uppercase;font-weight:900;font-size:46px;line-height:1.05;letter-spacing:-0.01em;color:var(--gold);white-space:nowrap}
+.stagemeta{left:0;right:0;top:410px;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--white);font-weight:600;opacity:.9;padding-left:.2em}
+.skills{left:0;right:0;top:448px;text-align:center}
+.skills .lab{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px;padding-left:.3em}
+.skills .txt{margin:0 auto;max-width:720px;font-size:16px;line-height:1.5;color:#d7d9de}
+
+/* footer: date | seal | signature */
+.foot{left:92px;right:92px;bottom:104px;height:140px;display:grid;grid-template-columns:1fr 190px 1fr;align-items:end}
+.sig{display:flex;flex-direction:column;align-items:center;padding:0 10px 14px}
+.sig .val{font-family:var(--serif);font-style:italic;font-size:20px;color:#fff;min-height:30px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+.sig .rule{width:100%;max-width:250px;height:1px;background:var(--gold)}
+.sig .cap{margin-top:7px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-left:.26em}
+.sig .who{margin-top:7px;font-family:var(--serif);font-size:15px;color:#fff;letter-spacing:.02em}
+.sig .org{margin-top:3px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.52rem;letter-spacing:.16em;font-weight:600;color:#d4a017;text-transform:uppercase;padding-left:.16em}
+.seal{justify-self:center;width:150px;height:150px;margin-bottom:-4px}
+.seal svg{width:100%;height:100%;display:block;overflow:visible}
+.cert[data-tier="3"] .foot{grid-template-columns:1fr 220px 1fr;height:176px;bottom:100px}
+.cert[data-tier="3"] .seal{width:170px;height:170px;margin-bottom:-6px}
+.number{left:0;right:0;bottom:52px;text-align:center;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums;padding-left:.24em}
+.number b{color:var(--gold);font-weight:700;letter-spacing:.2em}
+.url{left:92px;bottom:52px;font-size:10.5px;letter-spacing:.24em;color:var(--gold);font-weight:700;text-transform:uppercase}
+.tierlabel{right:92px;bottom:52px;font-size:10.5px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;font-weight:600}
+
+/* tier looks */
+/* T1 milestone: emerald accent, lean */
+.cert[data-tier="1"] .stage{color:var(--green);font-size:44px}
+.cert[data-tier="1"] .kicker,.cert[data-tier="1"] .skills .lab{color:var(--green)}
+.cert[data-tier="1"] .kicker:before{background:linear-gradient(90deg,transparent,var(--green))}
+.cert[data-tier="1"] .kicker:after{background:linear-gradient(270deg,transparent,var(--green))}
+.cert[data-tier="1"] .bg-glow{background:radial-gradient(ellipse 60% 55% at 50% 44%,rgba(34,197,94,.09),transparent 70%),radial-gradient(ellipse 90% 80% at 50% 50%,#101310 0%,#080808 70%)}
+/* T2 year: gold */
+.cert[data-tier="2"] .stage{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* T3 graduate: full foil, rays, bigger */
+.cert[data-tier="3"] .stage{font-size:56px;background:var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;top:342px;filter:drop-shadow(0 0 14px rgba(212,160,23,.28))}
+.cert[data-tier="3"] .stagemeta{top:412px}
+.cert[data-tier="3"] .bg-rays{inset:-30%;z-index:-3;background:repeating-conic-gradient(from 0deg at 50% 52%,rgba(212,160,23,.075) 0deg 2.2deg,transparent 2.2deg 7.5deg);-webkit-mask-image:radial-gradient(circle at 50% 52%,#000 0,transparent 55%);mask-image:radial-gradient(circle at 50% 52%,#000 0,transparent 55%)}
+.cert[data-tier="3"] .bg-glow{background:radial-gradient(ellipse 55% 55% at 50% 46%,rgba(212,160,23,.17),transparent 70%),radial-gradient(ellipse 90% 80% at 50% 50%,#14110a 0%,#080808 72%)}
+.cert[data-tier="3"] .skills{top:446px}
+.cert[data-tier="3"] .name{font-size:62px}
+
+@media print{}
+
+.mlbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 10px 10px;background:rgba(20,20,20,.95);border-bottom:1px solid #3a3a3a;font-family:var(--sans)}
+.mlbar button,.mlbar a{min-height:44px;padding:0 18px;border-radius:999px;border:1.6px solid #e0b13a;background:transparent;color:#e0b13a;font:800 15px var(--sans);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.mlbar .fill{background:#e0b13a;color:#111}
+.mlbar .note{flex-basis:100%;text-align:center;color:#b4b4b4;font-size:13px}
+.certbox{margin:0 auto;position:relative}
+.certbox .cert{transform-origin:0 0;position:absolute;left:0;top:0}
+@media print{.mlbar{display:none!important}.certbox{width:auto!important;height:auto!important}.certbox .cert{transform:none!important;position:relative}}
+</style>
+</head>
+<body>
+<div class="mlbar" id="mlbar"><a href="../../Lessons.html?view=results" id="mlBack">&#8592; Back to results</a><button type="button" class="fill" id="mlPrint">Print or save as PDF</button><button type="button" id="mlPng">Download picture (PNG)</button><div class="note">For a PDF, choose Save as PDF (or Print, then Share) with landscape A4.</div></div>
+<div class="sheet" id="sheet"></div>
+
+<script>
+/* ------------------------------------------------------------------
+   EDIT HERE: stages, tiers, wording. Tier 2 = Year (Years 1-3), 3 = Graduate (Year 4).
+   Names and criteria follow 07-assessment-and-certificates.md section 4 (updated Mon 7 Dec 2026: four year certificates only).
+------------------------------------------------------------------- */
+const TIERS={2:'Year',3:'Graduate'};
+const STAGES=[
+ {id:'year-1',tier:2,no:1,code:'Y1',title:'Year 1 Guitarist',meta:'Year 1 complete · Weeks 1 to 50',numeral:'1',
+  skills:'Tuned and named every string, read tab and first-position notes, and played power chords, the eight open chords, the G major scale, the pentatonics and barre chords, with chords and scale degrees in numbers.'},
+ {id:'year-2',tier:2,no:2,code:'Y2',title:'Year 2 Musician',meta:'Year 2 complete · Weeks 51 to 100',numeral:'2',
+  skills:'Read standard notation in position, found every note on the neck, played seventh chords, pentatonic and blues shapes and all three minor scales, and proved keys, intervals, CAGED, cadences and alternate tunings.'},
+ {id:'year-3',tier:2,no:3,code:'Y3',title:'Year 3 Improviser',meta:'Year 3 complete · Weeks 101 to 150',numeral:'3',
+  skills:'Played all seven modes and ten world scales, proved seventh-chord harmony (inversions, guide tones, ninths, walking bass) and an improviser\'s toolkit: arpeggios, approach notes, motifs, hooks and odd-metre groupings.'},
+ {id:'graduate',tier:3,no:4,code:'GR',title:'Mode Lab Graduate',meta:'Year 4 complete · Weeks 151 to 200 · The four-year pathway',
+  skills:'Proved chromatic harmony, jazz and altered scales, reading in all positions, voice leading, tritone subs, Neapolitan and augmented sixths, and the basics of co-writing and rights, completing the <span style="white-space:nowrap">four-year</span> pathway.'}
+];
+const SAMPLE={name:'Alex Example',date:'5 December 2026',year:'2026'};
+const SERIES={};   // certificate numbers: ML-<code>-<year>-<seq>
+const seqFor=(s)=>String(100+s.no*7).padStart(4,'0');
+
+/* ---------- artwork helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+const GOLD_DEFS=(id)=>`<defs>
+ <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5a07"/><stop offset=".22" stop-color="#d4a017"/><stop offset=".4" stop-color="#f6dc7c"/><stop offset=".58" stop-color="#d4a017"/><stop offset=".8" stop-color="#a97c0c"/><stop offset="1" stop-color="#e9c24a"/></linearGradient>
+ <linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fa24f"/><stop offset="1" stop-color="#0f6b31"/></linearGradient>
+</defs>`;
+function star(cx,cy,n,r1,r2){let p=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Math.PI/2,r=i%2?r2:r1;p.push((cx+r*Math.cos(a)).toFixed(2)+','+(cy+r*Math.sin(a)).toFixed(2));}return p.join(' ');}
+function ringText(id,R,unit,size,fill,spacing){const C=2*Math.PI*R;const n=Math.max(1,Math.round(C/(unit.length*size*0.78)));const text=unit.repeat(n);return `<path id="${id}" d="M100,100 m-${R},0 a${R},${R} 0 1,1 ${2*R},0 a${R},${R} 0 1,1 -${2*R},0" fill="none"/><text font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="${size}" font-weight="700" fill="${fill}" letter-spacing="${spacing}"><textPath href="#${id}" startOffset="0" textLength="${(C-4).toFixed(1)}" lengthAdjust="spacing">${text}</textPath></text>`;}
+function flaskMark(cx,cy,h){
+  const w=h*(390/923);
+  return `<image href="assets/flask-logo.png" x="${(cx-w/2).toFixed(2)}" y="${(cy-h/2).toFixed(2)}" width="${w.toFixed(2)}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
+}
+function emblem(kind,col){
+ const c=col,sw=3.2;
+ if(kind==='chord'){let s=`<g stroke="${c}" stroke-width="${sw}" stroke-linecap="round" fill="none">`;
+  for(let i=0;i<4;i++)s+=`<line x1="${70+i*20}" y1="68" x2="${70+i*20}" y2="132"/>`;
+  for(let j=0;j<4;j++)s+=`<line x1="70" y1="${68+j*21.3}" x2="130" y2="${68+j*21.3}" ${j===0?`stroke-width="6"`:''}/>`;
+  s+=`</g><g fill="${c}"><circle cx="90" cy="90" r="6.2"/><circle cx="110" cy="111" r="6.2"/><circle cx="70" cy="111" r="6.2"/></g>`;return s;}
+ if(kind==='neck'){let s=`<g stroke="${c}" stroke-width="2.4" stroke-linecap="round">`;
+  for(let i=0;i<6;i++)s+=`<line x1="58" y1="${73+i*10.8}" x2="142" y2="${73+i*10.8}" stroke-width="${1.2+i*.35}"/>`;
+  [58,83,106,126,142].forEach((x,k)=>s+=`<line x1="${x}" y1="70" x2="${x}" y2="130" stroke-width="${k===0?5:2.4}"/>`);
+  s+=`</g><g fill="${c}"><circle cx="94.5" cy="100" r="4.4"/><circle cx="116" cy="100" r="4.4"/></g>`;return s;}
+ if(kind==='modes'){let s=`<g fill="none" stroke="${c}" stroke-width="2.4"><circle cx="100" cy="100" r="30"/></g><g fill="${c}">`;
+  for(let i=0;i<7;i++){const a=i*2*Math.PI/7-Math.PI/2;s+=`<circle cx="${(100+30*Math.cos(a)).toFixed(1)}" cy="${(100+30*Math.sin(a)).toFixed(1)}" r="${i===0?7:5}"/>`;}
+  s+=`</g><g fill="none" stroke="${c}" stroke-width="1.6" opacity=".7">`;
+  for(let i=0;i<7;i++){const a=i*2*Math.PI/7-Math.PI/2,b=((i+3)%7)*2*Math.PI/7-Math.PI/2;s+=`<line x1="${(100+30*Math.cos(a)).toFixed(1)}" y1="${(100+30*Math.sin(a)).toFixed(1)}" x2="${(100+30*Math.cos(b)).toFixed(1)}" y2="${(100+30*Math.sin(b)).toFixed(1)}"/>`;}
+  return s+`</g>`;}
+ if(kind==='staff'){let s=`<g stroke="${c}" stroke-width="2.2" stroke-linecap="round">`;
+  for(let i=0;i<5;i++)s+=`<line x1="58" y1="${78+i*10}" x2="142" y2="${78+i*10}"/>`;
+  s+=`<line x1="96" y1="106" x2="96" y2="72"/><line x1="124" y1="98" x2="124" y2="72"/><line x1="96" y1="72" x2="124" y2="72" stroke-width="5"/></g>`;
+  s+=`<g fill="${c}"><ellipse cx="90" cy="108" rx="8.4" ry="6" transform="rotate(-20 90 108)"/><ellipse cx="118" cy="100" rx="8.4" ry="6" transform="rotate(-20 118 100)"/></g>`;return s;}
+ return '';
+}
+function laurel(R,fill){let s='';
+ [-1,1].forEach(side=>{for(let i=0;i<12;i++){const a=112+i*9.4;               /* left branch angle (deg), SVG clockwise */
+   const x=100+R*Math.cos(a*Math.PI/180),y=100+R*Math.sin(a*Math.PI/180);
+   [60,118].forEach(off=>{let dir=a+off; let X=x,Y=y;
+     if(side>0){dir=180-dir;X=200-x;}
+     s+=`<path d="M0,0 Q5.2,-8 0,-19 Q-5.2,-8 0,0Z" fill="${fill}" transform="translate(${X.toFixed(1)} ${Y.toFixed(1)}) rotate(${(dir+90).toFixed(1)})" opacity="${(0.95-i*0.03).toFixed(2)}"/>`;});}});
+ return s;}
+function seal(stage,uid){
+ const t=stage.tier,id='s'+uid;
+ const label=TIERS[t].toUpperCase();
+ if(t===1){
+  const txt=`MODE LAB · MILESTONE · `;
+  return `<svg viewBox="0 0 200 200">${GOLD_DEFS(id)}
+   <circle cx="100" cy="100" r="96" fill="#0c0f0d" stroke="url(#${id}g)" stroke-width="3"/>
+   <circle cx="100" cy="100" r="88" fill="none" stroke="#22c55e" stroke-width="1.4" opacity=".75"/>
+   ${ringText(id+'t',77,txt,11,'#22c55e',2)}
+   <circle cx="100" cy="100" r="58" fill="#0a120d" stroke="#22c55e" stroke-width="1.6"/>
+   ${flaskMark(100,100,100)}
+  </svg>`;}
+ if(t===2){
+  const txt=`MODE LAB · YEAR ${stage.numeral} · `;
+  return `<svg viewBox="0 0 200 200">${GOLD_DEFS(id)}
+   <polygon points="${star(100,100,40,99,91)}" fill="url(#${id}g)"/>
+   <circle cx="100" cy="100" r="84" fill="#0b0b0b" stroke="url(#${id}g)" stroke-width="2.5"/>
+   <circle cx="100" cy="100" r="54" fill="#0f0d06" stroke="url(#${id}g)" stroke-width="2"/>
+   ${ringText(id+'t',69,txt,10.5,'#d4a017',2)}
+   ${flaskMark(100,100,94)}
+  </svg>`;}
+ const txt=`MODE LAB · GRADUATE · `;
+ return `<svg viewBox="0 0 200 200">${GOLD_DEFS(id)}
+   ${laurel(104,`url(#${id}g)`)}<g transform="translate(0,6)"><path d="M62,150 L48,198 L68,188 L80,200 L92,150Z" fill="url(#${id}r)" stroke="#d4a017" stroke-width="1.4"/><path d="M138,150 L152,198 L132,188 L120,200 L108,150Z" fill="url(#${id}r)" stroke="#d4a017" stroke-width="1.4"/></g>
+   <polygon points="${star(100,100,48,99,92)}" fill="url(#${id}g)"/>
+   <circle cx="100" cy="100" r="86" fill="#0b0a06" stroke="url(#${id}g)" stroke-width="3"/>
+   <circle cx="100" cy="100" r="80" fill="none" stroke="#d4a017" stroke-width=".8" stroke-dasharray="2 3"/>
+   ${ringText(id+'t',72,txt,9.5,'#d4a017',2)}
+   <circle cx="100" cy="100" r="54" fill="#0d0b06" stroke="url(#${id}g)" stroke-width="2"/>
+   ${flaskMark(100,100,98)}
+ </svg>`;
+}
+const CORNER=(t)=>{
+ if(t===1)return `<svg class="corner" viewBox="0 0 64 64"><path d="M4 28 V4 H28" fill="none" stroke="#22c55e" stroke-width="2.4"/><path d="M12 22 V12 H22" fill="none" stroke="#22c55e" stroke-width="1" opacity=".6"/></svg>`;
+ if(t===2)return `<svg class="corner" viewBox="0 0 64 64"><g fill="none" stroke="#d4a017"><path d="M6 6 H44" stroke-width="2"/><path d="M6 6 V44" stroke-width="2"/><path d="M14 14 Q14 36 36 36" stroke-width="1.2"/><path d="M14 14 Q36 14 36 36" stroke-width="1.2" opacity=".5"/></g><rect x="3" y="3" width="8" height="8" fill="#d4a017" transform="rotate(45 7 7)"/></svg>`;
+ return `<svg class="corner" viewBox="0 0 86 86"><g fill="none" stroke="#d4a017"><path d="M8 8 H62" stroke-width="2.4"/><path d="M8 8 V62" stroke-width="2.4"/><path d="M18 18 Q18 50 50 50" stroke-width="1.4"/><path d="M18 18 Q50 18 50 50" stroke-width="1.4" opacity=".55"/><path d="M26 26 Q26 42 42 42" stroke-width="1" opacity=".7"/></g><g fill="#f6dc7c"><rect x="3" y="3" width="11" height="11" transform="rotate(45 8.5 8.5)"/><circle cx="66" cy="8" r="2.6"/><circle cx="8" cy="66" r="2.6"/></g></svg>`;
+};
+function neck(){
+ const W=1123,H=794,L=W/0.75;let s=`<svg class="bg-neck" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><g stroke="#d4a017" fill="none">`;
+ for(let n=1;n<=24;n++){const x=L*(1-Math.pow(2,-n/12));s+=`<line x1="${x.toFixed(1)}" y1="0" x2="${x.toFixed(1)}" y2="${H}" stroke-width="${n===12?2.6:1.2}" opacity="${n===12?.09:.055}"/>`;}
+ for(let i=1;i<=6;i++){const y=H*i/7;s+=`<line x1="0" y1="${y.toFixed(1)}" x2="${W}" y2="${y.toFixed(1)}" stroke-width="${(0.8+(6-i)*0.45).toFixed(2)}" opacity=".06"/>`;}
+ s+=`</g><g fill="#d4a017" opacity=".07">`;
+ [3,5,7,9,15,17,19,21].forEach(n=>{const x=L*(1-Math.pow(2,-(n-.5)/12));s+=`<circle cx="${x.toFixed(1)}" cy="${H/2}" r="9"/>`;});
+ [12,24].forEach(n=>{const x=L*(1-Math.pow(2,-(n-.5)/12));s+=`<circle cx="${x.toFixed(1)}" cy="${H*2/7+H/14}" r="9"/><circle cx="${x.toFixed(1)}" cy="${H*5/7-H/14}" r="9"/>`;});
+ return s+`</g></svg>`;
+}
+
+/* ---------- build ---------- */
+const q=new URLSearchParams(location.search);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BLANK=q.get('blank')==='1';
+function build(stage,i){
+ const t=stage.tier,uid=stage.id;
+ const name=BLANK?'':(q.get('name')||SAMPLE.name).slice(0,40), date=BLANK?'':(q.get('date')||SAMPLE.date).slice(0,40);
+ const num=BLANK?'':(q.get('number')||'').slice(0,32)||`ML-${stage.code}-${SAMPLE.year}-${seqFor(stage)}`;
+ const skills=stage.skills, title=stage.title;
+ const el=document.createElement('section');
+ el.className='cert';el.dataset.tier=t;el.dataset.stage=stage.id;
+ el.innerHTML=`
+  <div class="bg-glow"></div>${t===3?'<div class="bg-rays"></div>':''}${neck()}<div class="vignette"></div>
+  <img class="wm-flask" alt="" src="assets/flask-logo.png"/>
+  <div class="frame"><i class="f1"></i><i class="f2"></i>${t>1?'<i class="f3"></i>':''}${t>2?'<i class="f4"></i>':''}${CORNER(t).replace('class="corner"','class="corner tl"')}${CORNER(t).replace('class="corner"','class="corner tr"')}${CORNER(t).replace('class="corner"','class="corner bl"')}${CORNER(t).replace('class="corner"','class="corner br"')}</div>
+  <div class="top">
+    <div class="colL"></div>
+    <div class="lockup" aria-label="Mode Lab"><img class="logo-gl" alt="" src="assets/flask-logo.png"/><div class="ml-title"><span class="m">MODE</span> <span class="l">LAB</span></div></div>
+    <div class="colR by"><span class="byw">by</span>
+      <div class="wordmark" aria-label="Dale Taylor Instrumental Music"><img class="logo-dale" alt="" src="assets/dale-script-white.png"/><div class="wm-byline">INSTRUMENTAL MUSIC</div></div></div>
+  </div>
+  <div class="kicker">Certificate of Completion</div>
+  <div class="certifies">This certifies that</div>
+  <div class="name" data-field="name">${esc(name)}</div>
+  <div class="nameline"></div>
+  <div class="has">has completed</div>
+  <h1 class="stage" data-field="title">${title}</h1>
+  <div class="stagemeta">${stage.meta}</div>
+  <div class="skills"><div class="lab">Skills proven</div><p class="txt" data-field="skills">${skills}</p></div>
+  <div class="foot">
+    <div class="sig"><div class="val" data-field="date">${esc(date)}</div><div class="rule"></div><div class="cap">Date awarded</div></div>
+    <div class="seal">${seal(stage,uid)}</div>
+    <div class="sig"><div class="val"></div><div class="rule"></div><div class="who">Dale Taylor</div><div class="org">Instrumental Music</div></div>
+  </div>
+  <div class="url">modelab.app</div>
+  <div class="number"${BLANK?' style="visibility:hidden"':''}>Certificate No. <b data-field="number">${esc(num)}</b></div>
+  <div class="tierlabel">${{2:'Year certificate',3:'Graduate'}[t]}</div>`;
+ return el;
+}
+const sheet=document.getElementById('sheet');
+const pick=q.get('stage');
+(STAGES.filter(s=>!pick||s.id===pick)).forEach((s,i)=>sheet.appendChild(build(s,i)));
+document.title=pick?('Mode Lab certificate · '+(STAGES.find(s=>s.id===pick)||{}).title):'Mode Lab · Certificates of Completion';
+document.fonts.ready.then(()=>{document.body.dataset.ready='1'});
+
+/* ---------- in-app: fit to screen, print, PNG ---------- */
+if(!q.get('bare')){
+  const certs=[...document.querySelectorAll('.cert')];
+  certs.forEach(c=>{ const box=document.createElement('div'); box.className='certbox'; c.parentNode.insertBefore(box,c); box.appendChild(c); });
+  const fit=()=>{ const W=Math.min(innerWidth-20, 1123*1.15); document.querySelectorAll('.certbox').forEach(b=>{ const c=b.firstChild, w=c.offsetWidth||1123, h=c.offsetHeight||794, s=W/w;
+    c.style.transform='scale('+s+')'; b.style.width=(w*s)+'px'; b.style.height=(h*s)+'px'; }); };
+  fit(); addEventListener('resize',fit); addEventListener('orientationchange',()=>setTimeout(fit,200));
+} else { const b=document.getElementById('mlbar'); if(b) b.remove(); }
+const PB=document.getElementById('mlPrint'); if(PB) PB.onclick=()=>window.print();
+const GB=document.getElementById('mlPng'); if(GB) GB.onclick=async()=>{
+  GB.disabled=true; const old=GB.textContent; GB.textContent='Making your picture\u2026';
+  try{
+    const L=await (await fetch('layout.json',{cache:'no-cache'})).json(); const st=pick||'year-1', lay=L.stages[st];
+    const img=new Image(); img.src='bg-'+st+'.jpg?v='+L.v; await img.decode();
+    await document.fonts.ready;
+    const cv=document.createElement('canvas'); cv.width=img.naturalWidth; cv.height=img.naturalHeight; const k=cv.width/L.w;
+    const x=cv.getContext('2d'); x.drawImage(img,0,0);
+    const font=(f,size)=>f.style+' '+f.weight+' '+size+'px '+f.family;
+    const spaced=(text,sp)=>[...text].reduce((s,c)=>s+x.measureText(c).width+sp,0)-sp;
+    const put=(text,f,cx,by,sp)=>{ let X=cx; for(const c of text){ x.fillText(c,X,by); X+=x.measureText(c).width+sp; } return X; };
+    const line=(f,text)=>{ if(!text) return; let size=f.size*k; x.font=font(f,size); x.fillStyle=f.color; x.textBaseline='alphabetic'; x.textAlign='left';
+      const sp=(f.spacing||0)*k; let tw=spaced(text,sp); const maxW=f.maxW*k; if(tw>maxW){ size*=maxW/tw; x.font=font(f,size); tw=spaced(text,sp); }
+      put(text,f,f.cx*k-tw/2,f.baseline*k,sp); };
+    const nm=(q.get('name')||'').slice(0,40), dt=(q.get('date')||'').slice(0,40); let no=(q.get('number')||'').slice(0,32); if(lay.numB.upper) no=no.toUpperCase();
+    line(lay.name,nm); line(lay.date,dt);
+    if(no){ const a=lay.numA, b=lay.numB, sa=a.spacing*k, sb=b.spacing*k;
+      x.font=font(a,a.size*k); const wA=spaced(a.text,sa)+sa; x.font=font(b,b.size*k); const wB=spaced(no,sb);
+      let X=a.cx*k-(wA+wB)/2; x.textBaseline='alphabetic'; x.textAlign='left';
+      x.font=font(a,a.size*k); x.fillStyle=a.color; X=put(a.text,a,X,a.baseline*k,sa);
+      x.font=font(b,b.size*k); x.fillStyle=b.color; put(no,b,X,b.baseline*k,sb); }
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    const u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download='Mode-Lab-'+((STAGES.find(s=>s.id===st)||{}).title||'certificate').replace(/\s+/g,'-')+'-certificate.png'; document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(u); a.remove(); },2000); window.__mlPng={w:cv.width,h:cv.height,bytes:blob.size,url:cv.toDataURL('image/jpeg',0.6)};
+  }catch(e){ alert('The picture could not be made on this device. Use Print or save as PDF instead.'); }
+  GB.disabled=false; GB.textContent=old; };
+
+</script>
+</body>
+</html>

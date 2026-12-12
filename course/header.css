@@ -1,0 +1,61 @@
+/* Mode Lab suite header: rules copied from Study Lab v1.93 by the build */
+:root{
+  --bg:#f4f1ea; --panel:#ffffff; --panel-2:#f7f3ea; --line:#ddd4c3; --line-2:#cfc4ae;
+  --ink:#191714; --ink-dim:#5f584d; --label:#7a7264;
+  --gold:#b8891f; --gold-ink:#1a1405; --gold-soft:rgba(184,137,31,.12);
+  --logo-green:#2fb34a; --logo-lab:#191714; --blue:#1f9bd1; --good:#2f8f3f; --bad:#c0392b;
+  --stage-1:#efe3cd; --stage-2:#d9c7a8; --stage-edge:rgba(120,90,40,.35); --dim:rgba(40,28,14,.5);
+  --ui:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --logo:'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+  --script:'Allura', 'Snell Roundhand', 'Brush Script MT', cursive;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    --bg:#0b0b0b; --panel:#141414; --panel-2:#111111; --line:#2a2a2a; --line-2:#3a3a3a;
+    --ink:#f2f2f2; --ink-dim:#b4b4b4; --label:#9a9a9a;
+    --gold:#e0b13a; --gold-ink:#130f03; --gold-soft:rgba(224,177,58,.12);
+    --logo-green:#3dd15e; --logo-lab:#ffffff; --blue:#4fc3f7; --good:#46c25a; --bad:#ef6a5a;
+    --stage-1:#3a2a1c; --stage-2:#171009; --stage-edge:rgba(224,177,58,.22); --dim:rgba(0,0,0,.6);
+  }}
+:root[data-theme="dark"]{
+  --bg:#0b0b0b; --panel:#141414; --panel-2:#111111; --line:#2a2a2a; --line-2:#3a3a3a;
+  --ink:#f2f2f2; --ink-dim:#b4b4b4; --label:#9a9a9a;
+  --gold:#e0b13a; --gold-ink:#130f03; --gold-soft:rgba(224,177,58,.12);
+  --logo-green:#3dd15e; --logo-lab:#ffffff; --blue:#4fc3f7; --good:#46c25a; --bad:#ef6a5a;
+  --stage-1:#3a2a1c; --stage-2:#171009; --stage-edge:rgba(224,177,58,.22); --dim:rgba(0,0,0,.6);
+}
+.moon{ width:44px; height:44px; border-radius:50%; border:1.5px solid var(--gold); background:transparent; color:var(--gold); display:grid; place-items:center; cursor:pointer; }
+.moon svg{ width:20px; height:20px; }
+@media (max-width:600px){.moon{ width:38px; height:38px; }}
+:root{ --paper:#fbf8f1; --paper-ink:#1d1a15; --paper-line:#cfc4ae; }
+header.suite{ display:grid; grid-template-columns:minmax(140px,1fr) auto minmax(140px,1fr); align-items:center; min-height:72px; padding:0 4px; gap:.5rem; border-bottom:2px solid var(--gold); }
+header.suite .rail-left{ display:flex; align-items:center; gap:10px; justify-self:start; min-width:0; }
+header.suite .rail-right{ display:flex; align-items:center; justify-self:end; flex-wrap:wrap; justify-content:flex-end; gap:4px; }
+header.suite .rail-center{ justify-self:center; }
+header.suite .moon{ width:28px; height:28px; flex:0 0 28px; border:1px solid #333; background:#1a1a1a; }
+header.suite .moon svg{ width:14px; height:14px; }
+:root:not([data-theme="dark"]) header.suite .moon{ background:var(--panel); border-color:var(--line-2); }
+.logo-gl{ height:56px; width:auto; object-fit:contain; flex-shrink:0; display:block; }
+.logo-gl-bass{ display:none; }
+body.inst-bass .logo-gl-guitar{ display:none; }
+body.inst-bass .logo-gl-bass{ display:block; }
+.ml-by{ font:600 .58rem system-ui,-apple-system,sans-serif; color:#9ca3af; margin-left:-6px; text-transform:lowercase; }
+.logo-dale-full{ height:28px; width:auto; max-width:96px; object-fit:contain; }
+.ml-title{ font:900 3.05rem/0.95 "Arial Black","Helvetica Neue",Impact,Arial,sans-serif; letter-spacing:-0.055em; text-transform:uppercase; white-space:nowrap; -webkit-text-stroke:1.1px currentColor; }
+.ml-title .m{ color:#22c55e; -webkit-text-stroke-color:#22c55e; }
+.ml-title .l{ color:var(--ink); -webkit-text-stroke-color:var(--ink); }
+.swap{ background:transparent; border:1.6px solid var(--gold); color:var(--gold); padding:.34rem .7rem; border-radius:999px; font:800 .72rem var(--ui); text-decoration:none; line-height:1.1; display:inline-flex; align-items:center; white-space:nowrap; }
+.swap.on{ background:var(--gold); color:#111; }
+@media (max-width:1100px){.ml-title{ font-size:2.05rem; }.logo-gl{ height:46px; }}
+@media (max-width:760px){header.suite{ grid-template-columns:auto 1fr; grid-template-areas:"left center" "right right"; padding:6px 0 8px; row-gap:6px; }header.suite .rail-left{ grid-area:left; }header.suite .rail-center{ grid-area:center; justify-self:end; }header.suite .rail-right{ grid-area:right; justify-self:stretch; justify-content:center; }.ml-title{ font-size:1.6rem; }.logo-gl{ height:40px; }.ml-by,.logo-dale-full{ display:none; }.swap{ font-size:.66rem; padding:.28rem .55rem; }}
+@media (max-width:760px){header.suite{ grid-template-columns:auto 1fr auto !important; grid-template-areas:none !important; padding:6px 0 8px !important; row-gap:0 !important; column-gap:4px !important; }header.suite .rail-left, header.suite .rail-center, header.suite .rail-right{ grid-area:auto !important; }header.suite .rail-left{ gap:6px; }header.suite .rail-center{ justify-self:center !important; }header.suite .rail-right{ justify-self:end !important; justify-content:flex-end !important; max-width:92px; gap:3px !important; }.ml-title{ font-size:1.22rem !important; }.logo-gl{ height:40px !important; }.ml-by, .logo-dale-full{ display:inline-block !important; }.logo-dale-full{ height:20px !important; max-width:72px !important; }.swap{ font-size:.5rem !important; padding:.14rem .3rem !important; border-width:1.2px !important; }}
+header.suite .moon{ border:1.5px solid var(--gold) !important; color:var(--gold) !important; background:transparent !important; }
+header.suite{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}
+header.suite .rail-right{flex-wrap:nowrap!important}
+header.suite .rail-right .swap{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-height:40px!important;min-width:40px!important;line-height:1!important;flex:0 0 auto!important}
+@media (pointer:coarse){header.suite .moon{width:40px!important;height:40px!important;flex:0 0 40px!important}}
+@media (min-width:701px) and (max-width:1024px) and (min-height:501px){header.suite .ml-title{font-size:1.9rem!important}header.suite .logo-gl{height:46px!important}header.suite .logo-dale-full{height:22px!important;max-width:78px!important}header.suite .rail-right .swap{font-size:.7rem!important;padding:0 .45rem!important}}
+@media (max-width:700px) and (orientation:portrait){header.suite{position:relative!important;display:grid!important;grid-template-columns:40px auto minmax(0,1fr) auto auto!important;grid-template-rows:44px 40px!important;padding:6px 10px 8px!important;column-gap:6px!important;row-gap:6px!important;min-height:0!important}header.suite .rail-left{display:contents!important}header.suite .moon{grid-column:1!important;grid-row:1!important;width:40px!important;height:40px!important}header.suite .logo-gl{grid-column:2!important;grid-row:1!important;height:38px!important}header.suite .ml-by{grid-column:4!important;grid-row:1!important;margin:0 -2px 0 0!important;font-size:.5rem!important}header.suite .logo-dale-full{grid-column:5!important;grid-row:1!important;justify-self:end!important;height:22px!important;max-width:76px!important}header.suite .rail-center{position:absolute!important;left:50%!important;top:28px!important;transform:translate(-50%,-50%)!important;max-width:calc(100vw - 230px)!important}header.suite .ml-title{font-size:clamp(1.12rem,5.9vw,1.75rem)!important}header.suite .rail-right{grid-column:1 / -1!important;grid-row:2!important;display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px!important;width:100%!important;max-width:none!important;margin:0!important;justify-self:stretch!important}header.suite .rail-right .swap{min-width:0!important;padding:0 2px!important;font-size:.7rem!important}}
+@media (orientation:landscape) and (max-width:950px) and (max-height:500px){header.suite{min-height:52px!important;padding:4px 8px!important}header.suite .logo-gl{height:40px!important}header.suite .logo-dale-full{height:19px!important;max-width:66px!important}header.suite .ml-title{font-size:clamp(1rem,2.7vw,1.6rem)!important}header.suite .rail-right{gap:3px!important;max-width:none!important}header.suite .rail-right .swap{padding:0 5px!important;font-size:.66rem!important}}

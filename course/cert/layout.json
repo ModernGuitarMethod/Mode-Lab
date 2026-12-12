@@ -1,0 +1,210 @@
+{
+ "v": 1,
+ "w": 1123,
+ "stages": {
+  "year-1": {
+   "name": {
+    "cx": 561.2578125,
+    "size": 58,
+    "family": "\"ML Serif\", Georgia, serif",
+    "style": "italic",
+    "weight": "500",
+    "color": "rgb(255, 255, 255)",
+    "maxW": 962.515625,
+    "spacing": 0,
+    "upper": false,
+    "baseline": 274
+   },
+   "date": {
+    "cx": 279.125,
+    "size": 20,
+    "family": "\"ML Serif\", Georgia, serif",
+    "style": "italic",
+    "weight": "400",
+    "color": "rgb(255, 255, 255)",
+    "maxW": 240,
+    "spacing": 0,
+    "upper": false,
+    "baseline": 658.6875
+   },
+   "numA": {
+    "cx": 562.5178125,
+    "size": 10.5,
+    "family": "-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "style": "normal",
+    "weight": "400",
+    "color": "rgb(156, 163, 175)",
+    "maxW": 1122.515625,
+    "spacing": 2.52,
+    "upper": true,
+    "text": "CERTIFICATE NO. ",
+    "baseline": 738.6875
+   },
+   "numB": {
+    "cx": 628.859375,
+    "size": 10.5,
+    "family": "-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "style": "normal",
+    "weight": "700",
+    "color": "rgb(212, 160, 23)",
+    "maxW": 116.71875,
+    "spacing": 2.1,
+    "upper": true,
+    "baseline": 738.6875
+   }
+  },
+  "year-2": {
+   "name": {
+    "cx": 561.2578125,
+    "size": 58,
+    "family": "\"ML Serif\", Georgia, serif",
+    "style": "italic",
+    "weight": "500",
+    "color": "rgb(255, 255, 255)",
+    "maxW": 962.515625,
+    "spacing": 0,
+    "upper": false,
+    "baseline": 274
+   },
+   "date": {
+    "cx": 279.125,
+    "size": 20,
+    "family": "\"ML Serif\", Georgia, serif",
+    "style": "italic",
+    "weight": "400",
+    "color": "rgb(255, 255, 255)",
+    "maxW": 240,
+    "spacing": 0,
+    "upper": false,
+    "baseline": 658.6875
+   },
+   "numA": {
+    "cx": 562.5178125,
+    "size": 10.5,
+    "family": "-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "style": "normal",
+    "weight": "400",
+    "color": "rgb(156, 163, 175)",
+    "maxW": 1122.515625,
+    "spacing": 2.52,
+    "upper": true,
+    "text": "CERTIFICATE NO. ",
+    "baseline": 738.6875
+   },
+   "numB": {
+    "cx": 628.859375,
+    "size": 10.5,
+    "family": "-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "style": "normal",
+    "weight": "700",
+    "color": "rgb(212, 160, 23)",
+    "maxW": 116.71875,
+    "spacing": 2.1,
+    "upper": true,
+    "baseline": 738.6875
+   }
+  },
+  "year-3": {
+   "name": {
+    "cx": 561.2578125,
+    "size": 58,
+    "family": "\"ML Serif\", Georgia, serif",
+    "style": "italic",
+    "weight": "500",
+    "color": "rgb(255, 255, 255)",
+    "maxW": 962.515625,
+    "spacing": 0,
+    "upper": false,
+    "baseline": 274
+   },
+   "date": {
+    "cx": 279.125,
+    "size": 20,
+    "family": "\"ML Serif\", Georgia, serif",
+    "style": "italic",
+    "weight": "400",
+    "color": "rgb(255, 255, 255)",
+    "maxW": 240,
+    "spacing": 0,
+    "upper": false,
+    "baseline": 658.6875
+   },
+   "numA": {
+    "cx": 562.5178125,
+    "size": 10.5,
+    "family": "-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "style": "normal",
+    "weight": "400",
+    "color": "rgb(156, 163, 175)",
+    "maxW": 1122.515625,
+    "spacing": 2.52,
+    "upper": true,
+    "text": "CERTIFICATE NO. ",
+    "baseline": 738.6875
+   },
+   "numB": {
+    "cx": 628.859375,
+    "size": 10.5,
+    "family": "-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "style": "normal",
+    "weight": "700",
+    "color": "rgb(212, 160, 23)",
+    "maxW": 116.71875,
+    "spacing": 2.1,
+    "upper": true,
+    "baseline": 738.6875
+   }
+  },
+  "graduate": {
+   "name": {
+    "cx": 561.2578125,
+    "size": 62,
+    "family": "\"ML Serif\", Georgia, serif",
+    "style": "italic",
+    "weight": "500",
+    "color": "rgb(255, 255, 255)",
+    "maxW": 962.515625,
+    "spacing": 0,
+    "upper": false,
+    "baseline": 278
+   },
+   "date": {
+    "cx": 271.625,
+    "size": 20,
+    "family": "\"ML Serif\", Georgia, serif",
+    "style": "italic",
+    "weight": "400",
+    "color": "rgb(255, 255, 255)",
+    "maxW": 240,
+    "spacing": 0,
+    "upper": false,
+    "baseline": 656.6875
+   },
+   "numA": {
+    "cx": 562.5178125,
+    "size": 10.5,
+    "family": "-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "style": "normal",
+    "weight": "400",
+    "color": "rgb(156, 163, 175)",
+    "maxW": 1122.515625,
+    "spacing": 2.52,
+    "upper": true,
+    "text": "CERTIFICATE NO. ",
+    "baseline": 738.6875
+   },
+   "numB": {
+    "cx": 628.859375,
+    "size": 10.5,
+    "family": "-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "style": "normal",
+    "weight": "700",
+    "color": "rgb(212, 160, 23)",
+    "maxW": 116.71875,
+    "spacing": 2.1,
+    "upper": true,
+    "baseline": 738.6875
+   }
+  }
+ }
+}

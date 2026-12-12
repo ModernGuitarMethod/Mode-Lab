@@ -42,7 +42,12 @@
   checkVersion();
 
   /* ---------- lab header: Lessons + 3D (ml-nav-extra) ----------
-     Lessons opens Study Lab's subject list; 3D opens 3D Lab with this lab's current settings when it has a Play in 3D link. */
+     Lessons opens the weekly course (Lessons page); Study Lab's subject list stays on the Study pill.
+     3D opens 3D Lab with this lab's current settings when it has a Play in 3D link. */
+  function lessonsUrl(){
+    var useHtml=/\.html$/i.test(location.pathname)||!!location.port;
+    return useHtml?"Lessons.html":"Lessons";
+  }
   function studyHubUrl(ver){
     var base="Study-Lab-v"+ver;
     var useHtml=/\.html$/i.test(location.pathname)||!!location.port;
@@ -56,6 +61,7 @@
     if(!header) return;
     var ver=(m&&m[2])||"1.93", here=(m&&m[1])||"";
     if(!here && /3D-Lab/i.test(location.pathname)) here="3D";
+    if(!here && /\/Lessons(\.html)?$/i.test(location.pathname)) here="Lessons";
     var st=document.createElement("style");
     st.textContent="header .rail-right .ml-nx{border-color:#e6b422!important;color:#e6b422!important;background:rgba(230,180,34,.10)!important}"+
       "header .rail-right .ml-nx.on{background:#e6b422!important;color:#111!important}"+
@@ -65,15 +71,11 @@
       (rail?"":"#mlNxRow{display:flex!important;margin:4px auto}");
     document.head.appendChild(st);
     var les=document.createElement("a"); les.className="swap ml-nx"; les.id="lessonsSwap"; les.target="_top"; les.textContent="Lessons";
-    les.href=here==="Study"?"#hubGrid":studyHubUrl(ver);
+    les.href=lessonsUrl();
+    if(here==="Lessons"){ les.className+=" on"; les.setAttribute("aria-current","page"); }
     les.addEventListener("click",function(e){
-      if(here==="Study"){
-        var g=document.getElementById("hubGrid");
-        if(g){ e.preventDefault(); g.scrollIntoView({behavior:"smooth",block:"start"}); }
-        return;
-      }
       e.preventDefault();
-      location.href=studyHubUrl(ver);
+      location.href=lessonsUrl();
     });
     if(here==="Study" && location.hash==="#hubGrid") setTimeout(function(){ var g=document.getElementById("hubGrid"); if(g) g.scrollIntoView({block:"start"}); }, 400);
     var d3=document.createElement("a"); d3.className="swap ml-nx"; d3.id="lab3dSwap"; d3.target="_top"; d3.textContent="3D"; d3.title="Play in 3D";
@@ -96,10 +98,7 @@
       var c=a.cloneNode(true); c.id=a.id+"Row"; c.className=(a.className||"").replace(/\bswap\b/g,"").trim();
       c.addEventListener("click",function(e){
         e.preventDefault();
-        if(a.id==="lessonsSwap"){
-          if(here==="Study"){ var g=document.getElementById("hubGrid"); if(g){ g.scrollIntoView({behavior:"smooth",block:"start"}); return; } }
-          location.href=studyHubUrl(ver); return;
-        }
+        if(a.id==="lessonsSwap"){ location.href=lessonsUrl(); return; }
         if(here==="3D") return;
         var p=document.getElementById("play3d")||document.getElementById("play3dDock");
         if(p){ p.click(); return; }
