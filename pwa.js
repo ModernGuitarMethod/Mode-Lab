@@ -67,13 +67,14 @@
       "header .rail-right .ml-nx.on{background:#e6b422!important;color:#111!important}"+
       "#mlNxRow{display:none;justify-content:center;gap:10px;margin:6px auto 4px;padding:0 10px}"+
       "#mlNxRow a{display:inline-flex;align-items:center;padding:.34rem 1.1rem;border:1px solid #e6b422;border-radius:999px;color:#e6b422;background:rgba(230,180,34,.10);font:800 .78rem/1.1 system-ui,sans-serif;text-decoration:none}"+
-      "#mlNxRow a{min-height:40px;box-sizing:border-box;padding:.4rem 1.2rem;font-size:.85rem}"+
+      "#mlNxRow a{box-sizing:border-box}"+
+      "header .rail-left a#lessonsSwapLeft.swap{display:inline-flex;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-height:40px!important;line-height:1!important}"+
+      "@media (min-width:701px) and (max-width:1100px){html body header .rail-right{gap:3px!important;column-gap:3px!important}html body header .rail-right .swap{padding-left:.3rem!important;padding-right:.3rem!important;min-width:0!important}}"+
+      "@media (min-width:701px) and (max-width:880px){html body header.suite .rail-right{max-width:none!important;gap:2px!important;column-gap:2px!important}html body header.suite .rail-right .swap{min-width:32px!important;width:32px!important;padding-left:0!important;padding-right:0!important;font-size:.6rem!important}}"+
+      "@media (max-width:700px) and (orientation:portrait){#mlNxRow a.swap{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-height:40px!important;min-width:40px!important;padding:0 .6rem!important;font-size:.7rem!important;line-height:1!important}}"+
       "html body header .rail-right a#lessonsSwap{display:none!important}"+
       "@media (max-width:1199px){html body header .rail-right a.swap.ml-nx{display:none!important}#mlNxRow{display:flex}}"+
-      "header .rail-left a#lessonsSwapLeft{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:40px;min-width:44px;box-sizing:border-box;padding:0 1.1rem;margin-left:4px;border:1px solid #e6b422;border-radius:999px;color:#e6b422;background:rgba(230,180,34,.10);font:800 .85rem/1 system-ui,-apple-system,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}"+
-      "header .rail-left a#lessonsSwapLeft.on{background:#e6b422;color:#111}"+
-      "@media (max-width:1000px){header .rail-left a#lessonsSwapLeft{padding:0 .8rem;margin-left:0;font-size:.8rem}header .rail-left{gap:8px!important}}"+
-      "@media (min-width:701px) and (max-width:1000px){html body header .rail-right{gap:4px!important}html body header .rail-center .ml-title{font-size:1.5rem!important}html body header.suite{grid-template-columns:auto minmax(0,1fr) auto!important;column-gap:8px!important}html body header.suite .rail-center{justify-content:center}html body header.suite .rail-center .ml-title{font-size:1.35rem!important;white-space:nowrap}}"+
+      "header .rail-left a#lessonsSwapLeft{flex:0 0 auto;cursor:pointer;text-decoration:none}"+
       "#lessonsSwapRow{display:none!important}"+
       "@media (max-width:700px) and (orientation:portrait){header .rail-left a#lessonsSwapLeft{display:none!important}#lessonsSwapRow{display:inline-flex!important}}"+
       (rail?"":"#mlNxRow{display:flex!important;margin:4px auto}");
@@ -96,8 +97,8 @@
     });
     var left=document.querySelector("header .rail-left");
     if(left){
-      var ll=document.createElement("a"); ll.id="lessonsSwapLeft"; ll.target="_top"; ll.textContent="Lessons"; ll.href=lessonsUrl();
-      if(here==="Lessons"){ ll.className="on"; ll.setAttribute("aria-current","page"); }
+      var ll=document.createElement("a"); ll.className="swap"; ll.id="lessonsSwapLeft"; ll.target="_top"; ll.textContent="Lessons"; ll.href=lessonsUrl();
+      if(here==="Lessons"){ ll.className="swap on"; ll.setAttribute("aria-current","page"); }
       ll.addEventListener("click",function(e){ e.preventDefault(); location.href=lessonsUrl(); });
       left.appendChild(ll);
     }
@@ -110,7 +111,7 @@
        The row links navigate themselves (location.href) — do not click a display:none header <a> (iPad Safari drops that). */
     var row=document.createElement("div"); row.id="mlNxRow";
     [les,d3].forEach(function(a){
-      var c=a.cloneNode(true); c.id=a.id+"Row"; c.className=(a.className||"").replace(/\bswap\b/g,"").trim();
+      var c=a.cloneNode(true); c.id=a.id+"Row"; c.className=(a.className||"").trim();
       c.addEventListener("click",function(e){
         e.preventDefault();
         if(a.id==="lessonsSwap"){ location.href=lessonsUrl(); return; }
