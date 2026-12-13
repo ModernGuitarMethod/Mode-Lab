@@ -9938,7 +9938,8 @@ try{ atCheck(); }catch(e){}
     const subject=QS.get('subject'), lesson=QS.get('lesson'), stepQ=parseInt(QS.get('step')||'1',10)||1, part=QS.get('part'), lid=QS.get('lid');
     if(!subject && !lesson && !lid) return;
     let L=(lid&&MAN.byId[lid])||MAN.byStudy[subject+'|'+lesson]||null;
-    if(!L){ ML.log('route-unknown',{subject,lesson}); return; }   /* unknown: Study opens normally */
+    if(!L){ if(subject && !lesson && !lid && SUBJECTS.some(S=>S.id===subject)){ try{ openSubject(subject); }catch(e){} window.scrollTo({top:0}); return; }   /* ?subject= alone opens that subject (guided lessons) */
+      ML.log('route-unknown',{subject,lesson}); return; }   /* unknown: Study opens normally */
     const here=location.pathname+location.search, ret=ML.ssGet(RET);
     const navType=((performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{}).type;
     const isReturn=!!(ret && (Date.now()-ret.at)<60*60*1000 && (rel(ret.route)===here || (ret.lid===L.id)));
