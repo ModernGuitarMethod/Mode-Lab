@@ -952,8 +952,8 @@ header.suite .rail-right .swap{display:inline-flex!important;align-items:center!
     <div class="rightbar">
     <div class="ctl" id="ctlVoice"><span class="ctl-lbl" id="voiceGrpLbl">Narrator</span><div class="ctl-row">
     <div class="seg" id="isel" role="group" aria-labelledby="voiceGrpLbl" hidden>
-      <button data-i="f" aria-pressed="true">Female</button>
-      <button data-i="m" aria-pressed="false">Male</button>
+      <button data-i="f" aria-pressed="true">Bri</button>
+      <button data-i="m" aria-pressed="false">Jules</button>
     </div>
     <button class="voice" id="voice" aria-pressed="true" aria-label="Voice instructions">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
@@ -2061,7 +2061,7 @@ $('isel').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!
   instructor=b.dataset.i; try{ localStorage.setItem('kl-instructor',instructor); }catch(_){}
   updateInstructor(); heard=true; if(!voiceOn){ voiceOn=true; updateVoiceBtn(); }
   pickVoice(); if(KLN.voiceNote){ hint(KLN.voiceNote); setTimeout(()=>hint(null),9000); }
-  speak(instructor==='f'?"Hi, I'll be your instructor.":"G'day, I'll be your instructor."); });
+  speak(instructor==='f'?"Hi, I'm Bree, and I'll be your instructor.":"G'day, I'm Jules, and I'll be your instructor."); });
 $('voice').addEventListener('click',()=>{ voiceOn=!voiceOn; heard=true; try{ localStorage.setItem('anat-voice',voiceOn?'on':'off'); }catch(e){}
   updateVoiceBtn(); if(voiceOn) speakCurrent(); else stopVoice(); });
 const KL_OPEN=["Alright, let\u2019s get into it.","Great to have you here.","Okay, this one\u2019s fun.","Let\u2019s dive in.","Here we go."];

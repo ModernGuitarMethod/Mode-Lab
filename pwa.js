@@ -381,3 +381,33 @@
   function ready(fn){ if(document.readyState==="complete") fn(); else window.addEventListener("load",fn); }
   ready(function(){ setTimeout(function(){ open(false); },700); });
 })();
+
+/* ---------- guided lessons: "Back to lesson" pill on a lab opened from a lesson step (mlw = week, mls = step),
+   and mlfocus=<element id> gently highlights the control the step is about. ---------- */
+(function(){
+  try{
+    var D=document, L=location, file=(L.pathname.split("/").pop()||"");
+    if(/^Lessons(\.html)?$/i.test(file)){ try{ sessionStorage.removeItem("ml-guide-ret"); }catch(e){} return; }
+    var K="ml-guide-ret", q=new URLSearchParams(L.search||""), w=parseInt(q.get("mlw")||"0",10), s=parseInt(q.get("mls")||"-1",10), r=null, fid=q.get("mlfocus");
+    if(w>0 && w<=200 && s>=0 && s<80){ r={w:w,s:s,at:Date.now()}; try{ sessionStorage.setItem(K,JSON.stringify(r)); }catch(e){} }
+    else { try{ r=JSON.parse(sessionStorage.getItem(K)||"null"); }catch(e){ r=null; } if(r && (!r.at || Date.now()-r.at>6*3600*1000)) r=null; }
+    if(fid && !/^[\w-]{1,40}$/.test(fid)) fid=null;
+    var CSS="#mlBackLesson{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:#d4a017;color:#111!important;font:800 15px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.4);border:1px solid rgba(0,0,0,.25)}"+
+      "#mlBackLesson small{font-weight:700;font-size:12.5px;opacity:.75}#mlBackLesson:focus-visible{outline:3px solid #fff;outline-offset:2px}"+
+      ".ml-guide-hl{animation:mlGuideHl 1.2s ease-in-out 4;border-radius:10px}@keyframes mlGuideHl{0%,100%{box-shadow:0 0 0 0 rgba(212,160,23,0)}50%{box-shadow:0 0 0 5px rgba(212,160,23,.85)}}";
+    function add(){
+      if(!r && !fid) return;
+      var st=D.createElement("style"); st.textContent=CSS; D.head.appendChild(st);
+      if(r && !D.getElementById("mlBackLesson")){
+        var a=D.createElement("a"); a.id="mlBackLesson"; a.href="Lessons.html?w="+r.w+"&step="+(r.s+1); a.target="_top";
+        a.innerHTML='<span aria-hidden="true">&#8592;</span> Back to lesson <small>Week '+r.w+'</small>';
+        a.addEventListener("click",function(){ try{ sessionStorage.removeItem(K); }catch(e){} });
+        D.body.appendChild(a);
+      }
+      if(fid) setTimeout(function(){ var el=D.getElementById(fid); if(!el) return; el.classList.add("ml-guide-hl");
+        var b=el.getBoundingClientRect(); if(b.top>innerHeight-80 || b.bottom<0) el.scrollIntoView({behavior:"smooth",block:"center"});
+        setTimeout(function(){ el.classList.remove("ml-guide-hl"); },5200); },1400);
+    }
+    if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",add); else add();
+  }catch(e){}
+})();

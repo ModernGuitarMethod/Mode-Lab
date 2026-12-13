@@ -219,3 +219,27 @@ html[data-theme="light"] .story[data-t="Practice and rehearsal"] .st-kind{color:
 .smenu .sm-byo ol{margin:4px 0 6px 1.2em;padding:0}
 .smenu .sm-fb{margin:8px 0 4px}
 .smenu .sm-legal{margin:6px 0 0;font-size:13px;color:var(--ink-dim)}
+
+/* guided lesson */
+.guide{margin:14px 0 18px;padding:16px 16px 14px;border:1px solid rgba(212,160,23,.6);border-radius:16px;background:linear-gradient(180deg,rgba(212,160,23,.10),rgba(212,160,23,.03))}
+.guide .g-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.guide .g-where{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px;color:#d4a017}
+.guide .g-count{font-size:13px;opacity:.8}
+.guide .g-teacher{margin-left:auto;display:inline-flex;border:1px solid #d4a017;border-radius:999px;overflow:hidden}
+.guide .g-teacher button{appearance:none;border:0;background:transparent;color:inherit;font:700 13px/1 system-ui,-apple-system,sans-serif;min-height:36px;min-width:58px;padding:0 10px;cursor:pointer}
+.guide .g-teacher button[aria-pressed=true]{background:#d4a017;color:#111}
+.guide .g-ico{appearance:none;border:1px solid #d4a017;background:transparent;color:inherit;border-radius:999px;min-width:40px;min-height:36px;font-size:16px;cursor:pointer}
+.guide .g-ico.talking{box-shadow:0 0 0 3px rgba(212,160,23,.35)}
+.guide .g-dots{display:flex;gap:4px;margin:12px 0 4px;flex-wrap:wrap}
+.guide .g-dots i{flex:1 1 0;min-width:8px;height:5px;border-radius:3px;background:rgba(127,127,127,.35)}
+.guide .g-dots i.done{background:rgba(212,160,23,.55)}.guide .g-dots i.on{background:#d4a017}
+.guide .g-say{font-size:clamp(17px,2.1vw,21px);line-height:1.45;font-weight:600;margin:10px 0 8px}
+.guide .g-pts{margin:0 0 10px;padding-left:1.25em;font-size:15px;line-height:1.45;opacity:.92}
+.guide .g-pts li{margin:3px 0}
+.guide .g-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.guide .g-acts .btn{min-height:48px;font-size:16px}
+.guide .g-acts #gOpen,.guide .g-acts #gAct,.guide .g-acts #gDone{flex:1 1 220px;justify-content:center;text-align:center}
+.guide .g-back[disabled]{opacity:.4}
+.g-hl{outline:3px solid #d4a017;outline-offset:4px;border-radius:12px;transition:outline-color .6s}
+.wlinks{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+@media (max-width:520px){.guide{padding:13px 12px}.guide .g-teacher{margin-left:0}.guide .g-acts .btn{flex:1 1 auto}}

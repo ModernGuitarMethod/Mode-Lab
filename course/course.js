@@ -40,11 +40,11 @@ function idxItems(Y){ var a=[]; Y.weeks.forEach(function(w){ w.items.forEach(fun
 function yearCount(Y){ var all=idxItems(Y), d=all.filter(function(x){ return S.items[x.id]; }).length; return {all:all.length,done:d}; }
 /* ---------- routing: ?w=N week, ?view=results, ?y=N year list. Every view opens at the top. ---------- */
 function route(){ var q=new URLSearchParams(location.search); return {w:parseInt(q.get("w")||"0",10)||0, view:q.get("view")||"", y:parseInt(q.get("y")||"0",10)||0}; }
-function go(qs, keep){ saveScroll(); narStop(true); history.pushState({}, "", location.pathname+(qs?"?"+qs:"")); render(true); }
+function go(qs, keep){ saveScroll(); narStop(true); gStop(); history.pushState({}, "", location.pathname+(qs?"?"+qs:"")); render(true); }
 function saveScroll(){ try{ var st=JSON.parse(sessionStorage.getItem("ml-course-scroll")||"{}"); st[location.search||"home"]=Math.round(W.scrollY); sessionStorage.setItem("ml-course-scroll",JSON.stringify(st)); }catch(e){} }
 function restoreScroll(){ try{ var st=JSON.parse(sessionStorage.getItem("ml-course-scroll")||"{}"), y=st[location.search||"home"]; if(y) W.scrollTo(0,y); }catch(e){} }
 W.addEventListener("popstate",function(){ narStop(true); render(false); });
-W.addEventListener("pagehide",function(){ saveScroll(); narStop(true); });
+W.addEventListener("pagehide",function(){ saveScroll(); narStop(true); try{ gStop(); }catch(e){} });
 W.addEventListener("pageshow",function(e){ if(e.persisted && IDX){ if(testmeSync()) render(false); } });
 D.addEventListener("visibilitychange",function(){ if(!D.hidden && IDX && testmeSync()) render(false, true); });
 D.addEventListener("click",function(e){
@@ -167,10 +167,10 @@ function renderWeek(w, fresh, keepY){
     var h='<nav class="crumbs" aria-label="Course"><a class="btn sm" href="?y='+Y.year+'" data-go="y='+Y.year+'">&#8592; Year '+Y.year+' weeks</a>'+
       (prev?'<a class="btn sm" href="?w='+prev+'" data-go="w='+prev+'">Week '+prev+'</a>':'')+(next?'<a class="btn sm" href="?w='+next+'" data-go="w='+next+'">Week '+next+' &#8594;</a>':'')+'</nav>';
     h+='<div class="whead"><div class="kicker">Year '+Y.year+' · Week '+w+' of 200</div><h1>'+W0.title+'</h1>'+(W0.meta?'<p class="meta">'+W0.meta+'</p>':'')+'</div>';
-    h+='<div class="wactions"><button type="button" class="btn fill" id="narStart">&#9654; Start the lesson with narration</button>'+
-      '<a class="btn" href="#sec-prove" data-jump="sec-prove">Prove it</a><a class="btn" href="#sec-practice" data-jump="sec-practice">Practice and study</a></div>';
+    h+='<section class="guide" id="guide" aria-label="Guided lesson" aria-live="polite"><p class="muted">Loading your guided lesson…</p></section>'+
+      '<div class="wlinks"><a class="btn sm" href="#sec-prove" data-jump="sec-prove">Prove it</a><a class="btn sm" href="#sec-practice" data-jump="sec-practice">Practice and study</a></div>';
     var pos=(S.pos||{})[w]; if(pos && pos!=="why" && $("sec-"+pos)===null) {}
-    if(pos && pos!=="why") h+='<div class="pickup"><button type="button" class="btn sm" data-jump="sec-'+esc(pos)+'">Pick up where you left off: '+esc(KLABEL[pos]||pos)+'</button></div>';
+    if(false) h+='<div class="pickup"><button type="button" class="btn sm" data-jump="sec-'+esc(pos)+'">Pick up where you left off: '+esc(KLABEL[pos]||pos)+'</button></div>';
     if(W0.why) h+='<div class="why" id="sec-why"><b class="l">Why this week matters</b><p>'+W0.why+'</p></div>';
     if(W0.pre) h+=blocksHTML(W0.pre);
     if(W0.words&&W0.words.length) h+='<details class="words"><summary>New words this week ('+W0.words.length+')</summary><dl class="wl">'+W0.words.map(function(x){ return "<dt>"+x[0]+"</dt><dd>"+x[1]+"</dd>"; }).join("")+'</dl></details>';
@@ -188,7 +188,7 @@ function renderWeek(w, fresh, keepY){
 }
 var posT=0;
 function wireWeek(w){
-  $("narStart").addEventListener("click",function(){ narStart(w); });
+  guideInit(w);
   $("wDone").addEventListener("click",function(){ if(S.done[w]) delete S.done[w]; else S.done[w]=Date.now(); save(); var b=$("wDone"); b.classList.toggle("fill",!!S.done[w]); b.setAttribute("aria-pressed",!!S.done[w]); b.innerHTML=S.done[w]?"&#10003; Week done":"Mark this week done"; });
   [].forEach.call(APP.querySelectorAll("[data-jump]"),function(b){ b.addEventListener("click",function(e){ e.preventDefault(); var t=$(b.getAttribute("data-jump")); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); }); });
   [].forEach.call(APP.querySelectorAll(".day"),function(b){ b.addEventListener("click",function(){ var i=+b.getAttribute("data-day"), a=S.hw[w]||[0,0,0,0,0]; a[i]=a[i]?0:1; S.hw[w]=a; save(); b.classList.toggle("on",!!a[i]); b.setAttribute("aria-pressed",!!a[i]); $("hwn").textContent=a.filter(Boolean).length+" of 3 to 5 days"; }); });
@@ -295,14 +295,83 @@ D.addEventListener("click",function(e){
   if(t.hasAttribute("data-styles-clear")){ S.styles=[]; save(); menusRefresh(); toast("Styles cleared"); return; }
   var k=t.getAttribute("data-style"), a=myStyles(), i=a.indexOf(k); if(i>=0) a.splice(i,1); else a.push(k); S.styles=a; save(); menusRefresh();
 });
+
+/* ---------- guided lesson (Dale, 13 Dec 2026): short lines from Bri or Jules, then a tap opens the right lab at the right spot.
+   Progress lives in ml-course-v1 as S.guide[week] = {s: step, seen: {step: 1}}. ---------- */
+var GUIDE={}, GW=0, GI=0, GS=[], GNAR=null, gTalking=false;
+var GV="1.93-4";
+var GKL={why:"Why this week",check:"Check-in",skill:"New skill",drill:"Drill",song:"Song study",create:"Create",practice:"Practice and study",prove:"Prove it",done:"Tick it off"};
+var GLAB={study:"Study Lab",fret:"Fret Lab",jam:"Jam Lab",chord:"Chord Lab",tab:"Tab Lab",song:"Songwriter Lab",mode:"Mode Lab","3d":"3D Lab"};
+function guideData(w){ var b=blockOf(w); if(!b) return Promise.resolve(null);
+  if(GUIDE[b.f]) return Promise.resolve(GUIDE[b.f][w]||null);
+  return getJSON("course/data/g"+b.f+".json?v="+GV+"&h="+b.h).then(function(j){ GUIDE[b.f]=j.weeks; return j.weeks[w]||null; }).catch(function(){ GUIDE[b.f]={}; return null; }); }
+function gState(w){ S.guide=S.guide||{}; var g=S.guide[w]; if(!g||typeof g!=="object") g=S.guide[w]={s:0,seen:{}}; g.seen=g.seen||{}; return g; }
+function gSay(t){ return String(t||"").replace(/\{T\}/g, teacherName()); }
+function gSpeech(t){ return gSay(t).replace(/\bBri\b/g,"Bree"); }
+function gHref(st){
+  var h=st.href||""; if(!h) return "";
+  if(/[?&]lab=jam\b/.test(h)) h=jamHref(h,"");
+  return h+(h.indexOf("?")>=0?"&":"?")+"mlw="+GW+"&mls="+GI;
+}
+function gNarr(){ if(GNAR||!W.MLNarrator) return GNAR; GNAR=W.MLNarrator.create({ talking:function(on){ gTalking=!!on; var b=$("gVoice"); if(b) b.classList.toggle("talking",!!on); }, isTalking:function(){ return gTalking; } }); return GNAR; }
+function gSpeak(){ var N=gNarr(), st=GS[GI]; if(!st) return; if(N && N.hasTTS && voiceOn()){ try{ N.stop(); }catch(e){} N.speak(gSpeech(st.say)); } }
+function gStop(){ if(GNAR) try{ GNAR.stop(); }catch(e){} gTalking=false; }
+function guideRender(speak){
+  var el=$("guide"); if(!el) return; var st=GS[GI]; if(!st){ el.hidden=true; return; }
+  var g=gState(GW), seen=!!g.seen[GI], n=GS.length, tg=teacherGender();
+  var h='<div class="g-top"><span class="g-where">'+esc(GKL[st.k]||"Lesson")+'</span><span class="g-count">Step '+(GI+1)+' of '+n+'</span>'+
+    '<span class="g-teacher" role="group" aria-label="Your guide"><button type="button" data-gt="f" aria-pressed="'+(tg==="f")+'">Bri</button><button type="button" data-gt="m" aria-pressed="'+(tg==="m")+'">Jules</button></span>'+
+    '<button type="button" class="g-ico" id="gVoice" aria-label="'+(voiceOn()?"Hear this step again":"Voice is off")+'">'+(voiceOn()?"&#128266;":"&#128263;")+'</button></div>';
+  h+='<div class="g-dots" aria-hidden="true">'+GS.map(function(x,i){ return '<i class="'+(i===GI?"on":(g.seen[i]||i<GI?"done":""))+'"></i>'; }).join("")+'</div>';
+  h+='<p class="g-say">'+esc(gSay(st.say))+'</p>';
+  if(st.pts&&st.pts.length) h+='<ul class="g-pts">'+st.pts.map(function(p){ return "<li>"+esc(p)+"</li>"; }).join("")+'</ul>';
+  var next='<button type="button" class="btn g-next" id="gNext">'+(GI<n-1?'Next &#8594;':'Finish')+'</button>';
+  var main="";
+  if(st.href){ var lab=GLAB[st.lab]||"the lab";
+    main='<a class="btn '+(seen?'':'fill ')+'g-open" id="gOpen" href="'+esc(gHref(st))+'" target="_top">'+esc(seen?(st.btn||"Open "+lab)+" again":(st.btn||"Open "+lab))+' &#8599;</a>';
+    if(seen) next=next.replace('class="btn g-next"','class="btn fill g-next"'); }
+  else if(st.act==="done"){ main='<button type="button" class="btn fill" id="gDone">'+(S.done[GW]?'&#10003; Week done':'Mark this week done')+'</button>'; next=(GW<200?'<a class="btn g-next" href="?w='+(GW+1)+'" data-go="w='+(GW+1)+'">Next: week '+(GW+1)+' &#8594;</a>':''); }
+  else if(st.act){ main='<button type="button" class="btn fill" id="gAct">'+esc(st.btn||"Show me")+'</button>'; }
+  else next=next.replace('class="btn g-next"','class="btn fill g-next"');
+  h+='<div class="g-acts"><button type="button" class="btn g-back" id="gBack"'+(GI?'':' disabled')+'>&#8592; Back</button>'+main+next+'</div>';
+  el.innerHTML=h; el.hidden=false;
+  if(speak) gSpeak();
+}
+function guideGo(i, speak){ gStop(); GI=Math.max(0,Math.min(GS.length-1,i)); var g=gState(GW); g.s=GI; save(); guideRender(speak); var el=$("guide"); if(el){ var r=el.getBoundingClientRect(); if(r.top<0) el.scrollIntoView({behavior:"smooth",block:"start"}); } }
+function guideInit(w){
+  var el=$("guide"); if(!el) return;
+  guideData(w).then(function(steps){
+    if(!steps||!steps.length){ el.innerHTML='<p class="muted">The guided steps for this week are on their way. Work through the sections below for now.</p>'; return; }
+    GW=w; GS=steps; var g=gState(w), q=new URLSearchParams(location.search), sp=parseInt(q.get("step")||"0",10);
+    if(sp>0){ GI=Math.min(steps.length-1,sp-1); g.seen[GI]=1; g.s=GI; save(); history.replaceState(history.state,"",location.pathname+"?w="+w); }
+    else GI=Math.min(steps.length-1, g.s||0);
+    guideRender(false);
+  });
+  el.addEventListener("click",function(e){
+    var t=e.target.closest&&e.target.closest("button,a"); if(!t||!el.contains(t)) return;
+    if(t.id==="gNext"){ if(GI<GS.length-1) guideGo(GI+1,true); else { gStop(); toast("That's this week. Nice work."); } return; }
+    if(t.id==="gBack"){ guideGo(GI-1,true); return; }
+    if(t.id==="gVoice"){ if(!voiceOn()){ try{ localStorage.setItem("anat-voice","on"); }catch(_){} guideRender(true); return; } if(gTalking) gStop(); else gSpeak(); return; }
+    if(t.hasAttribute("data-gt")){ var x=t.getAttribute("data-gt"); try{ localStorage.setItem("kl-instructor",x); }catch(_){} teacherSync(); guideRender(true); return; }
+    if(t.id==="gOpen"){ var g=gState(GW); g.seen[GI]=1; g.s=GI; save(); gStop(); saveScroll(); return; }
+    if(t.id==="gDone"){ S.done[GW]=Date.now(); save(); var b=$("wDone"); if(b){ b.classList.add("fill"); b.setAttribute("aria-pressed","true"); b.innerHTML="&#10003; Week done"; } toast("Week "+GW+" done. See you at your next practice."); guideRender(false); return; }
+    if(t.id==="gAct"){ var st=GS[GI], id=st.act==="menu"?null:("sec-"+st.act), tgt=null;
+      if(st.act==="menu"){ tgt=D.querySelector(".smenu"); if(tgt){ var bx=tgt.querySelector(".sm-styles"), tb=tgt.querySelector("[data-styles-toggle]"); if(bx&&!myStyles().length){ bx.hidden=false; if(tb) tb.setAttribute("aria-expanded","true"); } } }
+      else tgt=$(id);
+      var g2=gState(GW); g2.seen[GI]=1; save();
+      if(tgt){ tgt.classList.add("g-hl"); setTimeout(function(){ tgt.classList.remove("g-hl"); },2600); tgt.scrollIntoView({behavior:"smooth",block:"start"}); }
+      guideRender(false); return; }
+  });
+}
+
 /* ---------- narration player: reads the week like a teacher, pausing at each [wait] until Ready ---------- */
 var NAR=null, NQ=[], NI=0, NST="idle", NW=0, talking=false, spokeAt=0, helpCue=null, narGen=0;
 function narr(){ if(NAR||!W.MLNarrator) return NAR; NAR=W.MLNarrator.create({ talking:function(on){ var was=talking; talking=!!on; if(was&&!on) narSpoken(); }, isTalking:function(){ return talking; } }); return NAR; }
-/* Week 1 welcome: the teacher is named for the chosen narrator. Female narrator (the default) = Brie, male narrator = Dale.
+/* Week 1 welcome: the teacher is named for the chosen narrator. Female narrator (the default) = Bri (said "Bree"), male narrator = Jules.
    The choice is the same kl-instructor setting Study Lab uses. */
 function teacherGender(){ try{ var s=localStorage.getItem("kl-instructor"); if(s==="f"||s==="m") return s; }catch(e){} return "f"; }
-function teacherName(){ return teacherGender()==="m"?"Dale":"Brie"; }
-function withTeacher(t){ return NW===1 && typeof t==="string" ? t.replace(/\bmy name is (Brie|Dale)\b/, "my name is "+teacherName()) : t; }
+function teacherName(){ return teacherGender()==="m"?"Jules":"Bri"; }
+function withTeacher(t){ return NW===1 && typeof t==="string" ? t.replace(/\bmy name is (Brie|Bri|Dale|Jules)\b/, "my name is "+teacherName()) : t; }
 function teacherSync(){ var g=teacherGender(); ["f","m"].forEach(function(x){ var b=$("narT_"+x); if(b) b.setAttribute("aria-pressed", x===g?"true":"false"); }); }
 function teacherSet(g){
   if(g===teacherGender()) return;
