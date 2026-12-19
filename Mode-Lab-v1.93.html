@@ -1728,7 +1728,8 @@ const FAMILIES = {
     "Minor Pentatonic": { iv:[0,3,5,7,10],      formula:"1  ♭3  4  5  ♭7", tip:"Five-note minor · the first box most guitarists learn", flats:true },
     "Minor Blues":      { iv:[0,3,5,6,7,10],    formula:"1  ♭3  4  ♭5  5  ♭7", tip:"Minor pentatonic plus the blue note (♭5)", flats:true },
     "Major Blues":      { iv:[0,2,3,4,7,9],     formula:"1  2  ♭3  3  5  6", tip:"Major pentatonic plus the blue note (♭3)", flats:false },
-    "Chromatic":        { iv:[0,1,2,3,4,5,6,7,8,9,10,11], formula:"1  ♭2  2  ♭3  3  4  ♭5  5  ♭6  6  ♭7  7", tip:"All twelve notes · one fret at a time", flats:false }
+    "Chromatic":        { iv:[0,1,2,3,4,5,6,7,8,9,10,11], formula:"1  ♭2  2  ♭3  3  4  ♭5  5  ♭6  6  ♭7  7", tip:"All twelve notes · one fret at a time", flats:false },
+    "One Finger Per Fret": { iv:[0,1,2,3,4,5,6,7,8,9,10,11], formula:"1-2-3-4 up · 4-3-2-1 down (no open strings)", tip:"Daily warmup · finger 1 on fret 1, 2 on 2, 3 on 3, 4 on 4 across all strings, then back down to F on low E", flats:false }
   },
   "World": {
     "Hirajoshi":        { iv:[0,2,3,7,8],       formula:"1  2  ♭3  5  ♭6", tip:"Japanese · minor pentatonic colour with a sad 6th · 12-TET guitar approximation", flats:true },
@@ -2423,6 +2424,7 @@ function fretLabHref(){
   return "Fret-Lab-v1.93.html?"+sharedLabQuery().toString();
 }
 function play3dTitle(){
+  if(currentMode==="One Finger Per Fret") return "One Finger Per Fret — 1-2-3-4 up, 4-3-2-1 down";
   var sh="Shape "+(scaleShape||2);
   var bits=[(rootName||"")+" "+(currentMode||""), sh];
   if(rangeMode && rangeMode!=="two") bits.push(rangeMode);
@@ -2826,6 +2828,27 @@ function placeExtraBass(extra, map){
   return placed;
 }
 function buildScale(){
+  if(currentMode==="One Finger Per Fret"){
+    const opens=currentOpens(), map={}, up=[], down=[];
+    for(let s=opens.length-1; s>=0; s--){
+      for(let f=1; f<=4; f++){
+        const n=midiToNote(opens[s]+f);
+        map[n]=[[s,f,f]];
+        up.push(n);
+      }
+    }
+    for(let s=0; s<opens.length; s++){
+      for(let f=4; f>=1; f--){
+        down.push(midiToNote(opens[s]+f));
+      }
+    }
+    scale = direction==="down" ? down : (direction==="up" ? up : up.concat(down));
+    positions = map;
+    windowStart = 1; windowEnd = 4; windowRootFret = 1;
+    scaleRootMidi = opens[opens.length-1] + 1; lowOctaveString = -1;
+    shiftMarks = [];
+    return scale;
+  }
   const built = buildScaleNotes();
   const core = built.core || [];
   const nDeg = (modeData().iv || []).length || 7;
@@ -3303,7 +3326,7 @@ var ML_KS_C={"Whole Tone":1,"Hirajoshi":1,"Iwato":1,"In Sen":1,"Insen":1,"In":1,
 function mlAtKeySig(){
   var mode=(typeof currentMode==="string")?currentMode:"";
   if(ML_KS_C[mode] || /dimin|whole.?tone|half.?whole|whole.?half|japan/i.test(mode)) return "C";
-  if(/chromatic/i.test(mode)) return "C";
+  if(/chromatic|one finger per fret/i.test(mode)) return "C";
   var seen={}, ns=[];
   scale.forEach(function(n){ var m=String(n).match(/^([A-G])([#b]{0,2})/i); if(m){ var k=m[1].toUpperCase()+(m[2]||""); if(!seen[k]){ seen[k]=1; ns.push([m[1].toUpperCase(), m[2]||""]); } } });
   if(!ns.length) return vexKeySignature();
@@ -3953,6 +3976,13 @@ function applyQuery(){
   if(range==="two"||range==="oct1"||range==="oct2"||range==="full") rangeMode=range;
   const dirQ=(p.get("direction")||"").toLowerCase();
   if(dirQ==="up"||dirQ==="down"||dirQ==="both") direction=dirQ;
+  const tempoQ=+p.get("tempo");
+  if(tempoQ>=40 && tempoQ<=200){
+    bpm=tempoQ;
+    try{ var _te=document.getElementById("tempo"); if(_te) _te.value=bpm;
+      var _tv=document.getElementById("tempoVal"); if(_tv) _tv.textContent=bpm+" BPM";
+      var _bc=document.getElementById("beatCount"); if(_bc) _bc.textContent=bpm+" BPM"; }catch(e){}
+  }
   const tunQ=p.get("tuning");
   if(tunQ && TUNINGS[tunQ]) tuningName=tunQ; /* fillTuningSelect() keeps it only if it fits the string count */
   if(!FAMILIES[currentFamily]){ currentFamily="Major"; currentMode="Ionian"; }
@@ -4052,7 +4082,8 @@ function modeReadSharedTempo(){
   return null;
 }
 (function(){
-  var sharedT=modeReadSharedTempo();
+  var _qT=+(new URLSearchParams(location.search).get("tempo")||0);
+  var sharedT=(_qT>=40&&_qT<=200)?_qT:modeReadSharedTempo();
   if(sharedT){ bpm=sharedT; var te=document.getElementById("tempo"); if(te) te.value=bpm;
     var tv=document.getElementById("tempoVal"); if(tv) tv.textContent=bpm+" BPM";
     var bc=document.getElementById("beatCount"); if(bc) bc.textContent=bpm+" BPM"; }
@@ -4728,7 +4759,8 @@ FAMILIES = {
     "Minor Pentatonic": { iv:[0,3,5,7,10],      formula:"1  ♭3  4  5  ♭7", tip:"Five-note minor · the first box most guitarists learn", flats:true },
     "Minor Blues":      { iv:[0,3,5,6,7,10],    formula:"1  ♭3  4  ♭5  5  ♭7", tip:"Minor pentatonic plus the blue note (♭5)", flats:true },
     "Major Blues":      { iv:[0,2,3,4,7,9],     formula:"1  2  ♭3  3  5  6", tip:"Major pentatonic plus the blue note (♭3)", flats:false },
-    "Chromatic":        { iv:[0,1,2,3,4,5,6,7,8,9,10,11], formula:"1  ♭2  2  ♭3  3  4  ♭5  5  ♭6  6  ♭7  7", tip:"All twelve notes · one fret at a time", flats:false }
+    "Chromatic":        { iv:[0,1,2,3,4,5,6,7,8,9,10,11], formula:"1  ♭2  2  ♭3  3  4  ♭5  5  ♭6  6  ♭7  7", tip:"All twelve notes · one fret at a time", flats:false },
+    "One Finger Per Fret": { iv:[0,1,2,3,4,5,6,7,8,9,10,11], formula:"1-2-3-4 up · 4-3-2-1 down (no open strings)", tip:"Daily warmup · finger 1 on fret 1, 2 on 2, 3 on 3, 4 on 4 across all strings, then back down to F on low E", flats:false }
   },
   "World": {
     "Hirajoshi":        { iv:[0,2,3,7,8],       formula:"1  2  ♭3  5  ♭6", tip:"Japanese · minor pentatonic colour with a sad 6th · 12-TET guitar approximation", flats:true },

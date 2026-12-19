@@ -121,7 +121,7 @@ function taskHTML(s){
   if(s.explain&&s.explain.length) h+='<h3>What it is</h3>'+blocksHTML(s.explain);
   if((s.show&&s.show.length)||(s.showx&&s.showx.length)) h+='<h3>Show steps: watch and listen</h3>'+stepsHTML(s.show,"show")+blocksHTML(s.showx)+linksHTML(s.showx_links);
   if((s.try&&s.try.length)||(s.tryx&&s.tryx.length)) h+='<h3>Try steps: your turn</h3>'+stepsHTML(s.try,"try")+blocksHTML(s.tryx);
-  if(s.fixes&&s.fixes.length) h+='<details class="fx"><summary>If something\'s not right</summary><ul class="fixes">'+s.fixes.map(function(x){ return "<li>"+x+"</li>"; }).join("")+"</ul></details>";
+  if(s.fixes&&s.fixes.length) h+='<details class="fx"><summary>Quick tips for a clean sound</summary><ul class="fixes">'+s.fixes.map(function(x){ return "<li>"+x+"</li>"; }).join("")+"</ul></details>";
   if(s.note) h+='<div class="note">'+blocksHTML(s.note)+'</div>';
   if(s.more) h+=blocksHTML(s.more);
   if(s.menu) h+='<div class="smenu" data-sec="'+s.kind+'">'+menuHTML(s.menu)+'</div>';
@@ -177,7 +177,7 @@ function renderWeek(w, fresh, keepY){
     W0.sections.forEach(function(s){
       h+=withAsides(s.kind==="practice"?hwHTML(s,w):s.kind==="prove"?proveHTML(s):taskHTML(s),s);
     });
-    if(W0.hard||W0.easy) h+='<div class="hardeasy">'+(W0.hard?'<div class="card"><p><span class="lbl" style="color:var(--k-check)">If this week felt hard: </span>'+W0.hard+'</p></div>':'')+(W0.easy?'<div class="card"><p><span class="lbl" style="color:var(--k-song)">If it felt easy: </span>'+W0.easy+'</p></div>':'')+'</div>';
+    if(W0.hard||W0.easy) h+='<div class="hardeasy">'+(W0.hard?'<div class="card"><p><span class="lbl" style="color:var(--k-check)">Want a gentler pace? </span>'+W0.hard+'</p></div>':'')+(W0.easy?'<div class="card"><p><span class="lbl" style="color:var(--k-song)">Ready for an extra challenge? </span>'+W0.easy+'</p></div>':'')+'</div>';
     h+='<div class="wfoot"><button type="button" class="btn'+(S.done[w]?' fill':'')+'" id="wDone" aria-pressed="'+!!S.done[w]+'">'+(S.done[w]?'&#10003; Week done':'Mark this week done')+'</button>'+
       (next?'<a class="btn fill" href="?w='+next+'" data-go="w='+next+'">Next: week '+next+' &#8594;</a>':'<a class="btn fill" href="?view=results" data-go="view=results">Results and certificates</a>')+'</div>';
     APP.innerHTML=h; D.title="Week "+w+" · Lessons · Mode Lab";

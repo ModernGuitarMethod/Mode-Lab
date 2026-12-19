@@ -68,23 +68,15 @@
       "#mlNxRow{display:none;justify-content:center;gap:10px;margin:6px auto 4px;padding:0 10px}"+
       "#mlNxRow a{display:inline-flex;align-items:center;padding:.34rem 1.1rem;border:1px solid #e6b422;border-radius:999px;color:#e6b422;background:rgba(230,180,34,.10);font:800 .78rem/1.1 system-ui,sans-serif;text-decoration:none}"+
       "#mlNxRow a{box-sizing:border-box}"+
-      "header .rail-left a#lessonsSwapLeft.swap{display:inline-flex;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-height:40px!important;line-height:1!important}"+
-      "@media (min-width:701px) and (max-width:1100px){html body header .rail-right{gap:3px!important;column-gap:3px!important}html body header .rail-right .swap{padding-left:.3rem!important;padding-right:.3rem!important;min-width:0!important}}"+
-      "@media (min-width:701px) and (max-width:880px){html body header.suite .rail-right{max-width:none!important;gap:2px!important;column-gap:2px!important}html body header.suite .rail-right .swap{min-width:32px!important;width:32px!important;padding-left:0!important;padding-right:0!important;font-size:.6rem!important}}"+
-      "@media (max-width:700px) and (orientation:portrait){#mlNxRow a.swap{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-height:40px!important;min-width:40px!important;padding:0 .6rem!important;font-size:.7rem!important;line-height:1!important}}"+
-      "html body header .rail-right a#lessonsSwap{display:none!important}"+
-      "html body header .rail-right a.swap.ml-nx{display:none!important}html body #mlNxRow{display:none!important}"+
-      "header .rail-left a#lessonsSwapLeft{margin-left:10px!important}header.suite .rail-left a#lessonsSwapLeft{margin-left:0!important}"+
-      "header .rail-left a#lab3dLeft{display:inline-flex;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-height:40px!important;min-width:40px!important;line-height:1!important;flex:0 0 auto;cursor:pointer;text-decoration:none;margin-left:6px!important}"+
-      "@media (min-width:701px) and (max-width:900px) and (orientation:portrait){header .rail-left{gap:4px!important}header .rail-left .logo-dale-full{max-width:64px!important;height:18px!important}header .rail-left .ml-by{margin-left:-6px!important}header .rail-left a#lessonsSwapLeft{margin-left:6px!important;padding-left:.45rem!important;padding-right:.45rem!important}header.suite .rail-left a#lessonsSwapLeft{margin-left:0!important}header .rail-left a#lab3dLeft{margin-left:4px!important;padding-left:.4rem!important;padding-right:.4rem!important;min-width:36px!important}}"+
-      "@media (min-width:701px) and (max-width:1100px){header .rail-left a#lessonsSwapLeft{margin-left:8px!important}header.suite .rail-left a#lessonsSwapLeft{margin-left:0!important}header .rail-left a#lab3dLeft{margin-left:4px!important}header .rail-left{gap:6px!important}}"+
-      "@media (max-width:700px) and (orientation:portrait){html body header{grid-template-rows:44px 40px 40px!important}header .rail-left a#lessonsSwapLeft,header .rail-left a#lab3dLeft{display:inline-flex!important;grid-row:3!important;justify-self:center!important;align-self:center!important;min-height:36px!important;height:36px!important;margin:0!important;font-size:.7rem!important}"+
-      "header .rail-left a#lessonsSwapLeft{grid-column:1 / 3!important;justify-self:end!important;margin-right:5px!important;padding:0 .8rem!important}"+
-      "header .rail-left a#lab3dLeft{grid-column:3 / -1!important;justify-self:start!important;margin-left:5px!important;padding:0 .8rem!important}}"+
-      "header .rail-left a#lessonsSwapLeft{flex:0 0 auto;cursor:pointer;text-decoration:none}"+
+      "header .rail-left a#lessonsSwapLeft.swap{display:inline-flex;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-height:40px!important;line-height:1!important;flex:0 0 auto;cursor:pointer;text-decoration:none}"+
+      "header .rail-left a#lessonsSwapLeft{margin-left:10px!important}header.suite .rail-left a#lessonsSwapLeft{margin-left:4px!important}"+
+      "html body header .rail-right a#lessonsSwap{display:none!important}html body #mlNxRow{display:none!important}"+
+      "html body header .rail-right a#lab3dSwap.swap{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}"+
+      "@media (min-width:1101px) and (max-width:1320px){html body header .rail-right{gap:4px!important;column-gap:4px!important}html body header .rail-right .swap{padding-left:.45rem!important;padding-right:.45rem!important;min-width:0!important}}"+
+      "@media (min-width:701px) and (max-width:1100px){html body header .rail-right{gap:3px!important;column-gap:3px!important}html body header .rail-right .swap{padding-left:.28rem!important;padding-right:.28rem!important;min-width:0!important}header .rail-left a#lessonsSwapLeft{margin-left:8px!important}header.suite .rail-left a#lessonsSwapLeft{margin-left:4px!important}header .rail-left{gap:6px!important}}"+
+      "@media (min-width:701px) and (max-width:900px) and (orientation:portrait){header .rail-left{gap:4px!important}header .rail-left .logo-dale-full{max-width:64px!important;height:18px!important}header .rail-left .ml-by{margin-left:-6px!important}header .rail-left a#lessonsSwapLeft{margin-left:6px!important;padding-left:.45rem!important;padding-right:.45rem!important}header.suite .rail-left a#lessonsSwapLeft{margin-left:4px!important}html body header .rail-right{max-width:none!important;gap:2px!important;column-gap:2px!important;flex-wrap:nowrap!important}html body header .rail-right .swap{min-width:28px!important;padding-left:.22rem!important;padding-right:.22rem!important;font-size:.58rem!important}html body header.suite .rail-right .swap{min-width:28px!important;width:auto!important;padding-left:.22rem!important;padding-right:.22rem!important;font-size:.58rem!important}}"+
+      "@media (max-width:700px) and (orientation:portrait){html body header{grid-template-rows:44px 40px 40px!important}html body header .rail-right{gap:2px!important;column-gap:2px!important;flex-wrap:nowrap!important}html body header .rail-right .swap{min-width:0!important;padding-left:.26rem!important;padding-right:.26rem!important;font-size:.6rem!important}header .rail-left a#lessonsSwapLeft{display:inline-flex!important;grid-row:3!important;grid-column:1 / -1!important;justify-self:center!important;align-self:center!important;min-height:34px!important;height:34px!important;margin:0!important;padding:0 .9rem!important;font-size:.7rem!important}}"+
       "#lessonsSwapRow{display:none!important}"+
-      "@media (max-width:700px) and (orientation:portrait){header .rail-left a#lessonsSwapLeft{display:none!important}#lessonsSwapRow{display:inline-flex!important}"+
-      "@media (max-width:700px) and (orientation:portrait){header .rail-left a#lessonsSwapLeft{display:inline-flex!important}}"+
       (rail?"":"#mlNxRow{display:flex!important;margin:4px auto}");
     document.head.appendChild(st);
     var les=document.createElement("a"); les.className="swap ml-nx"; les.id="lessonsSwap"; les.target="_top"; les.textContent="Lessons";
@@ -95,7 +87,7 @@
       location.href=lessonsUrl();
     });
     if(here==="Study" && location.hash==="#hubGrid") setTimeout(function(){ var g=document.getElementById("hubGrid"); if(g) g.scrollIntoView({block:"start"}); }, 400);
-    var d3=document.createElement("a"); d3.className="swap ml-nx"; d3.id="lab3dSwap"; d3.target="_top"; d3.textContent="3D"; d3.title="Play in 3D";
+    var d3=document.createElement("a"); d3.className="swap"; d3.id="lab3dSwap"; d3.target="_top"; d3.textContent="3D"; d3.title="Play in 3D";
     d3.href="3D-Lab.html";
     if(here==="3D"){ d3.className+=" on"; d3.setAttribute("aria-current","page"); d3.removeAttribute("href"); d3.href="#"; }
     d3.addEventListener("click",function(e){
@@ -110,15 +102,7 @@
       ll.addEventListener("click",function(e){ e.preventDefault(); location.href=lessonsUrl(); });
       left.appendChild(ll);
     }
-    if(left){
-      var d3l=d3.cloneNode(true); d3l.id="lab3dLeft"; d3l.className="swap"+(here==="3D"?" on":"");
-      d3l.addEventListener("click",function(e){
-        if(here==="3D"){ e.preventDefault(); return; }
-        var p=document.getElementById("play3d")||document.getElementById("play3dDock");
-        if(p){ e.preventDefault(); p.click(); }
-      });
-      left.appendChild(d3l);
-    }
+
     if(rail){
       var first=rail.querySelector(".swap");
       rail.insertBefore(les, first);
