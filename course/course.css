@@ -220,26 +220,69 @@ html[data-theme="light"] .story[data-t="Practice and rehearsal"] .st-kind{color:
 .smenu .sm-fb{margin:8px 0 4px}
 .smenu .sm-legal{margin:6px 0 0;font-size:13px;color:var(--ink-dim)}
 
-/* guided lesson */
-.guide{margin:14px 0 18px;padding:16px 16px 14px;border:1px solid rgba(212,160,23,.6);border-radius:16px;background:linear-gradient(180deg,rgba(212,160,23,.10),rgba(212,160,23,.03))}
+/* guided lesson (v2 streamlined 5-6 step card) */
+.guide{margin:12px 0 28px;padding:20px 22px 18px;border:1px solid rgba(212,160,23,.55);border-radius:18px;background:linear-gradient(180deg,rgba(212,160,23,.09),rgba(212,160,23,.02));box-shadow:0 8px 28px rgba(0,0,0,.18)}
 .guide .g-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.guide .g-where{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px;color:#d4a017}
-.guide .g-count{font-size:13px;opacity:.8}
+.guide .g-count{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:12.5px;color:#d4a017}
+html[data-theme="light"] .guide .g-count{color:#9a7200}
 .guide .g-teacher{margin-left:auto;display:inline-flex;border:1px solid #d4a017;border-radius:999px;overflow:hidden}
-.guide .g-teacher button{appearance:none;border:0;background:transparent;color:inherit;font:700 13px/1 system-ui,-apple-system,sans-serif;min-height:36px;min-width:58px;padding:0 10px;cursor:pointer}
+.guide .g-teacher button{appearance:none;border:0;background:transparent;color:inherit;font:700 13px/1 system-ui,-apple-system,sans-serif;min-height:36px;min-width:56px;padding:0 10px;cursor:pointer}
 .guide .g-teacher button[aria-pressed=true]{background:#d4a017;color:#111}
 .guide .g-ico{appearance:none;border:1px solid #d4a017;background:transparent;color:inherit;border-radius:999px;min-width:40px;min-height:36px;font-size:16px;cursor:pointer}
 .guide .g-ico.talking{box-shadow:0 0 0 3px rgba(212,160,23,.35)}
-.guide .g-dots{display:flex;gap:4px;margin:12px 0 4px;flex-wrap:wrap}
-.guide .g-dots i{flex:1 1 0;min-width:8px;height:5px;border-radius:3px;background:rgba(127,127,127,.35)}
-.guide .g-dots i.done{background:rgba(212,160,23,.55)}.guide .g-dots i.on{background:#d4a017}
-.guide .g-say{font-size:clamp(17px,2.1vw,21px);line-height:1.45;font-weight:600;margin:10px 0 8px}
-.guide .g-pts{margin:0 0 10px;padding-left:1.25em;font-size:15px;line-height:1.45;opacity:.92}
-.guide .g-pts li{margin:3px 0}
-.guide .g-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
-.guide .g-acts .btn{min-height:48px;font-size:16px}
-.guide .g-acts #gOpen,.guide .g-acts #gAct,.guide .g-acts #gDone{flex:1 1 220px;justify-content:center;text-align:center}
-.guide .g-back[disabled]{opacity:.4}
-.g-hl{outline:3px solid #d4a017;outline-offset:4px;border-radius:12px;transition:outline-color .6s}
-.wlinks{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
-@media (max-width:520px){.guide{padding:13px 12px}.guide .g-teacher{margin-left:0}.guide .g-acts .btn{flex:1 1 auto}}
+
+.guide .g-pills{display:flex;gap:6px;margin:14px 0 16px;flex-wrap:wrap}
+.guide .g-pill{appearance:none;flex:1 1 0;min-width:68px;min-height:36px;padding:4px 10px;border-radius:999px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;font:700 13px/1.1 system-ui,-apple-system,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;opacity:.75;transition:background .15s,border-color .15s,opacity .15s}
+.guide .g-pill:hover{opacity:1;border-color:rgba(212,160,23,.65)}
+.guide .g-pill.done{border-color:rgba(212,160,23,.55);background:rgba(212,160,23,.12);opacity:.95}
+.guide .g-pill.on{border-color:#d4a017;background:#d4a017;color:#111;opacity:1}
+.guide .g-tick{font-weight:900;color:#d4a017}
+html[data-theme="light"] .guide .g-tick{color:#9a7200}
+
+.guide .g-title{margin:0 0 8px;font-size:clamp(20px,2.4vw,26px);line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.guide .g-say{font-size:clamp(16px,1.8vw,18.5px);line-height:1.55;font-weight:400;margin:0 0 14px;opacity:.95;max-width:68ch}
+
+.guide .g-tips{margin:0 0 14px;padding:8px 12px;border-radius:12px;border:1px solid rgba(127,127,127,.28);background:rgba(127,127,127,.06)}
+.guide .g-tips summary{cursor:pointer;font-weight:700;font-size:14.5px;min-height:32px;display:flex;align-items:center}
+.guide .g-tips ul{margin:8px 0 4px;padding-left:1.25em;font-size:14.5px;line-height:1.5;font-weight:400}
+.guide .g-tips li{margin:4px 0}
+
+.guide .g-launch{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
+.guide .g-launch .btn{min-height:50px;font-size:16px;padding:0 20px}
+.guide .g-launch .g-open{flex:1 1 260px;justify-content:center;text-align:center}
+.guide .g-launch .g-alt{flex:0 1 auto;justify-content:center}
+
+.guide .g-in-menu{margin:8px 0 14px}
+.guide .g-in-check{margin:8px 0 14px}
+.guide .g-sub{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#d4a017;margin:0 0 8px}
+html[data-theme="light"] .guide .g-sub{color:#9a7200}
+.guide .g-items{display:grid;gap:10px}
+.guide .g-items .item{padding:12px 14px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:rgba(127,127,127,.04)}
+.guide .g-items .item.ok{border-color:rgba(45,212,191,.5);background:rgba(45,212,191,.07)}
+.guide .g-it-name{font-size:15.5px;margin-bottom:4px}
+.guide .g-prac-list{margin:10px 0 0;padding-left:1.25em;font-size:15px;line-height:1.5}
+.guide .g-prac-list li{margin:5px 0}
+.guide .g-days{margin:8px 0 6px}
+
+.guide .g-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid rgba(127,127,127,.22)}
+.guide .g-acts .btn{min-height:48px;font-size:16px;padding:0 20px}
+.guide .g-back[disabled]{opacity:.38}
+.guide .g-next{margin-left:auto}
+
+.guide .g-done-card{text-align:center;padding:10px 6px 4px}
+.guide .g-win-badge{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:#d4a017;color:#111;font-size:30px;font-weight:900;display:grid;place-items:center;box-shadow:0 6px 20px rgba(212,160,23,.35)}
+.guide .g-done-card .g-say{margin-left:auto;margin-right:auto}
+.guide .g-unlock{display:inline-block;margin:4px auto 14px;padding:10px 16px;border-radius:12px;border:1px solid rgba(212,160,23,.45);background:rgba(212,160,23,.1);font-size:15px;max-width:60ch;text-align:left}
+.guide .g-unlock-lbl{font-weight:800;text-transform:uppercase;font-size:11.5px;letter-spacing:.08em;color:#d4a017;margin-right:6px}
+html[data-theme="light"] .guide .g-unlock-lbl{color:#9a7200}
+.guide .g-done-card .g-days{justify-content:center}
+.guide .g-done-acts{justify-content:center;gap:12px}
+.guide .g-start-next{min-width:220px;justify-content:center}
+
+@media (max-width:560px){
+  .guide{padding:15px 14px 14px;border-radius:14px}
+  .guide .g-teacher{margin-left:0}
+  .guide .g-pill{min-width:52px;font-size:12px;padding:4px 6px}
+  .guide .g-acts .btn{flex:1 1 auto;justify-content:center}
+  .guide .g-next{margin-left:0}
+}

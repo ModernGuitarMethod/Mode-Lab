@@ -5,6 +5,7 @@
 var D=document, W=window, APP=D.getElementById("app");
 var KEY="ml-course-v1", LKEY="ml-lesson-state-v1";
 var IDX=null, BLOCKS={}, NARR={}, CUR=null;
+function TOTAL(){ return (IDX && IDX.total) || 252; }
 function $(id){ return D.getElementById(id); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function strip(h){ var d=D.createElement("div"); d.innerHTML=h||""; return (d.textContent||"").trim(); }
@@ -70,18 +71,18 @@ function renderHome(ySel){
   var cur=S.cur||0, Ycur=cur?yearOf(cur):null;
   var y=ySel||(Ycur?Ycur.year:1); var Y=IDX.years[y-1]||IDX.years[0];
   var curT=cur?(function(){ var t=""; IDX.years.forEach(function(Yy){ Yy.weeks.forEach(function(w){ if(w.w===cur) t=w.title; }); }); return t; })():"";
-  var h='<section class="hero"><div class="intro"><div class="kicker">Lessons</div><h1>Your four-year guitar course</h1>'+
-    '<p>Two hundred weekly lessons, about 20 to 30 minutes each: a quick check-in, one new skill, then the song you are learning. Each week ends with practice and study for the days ahead and a short Prove it check.</p>'+
-    '<p>Every week is open. Start at week 1, or jump to whatever you need.</p></div>'+
-    '<div class="card resume">'+(cur?'<div class="kicker">Pick up where you left off</div><h2>Week '+cur+': '+esc(curT)+'</h2>':'<div class="kicker">Start here</div><h2>Week 1: '+esc(IDX.years[0].weeks[0].title)+'</h2>')+
-    '<div class="row"><a class="btn fill" href="?w='+(cur||1)+'" data-go="w='+(cur||1)+'">'+(cur?'Continue week '+cur:'Start week 1')+'</a>'+
-    '<a class="btn" href="?view=results" data-go="view=results">Results and certificates</a></div></div></section>';
-  h+='<div class="ytabs" role="tablist" aria-label="Years">'+IDX.years.map(function(Yy){ var c=yearCount(Yy);
-    return '<button type="button" role="tab" class="ytab'+(Yy.year===Y.year?' on':'')+'" aria-selected="'+(Yy.year===Y.year)+'" data-y="'+Yy.year+'">Year '+Yy.year+'<small>Weeks '+Yy.first+' to '+Yy.last+' · '+c.done+'/'+c.all+' proved</small></button>'; }).join("")+'</div>';
+  var h='<section class="hero"><div class="intro"><div class="kicker">Lessons</div><h1>Your '+TOTAL()+'-lesson guitar course</h1>'+
+    '<p>Short, guided 5-to-6-step lessons across four stages: tune up, jump straight into the right lab, play a real song in your style, and celebrate each win.</p>'+
+    '<p>Every lesson is open. Start at Lesson 1, or jump straight to what you need.</p></div>'+
+    '<div class="card resume">'+(cur?'<div class="kicker">Pick up where you left off</div><h2>Lesson '+cur+': '+esc(curT)+'</h2>':'<div class="kicker">Start here</div><h2>Lesson 1: '+esc(IDX.years[0].weeks[0].title)+'</h2>')+
+    '<div class="row"><a class="btn fill" href="?w='+(cur||1)+'" data-go="w='+(cur||1)+'">'+(cur?'Continue Lesson '+cur:'Start Lesson 1')+'</a>'+
+    '<a class="btn" href="?view=results" data-go="view=results">Results &amp; certificates</a></div></div></section>';
+  h+='<div class="ytabs" role="tablist" aria-label="Stages">'+IDX.years.map(function(Yy){ var c=yearCount(Yy);
+    return '<button type="button" role="tab" class="ytab'+(Yy.year===Y.year?' on':'')+'" aria-selected="'+(Yy.year===Y.year)+'" data-y="'+Yy.year+'">Stage '+Yy.year+'<small>Lessons '+Yy.first+'–'+Yy.last+' · '+c.done+'/'+c.all+' proved</small></button>'; }).join("")+'</div>';
   var c=yearCount(Y);
-  h+='<div class="yhead"><h2>Year '+Y.year+' · '+esc(Y.cert.title)+'</h2><div class="meter" title="'+c.done+' of '+c.all+' Prove it items dated"><i style="width:'+(c.all?Math.round(100*c.done/c.all):0)+'%"></i></div></div>';
+  h+='<div class="yhead"><h2>Stage '+Y.year+' · '+esc(Y.cert.title)+'</h2><div class="meter" title="'+c.done+' of '+c.all+' Prove it items dated"><i style="width:'+(c.all?Math.round(100*c.done/c.all):0)+'%"></i></div></div>';
   Y.blocks.forEach(function(b){
-    h+='<div class="block">Weeks '+b.a+' to '+b.z+'</div><div class="weeks">';
+    h+='<div class="block">Lessons '+b.a+' to '+b.z+'</div><div class="weeks">';
     Y.weeks.forEach(function(w){ if(w.w<b.a||w.w>b.z) return;
       var n=w.items.length, d=w.items.filter(function(it){ return S.items[it[0]]; }).length, done=!!S.done[w.w];
       var st=done?'&#10003; Done':(n?d+'/'+n+' proved':(S.seen[w.w]?'Opened':''));
@@ -163,41 +164,20 @@ function renderWeek(w, fresh, keepY){
   var Y=yearOf(w); if(!Y){ history.replaceState({}, "", location.pathname); return render(true); }
   return weekData(w).then(function(W0){
     CUR=W0; S.cur=w; S.seen[w]=S.seen[w]||Date.now(); save();
-    var prev=w>1?w-1:0, next=w<200?w+1:0;
-    var h='<nav class="crumbs" aria-label="Course"><a class="btn sm" href="?y='+Y.year+'" data-go="y='+Y.year+'">&#8592; Year '+Y.year+' weeks</a>'+
-      (prev?'<a class="btn sm" href="?w='+prev+'" data-go="w='+prev+'">Week '+prev+'</a>':'')+(next?'<a class="btn sm" href="?w='+next+'" data-go="w='+next+'">Week '+next+' &#8594;</a>':'')+'</nav>';
-    h+='<div class="whead"><div class="kicker">Year '+Y.year+' · Week '+w+' of 200</div><h1>'+W0.title+'</h1>'+(W0.meta?'<p class="meta">'+W0.meta+'</p>':'')+'</div>';
-    h+='<section class="guide" id="guide" aria-label="Guided lesson" aria-live="polite"><p class="muted">Loading your guided lesson…</p></section>'+
-      '<div class="wlinks"><a class="btn sm" href="#sec-prove" data-jump="sec-prove">Prove it</a><a class="btn sm" href="#sec-practice" data-jump="sec-practice">Practice and study</a></div>';
-    var pos=(S.pos||{})[w]; if(pos && pos!=="why" && $("sec-"+pos)===null) {}
-    if(false) h+='<div class="pickup"><button type="button" class="btn sm" data-jump="sec-'+esc(pos)+'">Pick up where you left off: '+esc(KLABEL[pos]||pos)+'</button></div>';
-    if(W0.why) h+='<div class="why" id="sec-why"><b class="l">Why this week matters</b><p>'+W0.why+'</p></div>';
-    if(W0.pre) h+=blocksHTML(W0.pre);
-    if(W0.words&&W0.words.length) h+='<details class="words"><summary>New words this week ('+W0.words.length+')</summary><dl class="wl">'+W0.words.map(function(x){ return "<dt>"+x[0]+"</dt><dd>"+x[1]+"</dd>"; }).join("")+'</dl></details>';
-    W0.sections.forEach(function(s){
-      h+=withAsides(s.kind==="practice"?hwHTML(s,w):s.kind==="prove"?proveHTML(s):taskHTML(s),s);
-    });
-    if(W0.hard||W0.easy) h+='<div class="hardeasy">'+(W0.hard?'<div class="card"><p><span class="lbl" style="color:var(--k-check)">Want a gentler pace? </span>'+W0.hard+'</p></div>':'')+(W0.easy?'<div class="card"><p><span class="lbl" style="color:var(--k-song)">Ready for an extra challenge? </span>'+W0.easy+'</p></div>':'')+'</div>';
-    h+='<div class="wfoot"><button type="button" class="btn'+(S.done[w]?' fill':'')+'" id="wDone" aria-pressed="'+!!S.done[w]+'">'+(S.done[w]?'&#10003; Week done':'Mark this week done')+'</button>'+
-      (next?'<a class="btn fill" href="?w='+next+'" data-go="w='+next+'">Next: week '+next+' &#8594;</a>':'<a class="btn fill" href="?view=results" data-go="view=results">Results and certificates</a>')+'</div>';
-    APP.innerHTML=h; D.title="Week "+w+" · Lessons · Mode Lab";
+    var tot=TOTAL(), prev=w>1?w-1:0, next=w<tot?w+1:0;
+    var h='<nav class="crumbs" aria-label="Course"><a class="btn sm" href="?y='+Y.year+'" data-go="y='+Y.year+'">&#8592; Stage '+Y.year+' lessons</a>'+
+      (prev?'<a class="btn sm" href="?w='+prev+'" data-go="w='+prev+'">Lesson '+prev+'</a>':'')+(next?'<a class="btn sm" href="?w='+next+'" data-go="w='+next+'">Lesson '+next+' &#8594;</a>':'')+'</nav>';
+    h+='<div class="whead"><div class="kicker">Stage '+Y.year+' · Lesson '+w+' of '+tot+(W0.unit?' · '+esc(W0.unit):'')+'</div><h1>'+esc(W0.title)+'</h1></div>';
+    h+='<section class="guide" id="guide" aria-label="Guided lesson" aria-live="polite"><p class="muted">Loading lesson…</p></section>';
+    APP.innerHTML=h; D.title="Lesson "+w+" · Lessons · Mode Lab";
     wireWeek(w);
     after(fresh, keepY);
-    narPrefetch(w);
-  }).catch(function(e){ APP.innerHTML='<div class="card"><h2>That week didn\'t load</h2><p class="muted">Check your connection, then try again.</p><a class="btn" href="Lessons.html">Back to lessons</a></div>'; after(true); });
+  }).catch(function(e){ APP.innerHTML='<div class="card"><h2>That lesson didn\'t load</h2><p class="muted">Check your connection, then try again.</p><a class="btn" href="Lessons.html">Back to lessons</a></div>'; after(true); });
 }
-var posT=0;
 function wireWeek(w){
   guideInit(w);
-  $("wDone").addEventListener("click",function(){ if(S.done[w]) delete S.done[w]; else S.done[w]=Date.now(); save(); var b=$("wDone"); b.classList.toggle("fill",!!S.done[w]); b.setAttribute("aria-pressed",!!S.done[w]); b.innerHTML=S.done[w]?"&#10003; Week done":"Mark this week done"; });
-  [].forEach.call(APP.querySelectorAll("[data-jump]"),function(b){ b.addEventListener("click",function(e){ e.preventDefault(); var t=$(b.getAttribute("data-jump")); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); }); });
-  [].forEach.call(APP.querySelectorAll(".day"),function(b){ b.addEventListener("click",function(){ var i=+b.getAttribute("data-day"), a=S.hw[w]||[0,0,0,0,0]; a[i]=a[i]?0:1; S.hw[w]=a; save(); b.classList.toggle("on",!!a[i]); b.setAttribute("aria-pressed",!!a[i]); $("hwn").textContent=a.filter(Boolean).length+" of 3 to 5 days"; }); });
   APP.addEventListener("click",itemClick);
   APP.addEventListener("change",itemChange);
-  /* remember which part of the week the student reached (for "pick up where you left off"); never moves the page */
-  W.onscroll=function(){ clearTimeout(posT); posT=setTimeout(function(){ var secs=APP.querySelectorAll(".sec"), at=null;
-    [].forEach.call(secs,function(s){ var r=s.getBoundingClientRect(); if(r.top<W.innerHeight*0.4) at=s.getAttribute("data-k"); });
-    if(at && route().w===w){ S.pos=S.pos||{}; S.pos[w]=at; save(); } },400); };
 }
 function findItem(id){ var it=null; if(!CUR) return null; CUR.sections.forEach(function(s){ (s.items||[]).forEach(function(x){ if(x.id===id) it=x; }); }); return it; }
 function refreshItem(id){ var it=findItem(id), st=D.querySelector('[data-st="'+id+'"]'); if(!it||!st) return; st.innerHTML=itemStatus(it); var card=$("it-"+id); if(card) card.classList.toggle("ok",!!S.items[id]); }
@@ -287,7 +267,7 @@ function menuHTML(m){
   h+='<p class="sm-legal">Song names and links only. Mode Lab never shows the tab of a real song, so get it from a licensed site.</p>';
   return h;
 }
-function menusRefresh(){ if(!CUR) return; [].forEach.call(D.querySelectorAll(".smenu"),function(el){ var k=el.getAttribute("data-sec"); var s=CUR.sections.filter(function(x){ return x.kind===k; })[0]; if(s&&s.menu){ var open=!el.querySelector(".sm-styles").hidden; el.innerHTML=menuHTML(s.menu); if(open){ el.querySelector(".sm-styles").hidden=false; el.querySelector("[data-styles-toggle]").setAttribute("aria-expanded","true"); } } }); jamRefresh(); }
+function menusRefresh(){ if(!CUR) return; var sm=null; (CUR.sections||[]).forEach(function(x){ if(x.menu && !sm) sm=x.menu; }); [].forEach.call(D.querySelectorAll(".smenu"),function(el){ if(!sm) return; var stBox=el.querySelector(".sm-styles"), open=stBox?!stBox.hidden:false; el.innerHTML=menuHTML(sm); if(open){ var nb=el.querySelector(".sm-styles"), tb=el.querySelector("[data-styles-toggle]"); if(nb) nb.hidden=false; if(tb) tb.setAttribute("aria-expanded","true"); } }); jamRefresh(); }
 D.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-styles-toggle],[data-style],[data-styles-clear]"); if(!t) return;
   e.preventDefault();
@@ -296,11 +276,9 @@ D.addEventListener("click",function(e){
   var k=t.getAttribute("data-style"), a=myStyles(), i=a.indexOf(k); if(i>=0) a.splice(i,1); else a.push(k); S.styles=a; save(); menusRefresh();
 });
 
-/* ---------- guided lesson (Dale, 13 Dec 2026): short lines from Bri or Jules, then a tap opens the right lab at the right spot.
-   Progress lives in ml-course-v1 as S.guide[week] = {s: step, seen: {step: 1}}. ---------- */
+/* ---------- streamlined 5-6 step guided lesson (v2) ---------- */
 var GUIDE={}, GW=0, GI=0, GS=[], GNAR=null, gTalking=false;
-var GV="1.93-4";
-var GKL={why:"Why this week",check:"Check-in",skill:"New skill",drill:"Drill",song:"Song study",create:"Create",practice:"Practice and study",prove:"Prove it",done:"Tick it off"};
+var GV="2.0";
 var GLAB={study:"Study Lab",fret:"Fret Lab",jam:"Jam Lab",chord:"Chord Lab",tab:"Tab Lab",song:"Songwriter Lab",mode:"Mode Lab","3d":"3D Lab"};
 function guideData(w){ var b=blockOf(w); if(!b) return Promise.resolve(null);
   if(GUIDE[b.f]) return Promise.resolve(GUIDE[b.f][w]||null);
@@ -308,59 +286,169 @@ function guideData(w){ var b=blockOf(w); if(!b) return Promise.resolve(null);
 function gState(w){ S.guide=S.guide||{}; var g=S.guide[w]; if(!g||typeof g!=="object") g=S.guide[w]={s:0,seen:{}}; g.seen=g.seen||{}; return g; }
 function gSay(t){ return String(t||"").replace(/\{T\}/g, teacherName()); }
 function gSpeech(t){ return gSay(t).replace(/\bBri\b/g,"Bree"); }
-function gHref(st){
-  var h=st.href||""; if(!h) return "";
+function gHref(href, cue){
+  var h=href||""; if(!h) return "";
   if(/[?&]lab=jam\b/.test(h)) h=jamHref(h,"");
-  return h+(h.indexOf("?")>=0?"&":"?")+"mlw="+GW+"&mls="+GI;
+  var sep=h.indexOf("?")>=0?"&":"?";
+  var qs="mlw="+GW+"&mls="+(GI+1)+"&mln="+GS.length;
+  if(cue) qs+="&mlc="+encodeURIComponent(cue.slice(0,140));
+  return h+sep+qs;
 }
 function gNarr(){ if(GNAR||!W.MLNarrator) return GNAR; GNAR=W.MLNarrator.create({ talking:function(on){ gTalking=!!on; var b=$("gVoice"); if(b) b.classList.toggle("talking",!!on); }, isTalking:function(){ return gTalking; } }); return GNAR; }
-function gSpeak(){ var N=gNarr(), st=GS[GI]; if(!st) return; if(N && N.hasTTS && voiceOn()){ try{ N.stop(); }catch(e){} N.speak(gSpeech(st.say)); } }
+function gSpeak(){ var N=gNarr(), st=GS[GI]; if(!st) return; if(N && N.hasTTS && voiceOn()){ try{ N.stop(); }catch(e){} N.speak(gSpeech((st.title?st.title+". ":"")+st.say)); } }
 function gStop(){ if(GNAR) try{ GNAR.stop(); }catch(e){} gTalking=false; }
+
+function gFindMenu(){ if(!CUR) return null; for(var i=0;i<(CUR.sections||[]).length;i++){ if(CUR.sections[i].menu) return CUR.sections[i].menu; } return null; }
+function gFindSec(kind){ if(!CUR) return null; for(var i=0;i<(CUR.sections||[]).length;i++){ if(CUR.sections[i].kind===kind) return CUR.sections[i]; } return null; }
+
+function gDaysHTML(w){
+  var days=S.hw[w]||[0,0,0,0,0], n=days.filter(Boolean).length;
+  var h='<div class="hwdays g-days" role="group" aria-label="Practice days"><b style="margin-right:4px">Practice days</b>';
+  for(var i=0;i<5;i++) h+='<button type="button" class="day'+(days[i]?' on':'')+'" data-day="'+i+'" aria-pressed="'+!!days[i]+'" aria-label="Day '+(i+1)+'">'+(i+1)+'</button>';
+  h+='<span class="muted" id="hwn">'+n+' of 3 to 5 days</span></div>';
+  return h;
+}
+
+function gCheckHTML(w){
+  var prove=gFindSec("prove"), prac=gFindSec("practice"), h='<div class="g-in-check">';
+  if(prove && prove.items && prove.items.length){
+    h+='<div class="g-sub">Prove it</div><div class="g-items">';
+    prove.items.forEach(function(it){
+      h+='<div class="item'+(S.items[it.id]?' ok':'')+'" id="it-'+esc(it.id)+'">'+
+        '<div class="g-it-name"><b>'+esc(it.name)+'</b>'+(it.where?' <span class="muted">· '+esc(it.where)+'</span>':'')+'</div>'+
+        (it.pass?'<p class="pass"><span class="lbl">Pass when: </span>'+it.pass+'</p>':'')+
+        '<div class="status" data-st="'+esc(it.id)+'">'+itemStatus(it)+'</div></div>';
+    });
+    h+='</div>';
+  }
+  h+='<div class="g-sub" style="margin-top:14px">Practice and study</div>';
+  h+=gDaysHTML(w);
+  if(prac && prac.rows && prac.rows.length){
+    h+='<ul class="g-prac-list">'+prac.rows.slice(0,4).map(function(r){
+      return '<li><b>'+esc(strip(r.part))+'</b> <span class="muted">('+esc(r.min)+' min)</span> — '+strip(r.what)+'</li>';
+    }).join("")+'</ul>';
+  }
+  h+='</div>';
+  return h;
+}
+
 function guideRender(speak){
   var el=$("guide"); if(!el) return; var st=GS[GI]; if(!st){ el.hidden=true; return; }
-  var g=gState(GW), seen=!!g.seen[GI], n=GS.length, tg=teacherGender();
-  var h='<div class="g-top"><span class="g-where">'+esc(GKL[st.k]||"Lesson")+'</span><span class="g-count">Step '+(GI+1)+' of '+n+'</span>'+
+  var g=gState(GW), seen=!!g.seen[GI], n=GS.length, tg=teacherGender(), tot=TOTAL();
+
+  // Auto-mark lesson done on reaching the Done card
+  if(st.k==="done" && !S.done[GW]){ S.done[GW]=Date.now(); g.seen[GI]=1; save(); }
+
+  var h='<div class="g-top">'+
+    '<span class="g-count">Step '+(GI+1)+' of '+n+'</span>'+
     '<span class="g-teacher" role="group" aria-label="Your guide"><button type="button" data-gt="f" aria-pressed="'+(tg==="f")+'">Bri</button><button type="button" data-gt="m" aria-pressed="'+(tg==="m")+'">Jules</button></span>'+
-    '<button type="button" class="g-ico" id="gVoice" aria-label="'+(voiceOn()?"Hear this step again":"Voice is off")+'">'+(voiceOn()?"&#128266;":"&#128263;")+'</button></div>';
-  h+='<div class="g-dots" aria-hidden="true">'+GS.map(function(x,i){ return '<i class="'+(i===GI?"on":(g.seen[i]||i<GI?"done":""))+'"></i>'; }).join("")+'</div>';
-  h+='<p class="g-say">'+esc(gSay(st.say))+'</p>';
-  if(st.pts&&st.pts.length) h+='<ul class="g-pts">'+st.pts.map(function(p){ return "<li>"+esc(p)+"</li>"; }).join("")+'</ul>';
-  var next='<button type="button" class="btn g-next" id="gNext">'+(GI<n-1?'Next &#8594;':'Finish')+'</button>';
-  var main="";
-  if(st.href){ var lab=GLAB[st.lab]||"the lab";
-    main='<a class="btn '+(seen?'':'fill ')+'g-open" id="gOpen" href="'+esc(gHref(st))+'" target="_top">'+esc(seen?(st.btn||"Open "+lab)+" again":(st.btn||"Open "+lab))+' &#8599;</a>';
-    if(seen) next=next.replace('class="btn g-next"','class="btn fill g-next"'); }
-  else if(st.act==="done"){ main='<button type="button" class="btn fill" id="gDone">'+(S.done[GW]?'&#10003; Week done':'Mark this week done')+'</button>'; next=(GW<200?'<a class="btn g-next" href="?w='+(GW+1)+'" data-go="w='+(GW+1)+'">Next: week '+(GW+1)+' &#8594;</a>':''); }
-  else if(st.act){ main='<button type="button" class="btn fill" id="gAct">'+esc(st.btn||"Show me")+'</button>'; }
-  else next=next.replace('class="btn g-next"','class="btn fill g-next"');
-  h+='<div class="g-acts"><button type="button" class="btn g-back" id="gBack"'+(GI?'':' disabled')+'>&#8592; Back</button>'+main+next+'</div>';
+    '<button type="button" class="g-ico" id="gVoice" aria-label="'+(voiceOn()?"Hear this step again":"Voice is off")+'">'+(voiceOn()?"&#128266;":"&#128263;")+'</button>'+
+  '</div>';
+
+  // Named clickable step pills with instant ✓ ticks
+  h+='<div class="g-pills" role="tablist" aria-label="Lesson steps">'+GS.map(function(x,i){
+    var isDone=!!g.seen[i] || i<GI;
+    var cls="g-pill"+(i===GI?" on":(isDone?" done":""));
+    var lbl=x.pill || (x.k?x.k.charAt(0).toUpperCase()+x.k.slice(1):"Step "+(i+1));
+    return '<button type="button" class="'+cls+'" data-gstep="'+i+'" aria-selected="'+(i===GI)+'">'+(isDone && i!==GI?'<span class="g-tick" aria-hidden="true">&#10003;</span> ':'')+esc(lbl)+'</button>';
+  }).join("")+'</div>';
+
+  if(st.k==="done"){
+    var nextW=GW<tot?GW+1:0;
+    h+='<div class="g-done-card">'+
+      '<div class="g-win-badge" aria-hidden="true">&#10003;</div>'+
+      '<h2 class="g-title">'+esc(st.title||("Lesson "+GW+" complete!"))+'</h2>'+
+      '<p class="g-say">'+esc(gSay(st.say))+'</p>'+
+      (st.unlock?'<div class="g-unlock"><span class="g-unlock-lbl">Unlocked</span> '+esc(st.unlock)+'</div>':'')+
+      gDaysHTML(GW)+
+      '<div class="g-acts g-done-acts">'+
+        '<button type="button" class="btn g-back" id="gBack">&#8592; Back</button>'+
+        (nextW?'<a class="btn fill g-start-next" href="?w='+nextW+'" data-go="w='+nextW+'">Start Lesson '+nextW+' &#8594;</a>':
+               '<a class="btn fill g-start-next" href="?view=results" data-go="view=results">View Results &amp; Certificate &#8594;</a>')+
+      '</div></div>';
+  } else {
+    h+='<h2 class="g-title">'+esc(st.title||"")+'</h2>';
+    h+='<p class="g-say">'+esc(gSay(st.say))+'</p>';
+
+    if(st.tips && st.tips.length){
+      h+='<details class="g-tips"><summary>Tips ('+st.tips.length+')</summary><ul>'+st.tips.map(function(p){ return '<li>'+esc(p)+'</li>'; }).join("")+'</ul></details>';
+    }
+
+    var primary="";
+    if(st.href){
+      var lab=GLAB[st.lab]||"the lab";
+      var btnTxt=seen?(st.btn||"Open "+lab)+" again":(st.btn||"Open "+lab);
+      primary='<a class="btn '+(seen?'':'fill ')+'g-open" id="gOpen" href="'+esc(gHref(st.href, st.cue))+'" data-jbase="'+esc(st.href)+'" target="_top">'+esc(btnTxt)+' &#8599;</a>';
+    }
+    var secondary="";
+    if(st.altHref){
+      secondary='<a class="btn g-alt" id="gOpenAlt" href="'+esc(gHref(st.altHref, st.altCue||st.cue))+'" target="_top">'+esc(st.altBtn||"Open lab")+' &#8599;</a>';
+    }
+
+    if(primary || secondary){
+      h+='<div class="g-launch">'+primary+secondary+'</div>';
+    }
+
+    if(st.showMenu){
+      var sm=gFindMenu();
+      if(sm) h+='<div class="smenu g-in-menu" data-sec="song">'+menuHTML(sm)+'</div>';
+    }
+
+    if(st.showCheck){
+      h+=gCheckHTML(GW);
+    }
+
+    var nextCls=(!st.href || seen)?"btn fill g-next":"btn g-next";
+    h+='<div class="g-acts">'+
+      '<button type="button" class="btn g-back" id="gBack"'+(GI?'':' disabled')+'>&#8592; Back</button>'+
+      '<button type="button" class="'+nextCls+'" id="gNext">'+(GI<n-1?'Next &#8594;':'Finish')+'</button>'+
+    '</div>';
+  }
+
   el.innerHTML=h; el.hidden=false;
   if(speak) gSpeak();
 }
-function guideGo(i, speak){ gStop(); GI=Math.max(0,Math.min(GS.length-1,i)); var g=gState(GW); g.s=GI; save(); guideRender(speak); var el=$("guide"); if(el){ var r=el.getBoundingClientRect(); if(r.top<0) el.scrollIntoView({behavior:"smooth",block:"start"}); } }
+
+function guideGo(i, speak){
+  gStop();
+  var g=gState(GW);
+  if(i>GI) g.seen[GI]=1;
+  GI=Math.max(0,Math.min(GS.length-1,i));
+  g.s=GI; save();
+  guideRender(speak);
+  var el=$("guide"); if(el){ var r=el.getBoundingClientRect(); if(r.top<0) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+}
+
 function guideInit(w){
   var el=$("guide"); if(!el) return;
   guideData(w).then(function(steps){
-    if(!steps||!steps.length){ el.innerHTML='<p class="muted">The guided steps for this week are on their way. Work through the sections below for now.</p>'; return; }
-    GW=w; GS=steps; var g=gState(w), q=new URLSearchParams(location.search), sp=parseInt(q.get("step")||"0",10);
-    if(sp>0){ GI=Math.min(steps.length-1,sp-1); g.seen[GI]=1; g.s=GI; save(); history.replaceState(history.state,"",location.pathname+"?w="+w); }
+    if(!steps||!steps.length){ el.innerHTML='<p class="muted">Lesson steps are loading…</p>'; return; }
+    GW=w; GS=steps; var g=gState(w), q=new URLSearchParams(location.search);
+    var sp=parseInt(q.get("step")||"0",10), dn=parseInt(q.get("done")||"0",10);
+    if(dn>0 && dn<=steps.length){ g.seen[dn-1]=1; }
+    if(sp>0){ GI=Math.min(steps.length-1,sp-1); g.s=GI; save(); history.replaceState(history.state,"",location.pathname+"?w="+w); }
     else GI=Math.min(steps.length-1, g.s||0);
     guideRender(false);
   });
+  if(el.dataset.wired) return;
+  el.dataset.wired="1";
   el.addEventListener("click",function(e){
+    var dayBtn=e.target.closest&&e.target.closest(".day");
+    if(dayBtn && el.contains(dayBtn)){
+      var di=+dayBtn.getAttribute("data-day"), a=S.hw[GW]||[0,0,0,0,0];
+      a[di]=a[di]?0:1; S.hw[GW]=a; save();
+      dayBtn.classList.toggle("on",!!a[di]); dayBtn.setAttribute("aria-pressed",!!a[di]);
+      var hwn=$("hwn"); if(hwn) hwn.textContent=a.filter(Boolean).length+" of 3 to 5 days";
+      return;
+    }
+    var pill=e.target.closest&&e.target.closest("[data-gstep]");
+    if(pill && el.contains(pill)){ guideGo(+pill.getAttribute("data-gstep"), false); return; }
     var t=e.target.closest&&e.target.closest("button,a"); if(!t||!el.contains(t)) return;
-    if(t.id==="gNext"){ if(GI<GS.length-1) guideGo(GI+1,true); else { gStop(); toast("That's this week. Nice work."); } return; }
+    if(t.id==="gNext"){ if(GI<GS.length-1) guideGo(GI+1,true); else { gStop(); toast("Lesson complete! Nice work."); } return; }
     if(t.id==="gBack"){ guideGo(GI-1,true); return; }
     if(t.id==="gVoice"){ if(!voiceOn()){ try{ localStorage.setItem("anat-voice","on"); }catch(_){} guideRender(true); return; } if(gTalking) gStop(); else gSpeak(); return; }
     if(t.hasAttribute("data-gt")){ var x=t.getAttribute("data-gt"); try{ localStorage.setItem("kl-instructor",x); }catch(_){} teacherSync(); guideRender(true); return; }
-    if(t.id==="gOpen"){ var g=gState(GW); g.seen[GI]=1; g.s=GI; save(); gStop(); saveScroll(); return; }
-    if(t.id==="gDone"){ S.done[GW]=Date.now(); save(); var b=$("wDone"); if(b){ b.classList.add("fill"); b.setAttribute("aria-pressed","true"); b.innerHTML="&#10003; Week done"; } toast("Week "+GW+" done. See you at your next practice."); guideRender(false); return; }
-    if(t.id==="gAct"){ var st=GS[GI], id=st.act==="menu"?null:("sec-"+st.act), tgt=null;
-      if(st.act==="menu"){ tgt=D.querySelector(".smenu"); if(tgt){ var bx=tgt.querySelector(".sm-styles"), tb=tgt.querySelector("[data-styles-toggle]"); if(bx&&!myStyles().length){ bx.hidden=false; if(tb) tb.setAttribute("aria-expanded","true"); } } }
-      else tgt=$(id);
-      var g2=gState(GW); g2.seen[GI]=1; save();
-      if(tgt){ tgt.classList.add("g-hl"); setTimeout(function(){ tgt.classList.remove("g-hl"); },2600); tgt.scrollIntoView({behavior:"smooth",block:"start"}); }
-      guideRender(false); return; }
+    if(t.id==="gOpen" || t.id==="gOpenAlt"){ var g=gState(GW); g.seen[GI]=1; g.s=GI; save(); gStop(); saveScroll(); return; }
   });
 }
 

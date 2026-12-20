@@ -366,27 +366,49 @@
   ready(function(){ setTimeout(function(){ open(false); },700); });
 })();
 
-/* ---------- guided lessons: "Back to lesson" pill on a lab opened from a lesson step (mlw = week, mls = step),
-   and mlfocus=<element id> gently highlights the control the step is about. ---------- */
+/* ---------- guided lessons: slim floating In-Lab Lesson Bar (mlw=lesson, mls=step, mln=total, mlc=cue) ---------- */
 (function(){
   try{
     var D=document, L=location, file=(L.pathname.split("/").pop()||"");
     if(/^Lessons(\.html)?$/i.test(file)){ try{ sessionStorage.removeItem("ml-guide-ret"); }catch(e){} return; }
-    var K="ml-guide-ret", q=new URLSearchParams(L.search||""), w=parseInt(q.get("mlw")||"0",10), s=parseInt(q.get("mls")||"-1",10), r=null, fid=q.get("mlfocus");
-    if(w>0 && w<=200 && s>=0 && s<80){ r={w:w,s:s,at:Date.now()}; try{ sessionStorage.setItem(K,JSON.stringify(r)); }catch(e){} }
-    else { try{ r=JSON.parse(sessionStorage.getItem(K)||"null"); }catch(e){ r=null; } if(r && (!r.at || Date.now()-r.at>6*3600*1000)) r=null; }
+    var K="ml-guide-ret", q=new URLSearchParams(L.search||"");
+    var w=parseInt(q.get("mlw")||"0",10), s=parseInt(q.get("mls")||"0",10), n=parseInt(q.get("mln")||"6",10);
+    var cue=(q.get("mlc")||"").trim().slice(0,140), r=null, fid=q.get("mlfocus");
+    if(w>0 && w<=300 && s>=1 && s<=20){
+      r={w:w,s:s,n:(n>=1&&n<=20?n:6),c:cue,at:Date.now()};
+      try{ sessionStorage.setItem(K,JSON.stringify(r)); }catch(e){}
+    } else {
+      try{ r=JSON.parse(sessionStorage.getItem(K)||"null"); }catch(e){ r=null; }
+      if(r && (!r.at || Date.now()-r.at>6*3600*1000)) r=null;
+    }
     if(fid && !/^[\w-]{1,40}$/.test(fid)) fid=null;
-    var CSS="#mlBackLesson{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:#d4a017;color:#111!important;font:800 15px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.4);border:1px solid rgba(0,0,0,.25)}"+
-      "#mlBackLesson small{font-weight:700;font-size:12.5px;opacity:.75}#mlBackLesson:focus-visible{outline:3px solid #fff;outline-offset:2px}"+
+    function escH(x){ return String(x||"").replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+    var CSS="#mlLessonBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;width:min(760px,calc(100vw - 20px));display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px 8px 14px;border-radius:16px;background:rgba(16,17,22,.94);color:#f3f4f6;border:1px solid rgba(212,160,23,.65);box-shadow:0 10px 28px rgba(0,0,0,.48);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 13.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}"+
+      "html[data-theme='light'] #mlLessonBar{background:rgba(255,253,247,.96);color:#18181b;border-color:rgba(180,130,10,.55);box-shadow:0 8px 24px rgba(0,0,0,.18)}"+
+      "#mlLessonBar .mlb-info{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:2px}"+
+      "#mlLessonBar .mlb-meta{font-weight:800;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:#d4a017}"+
+      "html[data-theme='light'] #mlLessonBar .mlb-meta{color:#9a7200}"+
+      "#mlLessonBar .mlb-cue{font-size:13px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
+      "#mlLessonBar .mlb-acts{display:flex;align-items:center;gap:8px;flex:0 0 auto}"+
+      "#mlLessonBar a.mlb-back{display:inline-flex;align-items:center;min-height:38px;padding:0 11px;border-radius:999px;border:1px solid rgba(148,163,184,.45);color:inherit!important;text-decoration:none!important;font-weight:700;font-size:13px;white-space:nowrap}"+
+      "#mlLessonBar a.mlb-next{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 15px;border-radius:999px;background:#d4a017;color:#111!important;text-decoration:none!important;font-weight:800;font-size:13.5px;white-space:nowrap;box-shadow:0 2px 10px rgba(212,160,23,.3)}"+
+      "#mlLessonBar a:focus-visible{outline:3px solid #fff;outline-offset:2px}"+
+      "@media (max-width:600px){#mlLessonBar{flex-wrap:wrap;gap:6px 8px;padding:8px 10px;border-radius:14px}#mlLessonBar .mlb-info{flex:1 0 100%}#mlLessonBar .mlb-cue{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#mlLessonBar .mlb-acts{width:100%;justify-content:space-between}#mlLessonBar a.mlb-next{flex:1 1 auto;justify-content:center}}"+
       ".ml-guide-hl{animation:mlGuideHl 1.2s ease-in-out 4;border-radius:10px}@keyframes mlGuideHl{0%,100%{box-shadow:0 0 0 0 rgba(212,160,23,0)}50%{box-shadow:0 0 0 5px rgba(212,160,23,.85)}}";
     function add(){
       if(!r && !fid) return;
       var st=D.createElement("style"); st.textContent=CSS; D.head.appendChild(st);
-      if(r && !D.getElementById("mlBackLesson")){
-        var a=D.createElement("a"); a.id="mlBackLesson"; a.href="Lessons.html?w="+r.w+"&step="+(r.s+1); a.target="_top";
-        a.innerHTML='<span aria-hidden="true">&#8592;</span> Back to lesson <small>Week '+r.w+'</small>';
-        a.addEventListener("click",function(){ try{ sessionStorage.removeItem(K); }catch(e){} });
-        D.body.appendChild(a);
+      if(r && !D.getElementById("mlLessonBar")){
+        var bar=D.createElement("div"); bar.id="mlLessonBar"; bar.setAttribute("role","region"); bar.setAttribute("aria-label","Lesson navigation");
+        var nextStep=Math.min(r.n, r.s+1);
+        var cueTxt=r.c || "Finish this step, then tap Done \u2192 Next to continue.";
+        bar.innerHTML='<div class="mlb-info"><div class="mlb-meta">Lesson '+r.w+' \u00b7 Step '+r.s+' of '+r.n+'</div><div class="mlb-cue">'+escH(cueTxt)+'</div></div>'+
+          '<div class="mlb-acts">'+
+            '<a class="mlb-back" id="mlBackLesson" href="Lessons.html?w='+r.w+'&step='+r.s+'" target="_top">&#8592; Lesson</a>'+
+            '<a class="mlb-next" id="mlDoneNext" href="Lessons.html?w='+r.w+'&step='+nextStep+'&done='+r.s+'" target="_top">Done &#8594; Next</a>'+
+          '</div>';
+        bar.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("a")){ try{ sessionStorage.removeItem(K); }catch(_){} } });
+        D.body.appendChild(bar);
       }
       if(fid) setTimeout(function(){ var el=D.getElementById(fid); if(!el) return; el.classList.add("ml-guide-hl");
         var b=el.getBoundingClientRect(); if(b.top>innerHeight-80 || b.bottom<0) el.scrollIntoView({behavior:"smooth",block:"center"});

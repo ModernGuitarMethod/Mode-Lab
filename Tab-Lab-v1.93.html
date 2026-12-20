@@ -6064,6 +6064,22 @@ async function restore(){
   try{ await restoreInner(); } finally { restoreDone=true; try{ persist(); }catch(e){} }
   try{
     var q=new URLSearchParams(location.search||"");
+    var _exId=(q.get("file")||q.get("ex")||"").trim();
+    if(_exId && /^[A-Za-z0-9_-]{1,40}$/.test(_exId)){
+      var _try=["tab-exercises/"+_exId+".alphatex","tab-exercises/"+_exId.toUpperCase()+".alphatex"];
+      for(var _ti=0;_ti<_try.length;_ti++){
+        try{
+          var _resp=await fetch(_try[_ti],{cache:"no-cache"});
+          if(_resp.ok){
+            var _ab=await _resp.arrayBuffer();
+            loadBytes(_exId+".alphatex", _ab, {quiet:false});
+            var _tp=parseInt(q.get("tempo")||"0",10);
+            if(_tp>=40&&_tp<=220){ try{ userTempo=_tp; }catch(_e){} }
+            return;
+          }
+        }catch(_e){}
+      }
+    }
     if(q.get("reopen")==="1"){
       var rec=await tlGetLastFile();
       if(rec && rec.bytes && rec.name) loadBytes(rec.name, rec.bytes, {quiet:true});
