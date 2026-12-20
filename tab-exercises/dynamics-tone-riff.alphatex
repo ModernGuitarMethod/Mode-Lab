@@ -1,0 +1,15 @@
+\title "Tone & Dynamics · Clean Arpeggio to Punchy Riff"
+\tempo 90
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks G
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 27
+\ts 4 4
+:8 0.6 2.5 2.4 0.3 0.2 0.3 2.4 2.5 |
+:8 3.5 2.4 0.3 1.2 0.1 1.2 0.3 2.4 |
+:8 (0.6 2.5) (0.6 2.5) (3.6 5.5) (0.6 2.5) (5.6 7.5) (0.6 2.5) (3.6 5.5) (2.6 4.5) |
+:4 (0.6 2.5) (0.6 2.5) :2 (0.6 2.5) |

@@ -1,0 +1,15 @@
+\title "B Locrian Mode · Tense b2 & b5 Half-Diminished Sound"
+\tempo 84
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks C
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 27
+\ts 4 4
+:8 7.6 8.6 10.6 7.5 8.5 10.5 7.4 9.4 |
+:8 9.4 7.4 10.5 8.5 7.5 10.6 8.6 7.6 |
+:4 (7.6 7.4 7.3 6.2) (7.6 7.4 7.3 6.2) :8 7.6 8.6 7.5 8.5 |
+:2 (7.6 7.4 7.3 6.2) :2 (8.6 9.4 9.3 8.2) |

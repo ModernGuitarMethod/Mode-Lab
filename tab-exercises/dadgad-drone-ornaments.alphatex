@@ -1,0 +1,15 @@
+\title "DADGAD Drone & Ornaments · Celtic/World Groove"
+\tempo 84
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks D
+\tuning D4 A3 G3 D3 A2 D2
+\instrument 25
+\ts 4 4
+:8 (0.6 0.4) 2.3{h} 4.3 0.2 2.2 0.1 2.2 4.3 |
+:8 (0.6 0.4) 4.3{sl} 7.3 0.2 5.2 0.1 5.2 4.3 |
+:8 (0.6 0.4) 2.3 0.3 4.4 2.4 0.4 2.4 0.3 |
+:4 (0.6 0.4 0.3 0.2 0.1) (0.6 0.4 2.3 0.2 0.1) :2 (0.6 0.4 0.3 0.2 0.1) |

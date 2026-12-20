@@ -1,0 +1,15 @@
+\title "Advanced Technique 1 · Two-Hand Tapping & Harmonics"
+\tempo 96
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks C
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 29
+\ts 4 4
+:8 12.2{t} 5.2 8.2 12.2{t} 5.2 8.2 12.2{t} 8.2 |
+:8 13.2{t} 5.2 8.2 13.2{t} 5.2 8.2 13.2{t} 8.2 |
+:8 15.2{t} 7.2 10.2 15.2{t} 7.2 10.2 15.2{t} 10.2 |
+:4 12.3{nh} 12.2{nh} 12.1{nh} 7.1{nh} |

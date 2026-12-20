@@ -1,0 +1,15 @@
+\title "A Melodic Minor · Modern Jazz & Fusion Colour"
+\tempo 96
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks C
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 26
+\ts 4 4
+:8 5.6 7.6 8.6 5.5 7.5 4.4 6.4 7.4 |
+:8 4.3 5.3 7.3 5.2 7.2 9.2 5.1 7.1 |
+:8 7.2 9.2 5.1 7.1 5.1 9.2 7.2 5.2 |
+:4 (5.6 6.4 5.3 7.2) (5.6 6.4 5.3 7.2) :2 (5.6 6.4 5.3 7.2) |

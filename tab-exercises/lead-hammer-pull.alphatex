@@ -1,0 +1,15 @@
+\title "Lead Technique 1 · Hammer-Ons & Pull-Offs (Am Pentatonic)"
+\tempo 80
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks C
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 29
+\ts 4 4
+:8 5.6{h} 8.6 5.5{h} 7.5 5.4{h} 7.4 5.3{h} 7.3 |
+:8 5.2{h} 8.2 5.1{h} 8.1 8.1{h} 5.1 8.2{h} 5.2 |
+:8 7.3{h} 5.3 7.4{h} 5.4 7.5{h} 5.5 8.6{h} 5.6 |
+:8 5.3{h} 7.3 5.2 7.3{h} 5.3 :2 7.4 |

@@ -1,0 +1,15 @@
+\title "CAGED Part 2 · E & D Shapes + Linking the Neck"
+\tempo 84
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks C
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 27
+\ts 4 4
+:2 (8.6 10.5 10.4 9.3 8.2 8.1) :8 8.6 10.5 10.4 9.3 |
+:2 (10.4 12.3 13.2 12.1) :8 10.4 12.3 13.2 12.1 |
+:8 3.5 5.5 7.5 8.5 10.5 10.4 12.4 10.3 |
+:8 12.3 13.2 12.1 15.1 :2 8.1 |

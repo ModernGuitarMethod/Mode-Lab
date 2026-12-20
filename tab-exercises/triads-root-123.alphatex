@@ -1,0 +1,15 @@
+\title "Triads Part 1 · Root-Position Triads on Strings 1–3"
+\tempo 80
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks C
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 27
+\ts 4 4
+:4 (5.3 5.2 3.1) (5.3 5.2 3.1) :8 5.3 5.2 3.1 5.2 |
+:4 (10.3 10.2 8.1) (10.3 10.2 8.1) :8 10.3 10.2 8.1 10.2 |
+:4 (12.3 12.2 10.1) (12.3 12.2 10.1) :8 12.3 12.2 10.1 12.2 |
+:2 (5.3 5.2 3.1) :2 (5.3 5.2 3.1) |

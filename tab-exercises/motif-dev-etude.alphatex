@@ -1,0 +1,15 @@
+\title "Motif Development · Sequence & Rhythm Over Am7–D7"
+\tempo 96
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks G
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 29
+\ts 4 4
+:8 5.3 7.3 5.2 :8 r :4 7.3 :4 r |
+:8 7.3 5.2 8.2 :8 r :4 5.2 :4 r |
+:8 5.2 7.2 5.1 7.2 5.2 7.3 :4 5.3 |
+:8 7.3 5.3 7.4 5.4 :2 7.4{v} |

@@ -1,0 +1,15 @@
+\title "Stage 3 Practice Etude · Modal Vamp to Voice-Led Bridge"
+\tempo 96
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks G
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 27
+\ts 4 4
+:8 5.6 5.6 7.5 5.5 7.4 5.4 7.3 4.4 |
+:4 (5.6 5.4 5.3 5.2) (5.5 4.4 5.3 7.2) :8 5.2 7.2 8.2 7.2 |
+:2 (5.5 3.4 5.3 5.2) :2 (3.6 3.4 4.3 5.2) |
+:2 (3.5 2.4 4.3 3.2) :2 (5.6 5.4 5.3 5.2) |

@@ -1,0 +1,15 @@
+\title "Solo by Ear Study · D Dorian Melodic Phrases"
+\tempo 90
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks C
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 29
+\ts 4 4
+:8 5.5 7.5 5.4 7.4 :4 7.3 :4 5.3 |
+:8 7.3 5.3 7.4 5.4 :2 7.4{v} |
+:8 7.3 9.3 6.2 8.2 :4 10.2 :4 8.2 |
+:8 6.2 8.2 9.3 7.3 :2 7.4{v} |

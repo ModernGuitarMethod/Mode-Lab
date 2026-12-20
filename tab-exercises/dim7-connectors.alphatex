@@ -1,0 +1,15 @@
+\title "Diminished 7th Connectors · Chromatic Bass Motion"
+\tempo 88
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks C
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 26
+\ts 4 4
+:2 (3.5 2.4 4.3 3.2) :2 (4.5 5.4 3.3 5.2) |
+:2 (5.5 3.4 5.3 6.2) :2 (6.5 7.4 5.3 7.2) |
+:2 (7.5 5.4 7.3 8.2) :2 (5.6 5.4 6.3 5.2) |
+:2 (5.5 3.4 5.3 6.2) :2 (3.6 3.4 4.3 5.2) |

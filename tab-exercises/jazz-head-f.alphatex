@@ -1,0 +1,15 @@
+\title "Original Jazz Head in F · Swing Melody Study"
+\tempo 112
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks F
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 26
+\ts 4 4
+:8 5.4 7.4 5.3 7.3 :4 6.2 :4 5.2 |
+:8 8.2 6.2 7.3 5.3 :2 7.4 |
+:8 5.4 8.4 7.3 5.3 :4 8.3 :4 7.3 |
+:8 5.3 7.3 6.2 5.2 :2 6.2 |

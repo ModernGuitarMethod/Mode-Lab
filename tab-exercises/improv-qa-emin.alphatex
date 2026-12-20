@@ -1,0 +1,15 @@
+\title "Question & Answer · E Minor Pentatonic Phrases"
+\tempo 85
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks G
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 27
+\ts 4 4
+:8 0.3 2.3 0.2 3.2 :4 0.1 :4 r |
+:8 3.2 0.2 2.3 0.3 :2 2.4 |
+:8 0.4 2.4 0.3 2.3 :4 0.2 :4 r |
+:8 2.3 0.3 2.4 0.4 :2 0.6 |

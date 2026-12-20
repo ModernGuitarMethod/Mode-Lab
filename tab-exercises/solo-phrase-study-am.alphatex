@@ -1,0 +1,19 @@
+\title "Learning a Solo · Four 2-Bar Phrases in A Minor"
+\tempo 84
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks C
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 29
+\ts 4 4
+:8 5.3 7.3 5.2 8.2 :4 5.1 :4 r |
+:8 8.2 5.2 7.3 5.3 :2 7.4{v} |
+:8 5.2 8.2 8.2{b (0 4)} 8.2 :4 5.1 :4 r |
+:8 8.1 5.1 8.2 5.2 :2 5.2{v} |
+:8 7.3{b (0 4)} 5.2 5.1 8.1 :4 8.1{b (0 4)} :4 r |
+:8 8.1 5.1 8.2 5.2 7.3 5.3 :4 7.4 |
+:8 5.4 7.4 5.3 7.3 5.2 8.2 :4 5.1 |
+:4 8.2{b (0 4)} 5.1 :2 5.1{v} |

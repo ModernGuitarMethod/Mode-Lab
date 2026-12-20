@@ -1,0 +1,15 @@
+\title "Major 7th Chords · Warm Dreamy Colour"
+\tempo 80
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks C
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 27
+\ts 4 4
+:2 (3.5 2.4 0.3 0.2 0.1) :8 3.5 2.4 0.3 0.1 |
+:2 (3.4 2.3 1.2 0.1) :8 3.4 2.3 1.2 0.1 |
+:2 (0.5 2.4 1.3 2.2 0.1) :8 0.5 2.4 1.3 2.2 |
+:2 (0.4 2.3 2.2 2.1) :2 (3.5 2.4 0.3 0.2 0.1) |

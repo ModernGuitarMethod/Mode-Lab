@@ -1,0 +1,15 @@
+\title "Comping Rhythms · Charleston, Swing & Bossa Nova"
+\tempo 100
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks C
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 26
+\ts 4 4
+:4 (3.5 2.4 4.3 3.2) :8 r (3.5 2.4 4.3 3.2) :2 r |
+:4 (5.5 3.4 5.3 5.2) :8 r (3.6 3.4 4.3 5.2) :2 r |
+:8 (3.5 2.4 4.3 3.2) r (3.5 2.4 4.3 3.2) r r (3.5 2.4 4.3 3.2) r (3.5 2.4 4.3 3.2) |
+:8 (5.5 3.4 5.3 5.2) r (3.6 3.4 4.3 5.2) r :2 (3.5 2.4 4.3 3.2) |

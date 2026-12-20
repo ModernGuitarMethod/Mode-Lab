@@ -1,0 +1,15 @@
+\title "Augmented Chords & Minor Line Cliché"
+\tempo 84
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks C
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 25
+\ts 4 4
+:2 (3.5 2.4 1.3 1.2) :2 (3.5 2.4 2.3 1.2) |
+:2 (3.5 2.4 3.3 1.2) :2 (3.5 2.4 0.3 1.2) |
+:2 (0.5 2.4 2.3 1.2) :2 (0.5 2.4 1.3 1.2) |
+:2 (0.5 2.4 0.3 1.2) :2 (0.5 4.4 2.3 1.2) |

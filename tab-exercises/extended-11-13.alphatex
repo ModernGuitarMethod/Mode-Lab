@@ -1,0 +1,15 @@
+\title "Extended Chords 2 · 11ths & 13ths (Dm11, G13, Cmaj9)"
+\tempo 80
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks C
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 26
+\ts 4 4
+:2 (5.5 5.4 5.3 6.2 5.1) :2 (5.5 5.4 5.3 6.2 5.1) |
+:2 (3.6 3.4 4.3 5.2) :2 (3.6 3.4 4.3 5.2) |
+:2 (3.5 2.4 4.3 3.2) :2 (1.6 3.4 2.3 0.2) |
+:1 (3.5 2.4 4.3 3.2) |

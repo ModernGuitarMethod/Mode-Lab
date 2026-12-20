@@ -1,0 +1,15 @@
+\title "Lead Technique 2 · Slides & In-Tune Bends (Am)"
+\tempo 80
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks C
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 29
+\ts 4 4
+:4 5.3{sl} 7.3 7.3{sl} 9.3 |
+:4 9.3{sl} 7.3 5.3 :4 7.4 |
+:4 9.3 7.3{b (0 4)} :2 7.3{b (0 4)} |
+:8 5.2 8.2 8.2{b (0 4)} 8.2 :2 5.1 |

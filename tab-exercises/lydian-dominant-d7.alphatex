@@ -1,0 +1,15 @@
+\title "D7 Lydian Dominant · #4 & b7 Fusion Etude"
+\tempo 104
+\hideDynamics
+.
+\track "Guitar"
+\staff {score tabs}
+\clef G2
+\ks G
+\tuning E4 B3 G3 D3 A2 E2
+\instrument 27
+\ts 4 4
+:8 5.5 7.5 4.4 6.4 7.4 4.3 5.3 7.3 |
+:8 5.2 7.2 6.2 5.2 7.3 5.3 4.3 7.4 |
+:4 (5.5 4.4 5.3 5.2) (5.5 4.4 5.3 5.2) :8 6.4 7.4 4.3 5.3 |
+:2 (5.5 4.4 5.3 7.2) :2 (5.5 4.4 5.3 5.2) |
