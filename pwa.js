@@ -127,6 +127,127 @@
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",navExtra); else navExtra();
 
+  /* ---------- clean two-tier top: logo + MODE LAB header, lab pills + How to use in the bar below the gold line ---------- */
+  function labBar(){
+    try{
+      if(document.getElementById("mlLabBar")) return;
+      var path=location.pathname, is3d=/3D-Lab/i.test(path);
+      var header=document.querySelector("header");
+      if(!header) return;
+      var rail=header.querySelector(".rail-right");
+      if(!rail && !is3d) return;
+      var useHtml=/\.html$/i.test(path)||!!location.port;
+      var ext=useHtml?".html":"";
+      var here="";
+      var mm=path.match(/\/(Study|Mode|Fret|Jam|Chord|Tab|Songwriter)-Lab/i);
+      if(mm) here=mm[1].charAt(0).toUpperCase()+mm[1].slice(1).toLowerCase();
+      if(is3d) here="3D";
+      if(/\/Lessons(\.html)?$/i.test(path)) here="Lessons";
+      var css=[
+        /* header: one clean row, logo left, MODE LAB dead centre, right side empty */
+        "html body header.ml-clean{position:relative!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;grid-template-columns:none!important;grid-template-rows:none!important;grid-template-areas:none!important;height:auto!important;min-height:60px!important;padding:6px 12px!important;margin:0!important;row-gap:0!important;column-gap:8px!important;overflow:visible!important;box-sizing:border-box!important}",
+        "html body header.ml-clean .rail-left{display:flex!important;align-items:center!important;gap:8px!important;flex:0 1 auto!important;min-width:0!important;position:relative!important;z-index:2!important}",
+        "html body header.ml-clean .rail-left>*{grid-column:auto!important;grid-row:auto!important}",
+        "html body header.ml-clean .rail-center{position:absolute!important;left:var(--ml-tc,50%)!important;top:50%!important;transform:translate(-50%,-50%)!important;margin:0!important;max-width:none!important;z-index:1!important;grid-column:auto!important;grid-row:auto!important}",
+        "html body header.ml-clean .ml-title{white-space:nowrap!important}",
+        "html body header.ml-clean #lessonsSwapLeft{display:none!important}",
+        "html body header.ml-clean .rail-right{display:none!important}",
+        "@media (max-width:700px){html body header.ml-clean{min-height:52px!important;padding:6px 10px!important}html body header.ml-clean .rail-left .logo-gl{height:38px!important}html body header.ml-clean .rail-left .logo-dale-full{display:inline-block!important;height:20px!important;max-width:72px!important}html body header.ml-clean .rail-left .ml-by{display:inline!important}}",
+        "@media (max-width:480px){html body header.ml-clean .rail-left .ml-by{display:none!important}html body header.ml-clean .rail-left{gap:6px!important}html body header.ml-clean .rail-left .logo-dale-full{height:18px!important;max-width:64px!important}}",
+        /* second bar */
+        "#mlLabBar{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;padding:7px 12px 8px;margin:0;min-width:0;position:relative;z-index:5}",
+        "#mlLabBar .ml-lab-pills{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 1px;scroll-padding:0 8px}",
+        "#mlLabBar .ml-lab-pills::-webkit-scrollbar{display:none}",
+        "#mlLabBar .rail-right{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:nowrap!important;width:max-content!important;max-width:none!important;margin:0 auto!important;padding:0!important;grid-column:auto!important;grid-row:auto!important;justify-content:flex-start!important;position:static!important}",
+        "html body #mlLabBar .rail-right .swap,html body #mlLabBar .ml-lab-pills>a.swap{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;flex:0 0 auto!important;min-width:44px!important;width:auto!important;min-height:40px!important;height:40px!important;padding:0 .85rem!important;font-size:.76rem!important;line-height:1!important;border-radius:999px!important;white-space:nowrap!important;margin:0!important;text-decoration:none!important;cursor:pointer}",
+        "html body #mlLabBar .rail-right a#lessonsSwap{display:none!important}",
+        "html body #mlLabBar .rail-right .ml-nx,html body #mlLabBar .ml-lab-pills>a.ml-nx{border-color:#e6b422!important;color:#e6b422!important}",
+        "#mlLabBar .swap.on{cursor:default}"+
+        "html body #mlLabBar.ml-built .swap{border:1.6px solid #e6b422;color:#e6b422;background:transparent;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:800}"+
+        "html body #mlLabBar.ml-built .swap.on,html body #mlLabBar .rail-right .ml-nx.on,html body #mlLabBar .ml-lab-pills>a.ml-nx.on{background:#e6b422!important;color:#111!important}",
+        "#mlLabBar .ml-lab-how{flex:0 0 auto;display:flex;align-items:center;padding-left:10px;margin-left:2px;border-left:1px solid rgba(184,137,31,.45)}",
+        "html body #mlLabBar .ml-lab-how #howBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-height:40px!important;height:40px!important;padding:0 .9rem!important;margin:0!important;font-size:.76rem!important;font-weight:800!important;line-height:1!important;border-radius:999px!important;white-space:nowrap!important;cursor:pointer;grid-column:auto!important}",
+        ".ml-how-empty{display:none!important}",
+        "@media (max-width:600px){#mlLabBar{padding:6px 8px 7px;gap:6px}#mlLabBar .rail-right{gap:5px!important;margin:0!important}html body #mlLabBar .rail-right .swap,html body #mlLabBar .ml-lab-pills>a.swap{min-width:40px!important;min-height:38px!important;height:38px!important;padding:0 .7rem!important;font-size:.74rem!important}#mlLabBar .ml-lab-how{padding-left:7px}html body #mlLabBar .ml-lab-how #howBtn{min-height:38px!important;height:38px!important;padding:0 .7rem!important;font-size:.72rem!important}}",
+        "@media (max-width:680px){#mlLabBar{align-items:center}#mlLabBar .ml-lab-pills{overflow:visible;flex-wrap:wrap}"+"html body #mlLabBar .rail-right{flex-wrap:wrap!important;width:100%!important;margin:0!important;justify-content:center!important;row-gap:6px!important;column-gap:5px!important;gap:6px 5px!important;display:grid!important;grid-template-columns:repeat(5,max-content)!important;justify-content:center!important}"+"html body #mlLabBar .rail-right .swap,html body #mlLabBar .ml-lab-pills>a.swap{flex:0 0 auto!important;min-width:0!important;padding:0 .55rem!important}}"+"@media (max-width:359px){html body #mlLabBar .rail-right{grid-template-columns:repeat(3,max-content)!important}}"+"@media (max-width:420px){#mlLabBar{padding-left:4px!important;padding-right:4px!important;gap:4px!important}html body #mlLabBar .rail-right{column-gap:3px!important}html body #mlLabBar .rail-right .swap,html body #mlLabBar .ml-lab-pills>a.swap{padding:0 .3rem!important;font-size:.7rem!important}#mlLabBar .ml-lab-how{padding-left:5px!important}html body #mlLabBar .ml-lab-how #howBtn{padding:0 .5rem!important;font-size:.68rem!important}}"+"@media (orientation:landscape) and (max-height:500px){html body header.ml-clean{min-height:48px!important;padding:4px 10px!important}#mlLabBar{padding:4px 10px 5px}html body #mlLabBar .rail-right .swap,html body #mlLabBar .ml-lab-pills>a.swap,html body #mlLabBar .ml-lab-how #howBtn{min-height:34px!important;height:34px!important}}"
+      ].join("");
+      var st=document.createElement("style"); st.id="mlLabBarCss"; st.textContent=css; document.head.appendChild(st);
+
+      var bar=document.createElement("nav"); bar.id="mlLabBar"; bar.setAttribute("aria-label","Mode Lab labs");
+      var pills=document.createElement("div"); pills.className="ml-lab-pills";
+      bar.appendChild(pills);
+
+      if(rail){
+        header.classList.add("ml-clean");
+        pills.appendChild(rail);
+        var left=header.querySelector(".rail-left");
+        var les=document.getElementById("lessonsSwapLeft");
+        var byText={};
+        Array.prototype.forEach.call(rail.querySelectorAll(".swap"),function(a){ byText[a.textContent.trim()]=a; });
+        if(les){ les.id="lessonsSwapLeft"; byText["Lessons"]=les; }
+        var order=["Lessons","Mode","Fret","Chord","Tab","Jam","Song","Study","3D"];
+        order.forEach(function(k){ var el=byText[k]; if(el) rail.appendChild(el); });
+        var hid=document.getElementById("lessonsSwap"); if(hid && hid.parentNode===rail) rail.appendChild(hid);
+        header.parentNode.insertBefore(bar, header.nextSibling);
+      } else {
+        /* 3D Lab: build the same pill row */
+        header.parentNode.insertBefore(bar, header.nextSibling);
+        var labs=[["Lessons","Lessons"],["Mode","Mode-Lab-v1.93"],["Fret","Fret-Lab-v1.93"],["Chord","Chord-Lab-v1.93"],["Tab","Tab-Lab-v1.93"],["Jam","Jam-Lab-v1.93?lab=jam&genre=rock"],["Song","Songwriter-Lab-v1.93"],["Study","Study-Lab-v1.93"],["3D","3D-Lab"]];
+        bar.classList.add("ml-built"); var grp=document.createElement("div"); grp.className="rail-right"; pills.appendChild(grp);
+        labs.forEach(function(L){
+          var a=document.createElement("a"); a.className="swap"; a.textContent=L[0]; a.target="_top";
+          if(L[0]==="Lessons"||L[0]==="3D") a.className+=" ml-nx";
+          if(L[0]===here){ a.className+=" on"; a.setAttribute("aria-current","page"); a.href="#"; a.addEventListener("click",function(e){e.preventDefault();}); }
+          else a.href=(L[0]==="Lessons"?(useHtml?"Lessons.html":"Lessons"):L[1].replace(/^(.*?)(\?|$)/,function(_,b,q){return b+ext+q;}));
+          grp.appendChild(a);
+        });
+      }
+
+      /* How to use: move the lab's own button (same element, same handlers) to the right end of the bar */
+      var how=document.getElementById("howBtn");
+      if(how){
+        var slot=document.createElement("div"); slot.className="ml-lab-how";
+        var row=how.parentElement;
+        slot.appendChild(how);
+        bar.appendChild(slot);
+        if(row && row!==bar && !row.querySelector("button,select,a,input,label")) row.classList.add("ml-how-empty");
+      }
+      function placeHow(){
+        var h=document.getElementById("howBtn"); if(!h) return;
+        var slot=bar.querySelector(".ml-lab-how");
+        if(!slot){ slot=document.createElement("div"); slot.className="ml-lab-how"; bar.appendChild(slot); }
+        if(h.parentElement===slot) return;
+        var row=h.parentElement;
+        slot.appendChild(h);
+        if(row && row!==slot && !row.querySelector("button,select,a,input,label")) row.classList.add("ml-how-empty");
+      }
+      placeHow();
+      [300,900,2000].forEach(function(t){ setTimeout(placeHow,t); });
+      window.addEventListener("load",function(){ placeHow(); setTimeout(placeHow,500); });
+      try{ new MutationObserver(function(){ placeHow(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+      /* MODE LAB: dead centre; on narrow phones, centred in the space right of the logo so it never covers the logo */
+      function placeTitle(){
+        var hd=document.querySelector("header.ml-clean"); if(!hd) return;
+        var t=hd.querySelector(".rail-center"); if(!t) return;
+        hd.style.removeProperty("--ml-tc");
+        var left=hd.querySelector(".rail-left"); if(!left) return;
+        var hb=hd.getBoundingClientRect(), lr=left.getBoundingClientRect(), tb=t.getBoundingClientRect();
+        var logoRight=lr.left;
+        Array.prototype.forEach.call(left.children,function(c){ var r=c.getBoundingClientRect(); if(r.width>0 && getComputedStyle(c).display!=="none") logoRight=Math.max(logoRight,r.right); });
+        var cx=hb.left+hb.width/2, half=tb.width/2;
+        if(cx-half < logoRight+8){ var nc=(logoRight+8+half + (hb.right-8))/2; hd.style.setProperty("--ml-tc", (nc-hb.left)+"px"); }
+      }
+      placeTitle();
+      [200,800,1800].forEach(function(t){ setTimeout(placeTitle,t); });
+      window.addEventListener("load",placeTitle); window.addEventListener("resize",placeTitle);
+      try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(placeTitle); }catch(e){}
+      /* phones: keep the current lab's pill in view */
+      try{ var on=bar.querySelector(".swap.on"); if(on && pills.scrollWidth>pills.clientWidth+2){ var ob=on.getBoundingClientRect(), pb=pills.getBoundingClientRect(); if(ob.right>pb.right-4) pills.scrollLeft+=ob.right-pb.right+12; } }catch(e){}
+    }catch(e){}
+  }
+  function labBarLater(){ labBar(); }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",labBarLater); else labBarLater();
+
   /* ---------- install + share screen ---------- */
   var deferred=null;
   window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferred=e; });
