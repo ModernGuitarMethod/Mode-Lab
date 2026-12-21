@@ -93,8 +93,8 @@ button,select,.file{min-height:36px;touch-action:manipulation}
     if(_ex==="1fpf"){
       var _tp=+(_qs.get("tempo")||60); if(!(_tp>=40&&_tp<=200)) _tp=60;
       var _tex='\\title "One Finger Per Fret (1-2-3-4 up, 4-3-2-1 down)"\n\\tempo '+_tp+'\n.\n\\track "Guitar"\n\\staff{score tabs}\n\\tuning E4 B3 G3 D3 A2 E2\n\\instrument acousticguitarsteel\n\\ks C\n\\ts 4 4\n\\clef G2 '+
-        '1.6.4 2.6.4 3.6.4 4.6.4 | 1.5.4 2.5.4 3.5.4 4.5.4 | 1.4.4 2.4.4 3.4.4 4.4.4 | 1.3.4 2.3.4 3.3.4 4.3.4 | 1.2.4 2.2.4 3.2.4 4.2.4 | 1.1.4 2.1.4 3.1.4 4.1.4 | '+
-        '4.1.4 3.1.4 2.1.4 1.1.4 | 4.2.4 3.2.4 2.2.4 1.2.4 | 4.3.4 3.3.4 2.3.4 1.3.4 | 4.4.4 3.4.4 2.4.4 1.4.4 | 4.5.4 3.5.4 2.5.4 1.5.4 | 4.6.4 3.6.4 2.6.4 1.6.4 |\n';
+        '1.6{lf 2}.4 2.6{lf 3}.4 3.6{lf 4}.4 4.6{lf 5}.4 | 1.5{lf 2}.4 2.5{lf 3}.4 3.5{lf 4}.4 4.5{lf 5}.4 | 1.4{lf 2}.4 2.4{lf 3}.4 3.4{lf 4}.4 4.4{lf 5}.4 | 1.3{lf 2}.4 2.3{lf 3}.4 3.3{lf 4}.4 4.3{lf 5}.4 | 1.2{lf 2}.4 2.2{lf 3}.4 3.2{lf 4}.4 4.2{lf 5}.4 | 1.1{lf 2}.4 2.1{lf 3}.4 3.1{lf 4}.4 4.1{lf 5}.4 | '+
+        '4.1{lf 5}.4 3.1{lf 4}.4 2.1{lf 3}.4 1.1{lf 2}.4 | 4.2{lf 5}.4 3.2{lf 4}.4 2.2{lf 3}.4 1.2{lf 2}.4 | 4.3{lf 5}.4 3.3{lf 4}.4 2.3{lf 3}.4 1.3{lf 2}.4 | 4.4{lf 5}.4 3.4{lf 4}.4 2.4{lf 3}.4 1.4{lf 2}.4 | 4.5{lf 5}.4 3.5{lf 4}.4 2.5{lf 3}.4 1.5{lf 2}.4 | 4.6{lf 5}.4 3.6{lf 4}.4 2.6{lf 3}.4 1.6{lf 2}.4 |\n';
       P={from:"lessons",fromLabel:"Lessons",back:(_qs.get("mlw")?"Lessons.html?w="+_qs.get("mlw")+"&step="+(+(_qs.get("mls")||0)+1):"Lessons.html"),title:"One Finger Per Fret (1-2-3-4 up, 4-3-2-1 down)",tex:_tex,inst:"electric",tempo:_tp};
     } else {
       var raw=sessionStorage.getItem(KEY);
@@ -1190,7 +1190,7 @@ const gapBarre=(ev,fg)=>{ const ks=[]; fg.forEach((f,k)=>{ if(f===1&&ev.notes[k]
 function shapePositions(rootPc, opens){
   const out={}; const n=opens.length;
   [n-1,n-2].forEach(s=>{ if(s<0) return; let f=((rootPc-opens[s])%12+12)%12;
-    for(;f<=24;f+=12){ [[1,-3],[2,-1],[3,0]].forEach(([sh,o])=>{ const p=f+o; if(p>=0&&p<=MAXP&&!out[p]) out[p]=sh; }); } });
+    for(;f<=24;f+=12){ [[1,-3],[2,-1],[3,0]].forEach(([sh,o])=>{ const p=f+o; if(p>=1&&p<=MAXP&&!out[p]) out[p]=sh; }); } });
   return out; // p -> shape number
 }
 /* Finger assignment for one event at position p. Returns {cost, fingers[], stretch} or null if impossible. */
@@ -1199,21 +1199,32 @@ let ASSIGN_OPTS={};
 function assign(ev, p, b, BS){
   const fr=ev.notes.filter(n=>n.f>0);
   if(!fr.length) return {cost:0, fingers:ev.notes.map(()=>0), stretch:0};
+  const hasExplicit=fr.some(n=>n.lf>=1&&n.lf<=4);
   let cost=0, lo=false, hi=false, stretch=0; const fing=[], byFinger={};
   for(const n of ev.notes){
     if(n.f===0){ fing.push(0); continue; }
-    const off=n.f-p-((b&&BS&&BS[n.s])?1:0); let f;
-    if(ASSIGN_OPTS.bass124&&p<7&&fr.length>1&&fr.every(m=>m.f-p>=0&&m.f-p<=2)&&off>=0&&off<=2) f=[1,2,4][off];   /* bass, low positions: 1-2-4 (ring doubles the pinky) */
-    else if(off>=0&&off<=3) f=off+1;
-    else if(off===-1&&p>=1){ f=1; cost+=C.stretch1; lo=true; stretch=Math.max(stretch,1); }
-    else if(off===4){ f=4; cost+=C.stretch1; hi=true; stretch=Math.max(stretch,1); }
-    else if(off===-2&&p>=3){ f=1; cost+=C.stretch2; lo=true; stretch=2; }
-    else if(off===5&&p>=4){ f=4; cost+=C.stretch2; hi=true; stretch=2; }
-    else return null;
+    let f;
+    if(n.lf>=1&&n.lf<=4){
+      f=n.lf;
+      const expOff=(n.f-p)-(f-1);
+      if(Math.abs(expOff)>2) return null;
+      if(Math.abs(expOff)===1){ cost+=C.stretch1; stretch=Math.max(stretch,1); }
+      else if(Math.abs(expOff)===2){ cost+=C.stretch2; stretch=2; }
+    } else {
+      const off=n.f-p-((b&&BS&&BS[n.s])?1:0);
+      if(ASSIGN_OPTS.bass124&&p<7&&fr.length>1&&fr.every(m=>m.f-p>=0&&m.f-p<=2)&&off>=0&&off<=2) f=[1,2,4][off];   /* bass, low positions: 1-2-4 (ring doubles the pinky) */
+      else if(off>=0&&off<=3) f=off+1;
+      else if(off===-1&&p>=1){ f=1; cost+=C.stretch1; lo=true; stretch=Math.max(stretch,1); }
+      else if(off===4){ f=4; cost+=C.stretch1; hi=true; stretch=Math.max(stretch,1); }
+      else if(off===-2&&p>=3){ f=1; cost+=C.stretch2; lo=true; stretch=2; }
+      else if(off===5&&p>=4){ f=4; cost+=C.stretch2; hi=true; stretch=2; }
+      else return null;
+    }
     if(byFinger[f]!=null && byFinger[f]!==n.f) return null; // one finger, two frets
     byFinger[f]=n.f; fing.push(f);
   }
   if(lo&&hi) return null; // hand can't stretch both ways at once
+  if(hasExplicit) return {cost, fingers:fing, stretch};
   /* standard chord grips: a middle/ring finger doubled on one fret hands the higher string to the next free finger (F barre: A3 ring, D3 pinky) */
   for(const f0 of [3,2]){ const ks=[]; fing.forEach((f,k)=>{ if(f===f0) ks.push(k); }); if(ks.length===2 && !fing.includes(f0+1) && f0+1<=4){ const hiK=ev.notes[ks[0]].s<ev.notes[ks[1]].s?ks[0]:ks[1]; fing[hiK]=f0+1; } }
   /* a middle/ring finger mapped onto non-adjacent strings at one fret (gap with unpressed strings): hand the extra strings to the next free fingers, thicker string = lower finger (e.g. 5x545x: 2-3-4 with the index on the 4th fret) */
@@ -1254,20 +1265,21 @@ function solve(events, opts){
   const N=events.length; if(!N) return {events:[], shapes:SP};
   const K=(MAXP+1)*2; const P=k=>k>>1, B=k=>k&1;
   const usesB=ev=>ev.notes.some(n=>n.f>0&&BS[n.s]);
-  const emis=(i,k)=>{ const p=P(k), b=B(k), ev=events[i]; if(b&&!BS.some(x=>x)) return null;
+  const emis=(i,k)=>{ const p=P(k), b=B(k), ev=events[i]; if(p<1) return null; if(b&&(!BS.some(x=>x)||!opts.onlyBoxes)) return null;
     const a=assign(ev,p,b,BS); if(!a) return null;
-    const hasFret=ev.notes.some(n=>n.f>0); if(!hasFret) return {c:0,a};
-    let c=a.cost + (nonMono(ev,a.fingers)?C.fanCross:0) + (SP[p]?0:(SP[p-1]||SP[p+1])?C.nearShape:C.offShape) + C.height*p;
-    if(p===0 && !SP[0]) c+=2;
-    if(opts.onlyBoxes && !SP[p]) c+=3;           // index over the nut only for a Mode Lab shape
+    const hasFret=ev.notes.some(n=>n.f>0); if(!hasFret) return {c:0,a,f0:0};
+    const hasLf=ev.notes.some(n=>n.f>0&&n.lf>=1&&n.lf<=4);
+    let c=a.cost + (nonMono(ev,a.fingers)?C.fanCross:0) + (opts.onlyBoxes?(SP[p]?0:(SP[p-1]||SP[p+1])?C.nearShape:C.offShape):0) + C.height*p;
+    if(opts.onlyBoxes && !SP[p]) c+=3;
     const lowIdx=(fg)=>{ const fr=ev.notes.filter(n=>n.f>0); if(fr.length<2) return 0; const mn=Math.min(...fr.map(n=>n.f)); return ev.notes.some((n,j)=>n.f===mn&&fg[j]===1)?0:C.lowIdx; };
-    c+=lowIdx(a.fingers);
+    if(!hasLf) c+=lowIdx(a.fingers);
     if(i>0&&ev.notes.length===1&&ev.notes[0].f>0&&(ev.notes[0].legato||ev.legatoArrive)){ const pv=events[i-1]; if(pv.notes.length===1&&pv.notes[0].s===ev.notes[0].s&&pv.notes[0].f>0){ const d=Math.abs(ev.notes[0].f-pv.notes[0].f), lo=Math.min(ev.notes[0].f,pv.notes[0].f); if((d===2||d===3)&&p!==lo) c+=C.legIdx; } }
-    const ib=inBox(ev,p); if(ib){ c=C.height*p-C.boxBonus+lowIdx(ib)+(gapBarre(ev,ib)?50:0); if(usesB(ev)){ const want=(SP[p]===1||SP[p]===3)?1:0; if(b!==want) c+=C.bMismatch; } return {c,a,ib}; }
-    if(usesB(ev)){ const want=(SP[p]===1||SP[p]===3)?1:0; if(b!==want) c+=C.bMismatch; }
-    return {c,a}; };
-  let prev=new Array(K).fill(Infinity); const back=[];
-  for(let k=0;k<K;k++){ const e=emis(0,k); prev[k]=e?e.c:Infinity; }
+    const ib=(opts.onlyBoxes&&!hasLf)?inBox(ev,p):null;
+    if(ib){ c=C.height*p-C.boxBonus+lowIdx(ib)+(gapBarre(ev,ib)?50:0); if(usesB(ev)){ const want=(SP[p]===1||SP[p]===3)?1:0; if(b!==want) c+=C.bMismatch; } return {c,a,ib,f0:ib[0]||0}; }
+    if(opts.onlyBoxes&&usesB(ev)){ const want=(SP[p]===1||SP[p]===3)?1:0; if(b!==want) c+=C.bMismatch; }
+    return {c,a,f0:a.fingers[0]||0}; };
+  let prev=new Array(K).fill(Infinity), prevEm=new Array(K).fill(null); const back=[];
+  for(let k=0;k<K;k++){ const e=emis(0,k); prevEm[k]=e; prev[k]=e?e.c:Infinity; }
   for(let i=1;i<N;i++){
     const a=events[i-1], b=events[i];
     let m=1;
@@ -1276,26 +1288,29 @@ function solve(events, opts){
     const slide=a.notes.length===1&&b.notes.length===1&&a.notes[0].slide&&a.notes[0].s===b.notes[0].s;
     if(slide) m=Math.min(m,C.slideShift);
     if(!slide && b.notes.some(n=>n.legato)) m=Math.max(m,C.legatoShift);
-    const cur=new Array(K).fill(Infinity), bk=new Array(K).fill(0);
-    for(let k=0;k<K;k++){ const e=emis(i,k); if(!e) continue; const p=P(k);
+    const sameStr=!slide&&a.notes.length===1&&b.notes.length===1&&a.notes[0].f>0&&b.notes[0].f>0&&a.notes[0].s===b.notes[0].s&&a.notes[0].f!==b.notes[0].f;
+    const fretDiff=sameStr?Math.abs(b.notes[0].f-a.notes[0].f):0;
+    const cur=new Array(K).fill(Infinity), curEm=new Array(K).fill(null), bk=new Array(K).fill(0);
+    for(let k=0;k<K;k++){ const e=emis(i,k); curEm[k]=e; if(!e) continue; const p=P(k);
       let best=Infinity, bp=0;
       for(let q=0;q<K;q++){ if(prev[q]===Infinity) continue; const d=Math.abs(p-P(q));
         let t= d===0?0 : m*(C.shiftBase + C.shiftPerFret*d + (d>5?C.bigShiftPerFret*(d-5):0));
         if(B(q)!==B(k)) t+=C.bRoll;
+        if(sameStr&&prevEm[q]&&prevEm[q].f0>0&&e.f0>0&&prevEm[q].f0===e.f0){ t+=(fretDiff===1?8.0:1.5); }
         const v=prev[q]+t; if(v<best){best=v;bp=q;} }
       cur[k]=best+e.c; bk[k]=bp; }
-    back.push(bk); prev=cur;
+    back.push(bk); prev=cur; prevEm=curEm;
   }
   let k=0; for(let q=0;q<K;q++) if(prev[q]<prev[k]) k=q;
   if(prev[k]===Infinity) throw new Error('No playable fingering found');
   const path=new Array(N); path[N-1]=k;
   for(let i=N-1;i>0;i--){ path[i-1]=back[i-1][path[i]]; }
   let lastP=null;
-  const out=events.map((ev,i)=>{ const p=P(path[i]), bb=B(path[i]); const a=assign(ev,p,bb,BS); const ib=inBox(ev,p); if(ib) a.fingers=ib; const hasFret=ev.notes.some(n=>n.f>0);
+  const out=events.map((ev,i)=>{ const p=P(path[i]), bb=B(path[i]); const a=assign(ev,p,bb,BS); const hasLf=ev.notes.some(n=>n.f>0&&n.lf>=1&&n.lf<=4); const ib=(opts.onlyBoxes&&!hasLf)?inBox(ev,p):null; if(ib) a.fingers=ib; const hasFret=ev.notes.some(n=>n.f>0);
     const r={...ev, pos:p, bShift:bb, fingers:a.fingers, stretch:a.stretch, shape:SP[p]||0, modeLabBox:!!ib, shift: hasFret&&lastP!=null&&p!==lastP ? p-lastP : 0};
     /* natural harmonics on one fret: one finger laid lightly over the wire for all of them */
     /* v26 Dale: 3-note power chord = index, ring, pinky */
-    if(window.PC134!==0){ const fn=ev.notes.map((n,j)=>[n,j]).filter(([n])=>n.f>0); if(fn.length===3){ const lo=Math.min(...fn.map(([n])=>n.f)); const R=fn.filter(([n])=>n.f===lo), U=fn.filter(([n])=>n.f===lo+2); if(R.length===1&&U.length===2){ const rs=R[0][0].s; const us=U.map(([n])=>n.s).sort((a,b)=>b-a); if(us[0]===rs-1&&us[1]===rs-2){ const f=r.fingers.slice(); f[R[0][1]]=1; U.forEach(([n,j])=>{ f[j]=n.s===rs-1?3:4; }); r.fingers=f; } } } }
+    if(window.PC134!==0&&!hasLf){ const fn=ev.notes.map((n,j)=>[n,j]).filter(([n])=>n.f>0); if(fn.length===3){ const lo=Math.min(...fn.map(([n])=>n.f)); const R=fn.filter(([n])=>n.f===lo), U=fn.filter(([n])=>n.f===lo+2); if(R.length===1&&U.length===2){ const rs=R[0][0].s; const us=U.map(([n])=>n.s).sort((a,b)=>b-a); if(us[0]===rs-1&&us[1]===rs-2){ const f=r.fingers.slice(); f[R[0][1]]=1; U.forEach(([n,j])=>{ f[j]=n.s===rs-1?3:4; }); r.fingers=f; } } } }
     const hf=ev.notes.filter(n=>n.f>0); if(hf.length>1&&hf.every(n=>n.harm&&n.f===hf[0].f)) r.fingers=ev.notes.map(n=>n.f>0?1:0);
     if(hasFret) lastP=p; return r; });
   return {events:out, shapes:SP, bStrings:BS};
@@ -2510,7 +2525,7 @@ function buildEvents(){
     const start=b.absolutePlaybackStart, dur=b.playbackDuration;
     if(b.isRest||!b.notes.length){ return; }
     const tabOf=x=>{ if(x.isDead||(x.fret>=0&&x.string>0)) return [n-x.string,x.isDead?0:x.fret]; const v=x.realValue; if(!(v>0)) return null; let best=null; for(let i=0;i<n;i++){ const f=v-fo[i]-CAPO; if(f>=0&&f<=17&&(!best||Math.abs(f-5)<Math.abs(best[1]-5))) best=[i,f]; } return best; };   /* MusicXML without tab: pick a playable string/fret from the pitch */
-    const notes=b.notes.filter(x=>tabOf(x)).map(x=>{ const tf=tabOf(x); const q=place(tf[0],tf[1]); return q?{s:q.s, f:x.isDead?0:q.f, dead:!!x.isDead, pitch:q.pitch, fileFret:x.fret, note:x, tie:x.isTieDestination,
+    const notes=b.notes.filter(x=>tabOf(x)).map(x=>{ const tf=tabOf(x); const q=place(tf[0],tf[1]); return q?{s:q.s, f:x.isDead?0:q.f, dead:!!x.isDead, pitch:q.pitch, fileFret:x.fret, lf:(x.leftHandFinger>=1&&x.leftHandFinger<=4)?x.leftHandFinger:0, note:x, tie:x.isTieDestination,
       slide:!!x.slideOutType, legato:!!x.isHammerPullDestination, harm:(x.harmonicType|0)>0, harmType:x.harmonicType|0,
       bend:(x.bendType|0)?{type:x.bendType|0,pts:(x.bendPoints||[]).map(p=>[p.offset,p.value])}:null, vib:x.vibrato|0, pm:!!x.isPalmMute, ghost:!!x.isGhost, lhTap:!!x.isLeftHandTapped,
       trill:x.isTrill?(x.trillValue|0):0, hpOrigin:!!x.isHammerPullOrigin, slideIn:x.slideInType|0, slideOut:x.slideOutType|0, slideDest:!!x.isSlurDestination||!!(x.slideOrigin)}:null; }).filter(Boolean);
@@ -3540,8 +3555,9 @@ const OPEN=[
  ['E','022100','023100'], ['Em','022000','023000'], ['E7','020100','020100'], ['E7 (alt)','022130','023140'], ['Em7','020000','020000'], ['Em7 (alt)','022030','012030'], ['Em7 (alt2)','022033','012034'], ['Esus4','022200','023400'], ['Emaj7','021100','031200'], ['Eadd9','024100','024100'],
  ['F (easy)','xx3211','003211'], ['Fmaj7','xx3210','003210'], ['F (small barre)','x33211','034211'],
  ['G','320003','320004'], ['G (alt)','320003','210003'], ['G (rock)','320033','210034'], ['G7','320001','320001'], ['Gmaj7','320002','320001'], ['G/B','x20003','010003'], ['Gsus4','330013','230014'], ['Gadd9','300003','200003'],
- ['A','x02220','002130'], ['A (alt)','x02220','001230'], ['Am','x02210','002310'], ['A7','x02020','002030'], ['Am7','x02010','002010'], ['Amaj7','x02120','002130'], ['Asus2','x02200','001200'], ['Asus4','x02230','001240'], ['A6','x02222','001111'], ['Am6','x02212','002314'],
+ ['A','x02220','001230'], ['A (alt)','x02220','002130'], ['Am','x02210','002310'], ['A7','x02020','002030'], ['Am7','x02010','002010'], ['Amaj7','x02120','002130'], ['Asus2','x02200','001200'], ['Asus4','x02230','001240'], ['A6','x02222','001111'], ['Am6','x02212','002314'],
  ['B7','x21202','021304'], ['Bm7','x20202','010203'], ['Bm (easy)','xx0432','000321'], ['Bm (small)','x24432','013421'],
+ ['E5 (open)','02xxxx','010000'], ['A5 (open)','x02xxx','001000'], ['D5 (open)','xx02xx','000100'], ['F#m7b5','2x321x','204310'],
 ];
 /* ---- movable shapes: offsets from root fret r ---- */
 const MOVE=[
@@ -3551,6 +3567,8 @@ const MOVE=[
  /* A-shape (root on A) */
  ['A-shape maj','x02220','013331'], ['A-shape maj (4 fingers)','x02220','012341'], ['A-shape min','x02210','013421'], ['A-shape 7','x02020','013141'], ['A-shape m7','x02010','013121'],
  ['A-shape maj7','x02120','013241'], ['A-shape sus2','x02200','013411'], ['A-shape sus4','x02230','012341'], ['A-shape m7b5','x0101x','010230'], ['A-shape dim7','x0101x','010230'],
+ /* 4-string mini-barres & 3-string D-triads */
+ ['F-shape mini maj','xx2100','003211'], ['F-shape mini min','xx2000','003111'], ['D-triad maj','xxx010','000132'], ['m7b5 (E)','1x210x','204310'],
  /* D-shape (root on D) */
  ['D-shape maj','xx0232','001243'], ['D-shape min','xx0231','001342'], ['D-shape 7','xx0212','001324'],
  /* power chords and octaves */
@@ -3574,8 +3592,9 @@ for(let r=1;r<=17;r++) MOVE.forEach(([n,f,k])=>add(n,f,k,r,false));
 /* score a shape against an event: every fretted note must be in the shape on the same fret, every sounding open
    string must be open in the shape; prefer exact matches, then the most complete, then open chords. */
 function match(ev){ const F=[], O=[]; ev.notes.forEach((n,j)=>{ if(n.dead||n.tie) return; if(n.f>0) F.push({s:n.s,f:n.f,j}); else O.push(n.s); });
-  if(F.length<2) return null; let best=null;
-  for(const sh of SHAPES){ let ok=true; for(const n of F){ const m=sh.map[n.s]; if(!m||m.f!==n.f||!m.k){ ok=false; break; } } if(!ok) continue;
+  const isOpenPwr=F.length===1&&O.length===1&&F[0].f===2&&F[0].s===O[0]-1;
+  if(F.length<2&&!isOpenPwr) return null; let best=null;
+  for(const sh of SHAPES){ if(isOpenPwr&&!(sh.open&&sh.nFret===1&&Object.keys(sh.map).length===2)) continue; let ok=true; for(const n of F){ const m=sh.map[n.s]; if(!m||m.f!==n.f||!m.k){ ok=false; break; } } if(!ok) continue;
     for(const s of O){ const m=sh.map[s]; if(!m||m.f!==0){ ok=false; break; } } if(!ok) continue;
     const cov=F.length/sh.nFret; const sc=cov+(cov===1?1:0)+(sh.open?0.05:0); if(cov<0.5&&!(F.length>=2&&cov>=0.33&&best==null)) continue;
     if(!best||sc>best.sc) best={sh,sc,F}; }
@@ -3586,6 +3605,7 @@ function apply(res,opts){ const opens=(opts&&opts.opens)||STD; if(!res||!res.eve
   const off=opens[0]-STD[0]; if(opens.some((o,i)=>o-STD[i]!==off)&&!(opts&&opts.anyTuning)) return res;     /* standard intervals (E, Eb, D standard...) */
   let held=null, stats={chords:0,matched:0,held:0,names:{}};
   res.events.forEach(ev=>{ const fr=ev.notes.filter(n=>n.f>0&&!n.dead); if(fr.length>=2) stats.chords++;
+    if(ev.notes.some(n=>n.f>0&&n.lf>=1&&n.lf<=4)){ held=null; return; }
     const m=match(ev);
     if(m){ ev.notes.forEach((n,j)=>{ if(n.f>0&&!n.dead&&!n.tie){ const x=m.sh.map[n.s]; if(x) ev.fingers[j]=x.k; } else if(n.f===0) ev.fingers[j]=0; });
       ev.pos=posOf(m.sh.map); ev.chord=m.sh.name; held=m.sh; stats.matched++; stats.names[m.sh.name.replace(/ @\d+$/,'')]=(stats.names[m.sh.name.replace(/ @\d+$/,'')]||0)+1; return; }
