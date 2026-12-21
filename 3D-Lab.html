@@ -2435,14 +2435,14 @@ let SP={on:false,raf:0};
 async function samplePlay(fromBar,toBar,fromI){ tpMark('play-request'); sampleStop(); const inst=INST, tok=window.PLAYTOK=(window.PLAYTOK|0)+1; { const a0=StudySamples.ctx(); if(a0.resume&&a0.state!=='closed') a0.resume().catch(()=>{}); } const a=await StudySamples.wake(); if(tok!==window.PLAYTOK) return; if(window.GCTL) GCTL.build(); $('status').textContent='Loading Study Lab '+INSTR[inst].name+' samples…';
   const n=await StudySamples.load(inst); $('status').textContent=INSTR[inst].name+' · Study Lab samples ('+n+')'; if(inst!==INST||tok!==window.PLAYTOK) return;
   const E=RES.events, bpm=api.score.tempo||70, tps=960*bpm/60*(+$('speed').value), nS=opens.length; window.NOTELOG=[];
-  let i0=fromI!=null?Math.max(0,Math.min(E.length-1,fromI)):Math.max(0,E.findIndex(e=>e.bar>=(fromBar||1))); let i1=toBar?E.findIndex(e=>e.bar>toBar):-1; if(i1<0) i1=E.length;
+  let i0=fromI!=null?Math.max(0,Math.min(E.length-1,fromI)):Math.max(0,E.findIndex(e=>e.bar>=(fromBar||1))); let i1=toBar?E.findIndex(e=>e.bar>toBar):-1; if(i1<0&&toBar==null&&window.ML3D_LEARN&&ML3D_LEARN.loop){ i1=E.findIndex(e=>e.bar>ML3D_LEARN.loop.b); } if(i1<0) i1=E.length; if(i1<=i0) i1=E.length;
   const t0=a.currentTime+0.25, tick0=E[i0].tick; const at=e=>t0+(e.tick-tick0)/tps;
   const LIVE=[]; const sched=i=>{ const e=E[i]; e.notes.forEach((nn,k)=>{ if(nn.tie||nn.support) return; const lg=StudySamples.playPitch(inst,nn.pitch!=null?nn.pitch:opens[nn.s]+CAPO+nn.f,nS-1-nn.s,at(e),nn.dead?0.035:e.dur/tps,nn.dead?0.3:nn.ghost?0.4:0.8); lg.ev=i; lg.bar=e.bar; lg.s=nn.s+1; lg.finger=e.fingers[k]; if((nn.bend||nn.vib)&&lg.src){ const r0=lg.src.playbackRate.value, D=e.dur/tps; for(let q=0;q<=24;q++){ const u=q/24; lg.src.playbackRate.setValueAtTime(r0*Math.pow(2,bendSemis(nn,u)/12),lg.t0+u*D); } lg.bent=true; } if(lg.src) LIVE.push({src:lg.src,end:lg.t0+Math.max(0.12,nn.dead?0.035:e.dur/tps)+0.6}); }); };
   SP={on:true,i:i0,i1,k:i0,t0,tick0,tps,raf:0,iv:0,live:LIVE,ts:performance.now()};
   const pump=()=>{ if(!SP.on||SP.live!==LIVE) return; const now=a.currentTime; while(SP.k<SP.i1&&at(E[SP.k])<=now+3){ if(at(E[SP.k])>=now-0.08) sched(SP.k); else SP.skipped=(SP.skipped|0)+1; SP.k++; } if(LIVE.length>64){ let j=0; for(const l of LIVE) if(l.end>now) LIVE[j++]=l; LIVE.length=j; } };
   pump(); SP.iv=setInterval(pump,150); window.SIM=1; $('play').textContent='❚❚ Pause'; showEvent(i0);
   const step=()=>{ if(!SP.on) return; pump(); const now=a.currentTime; while(SP.i+1<SP.i1&&at(E[SP.i+1])<=now+0.06){ SP.i++; showEvent(SP.i); seekShow(SP.i); (window.HANDLOG=window.HANDLOG||[]).push({ev:SP.i,audioT:+now.toFixed(3),noteT:+at(E[SP.i]).toFixed(3)}); }
-    if(SP.i+1<SP.i1||now<at(E[SP.i1-1])+E[SP.i1-1].dur/tps) SP.raf=requestAnimationFrame(step); else { SP.on=false; clearInterval(SP.iv); window.SPDONE=true; $('play').textContent='▶ Play'; StudySamples.stopAll(); toStart(); } };
+    if(SP.i+1<SP.i1||now<at(E[SP.i1-1])+E[SP.i1-1].dur/tps) SP.raf=requestAnimationFrame(step); else if(window.ML3D_LEARN&&window.ML3D_LEARN.onLoopEnd&&window.ML3D_LEARN.onLoopEnd()){ /* bar loop: repeat */ } else { SP.on=false; clearInterval(SP.iv); window.SPDONE=true; $('play').textContent='▶ Play'; StudySamples.stopAll(); toStart(); } };
   window.HANDLOG=[]; window.SPDONE=false; step(); }
 function sampleStop(){ if(SP.on){ SP.on=false; cancelAnimationFrame(SP.raf); } clearInterval(SP.iv); if(SP.live){ for(const l of SP.live){ try{ l.src.stop(0); }catch(_){} } SP.live.length=0; } StudySamples.stopAll(); $('play').textContent='▶ Play'; }
 window.samplePlay=samplePlay; window.sampleStop=sampleStop;
@@ -6476,4 +6476,266 @@ window.HSSTR=(function(){
 })();
 </script>
 <script src="pwa.js?v=1.93" defer></script>
+
+<style id="ml3d-learn-css">
+/* ml3d-learn-v1: step-by-step notes, numbered fret markers, bar loop + speed ramp, Left-Hand close-up */
+.ml3d-step{white-space:nowrap;font-weight:700!important;letter-spacing:.01em}
+.ml3d-step[disabled]{opacity:.45}
+#leftHandView.on,#mlRamp.on{background:#c9a227!important;color:#111!important;border-color:#e6c35c!important;font-weight:700}
+#mlLoopChip,#mlRampStat{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 4px 2px 10px;font:700 11px/1.2 system-ui,sans-serif;white-space:nowrap;min-height:28px}
+#mlLoopChip{background:#c9a227;color:#111;border:1px solid #f1d675}
+#mlLoopChip[hidden],#mlRampStat[hidden]{display:none!important}
+#mlLoopChip button{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;border-radius:50%;font-size:15px;line-height:1;color:#111}
+#mlLoopChip button:hover{background:rgba(0,0,0,.15)}
+#mlRampStat{background:rgba(201,162,39,.16);color:#f1d675;border:1px solid #6b5a22;padding:2px 10px}
+.ml3d-num{position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;display:none;align-items:center;justify-content:center;
+  font:800 14px/1 system-ui,-apple-system,Segoe UI,sans-serif;color:#14100a;background:radial-gradient(circle at 50% 45%,#fff1b0 0%,#ffd75e 45%,#e0ad1f 100%);
+  border:2px solid #fffbe6;box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 12px 3px rgba(255,205,70,.75);pointer-events:none;z-index:26;text-shadow:none}
+.ml3d-num.show{display:flex}
+.ml3d-num.green{background:radial-gradient(circle at 50% 45%,#d8ffe6 0%,#86efac 45%,#22c55e 100%)}
+#mlLoopLayer{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:4}
+.ml3d-barhl{position:absolute;border-radius:6px;background:rgba(230,180,34,.20);box-shadow:inset 0 0 0 2px rgba(240,200,70,.85);pointer-events:none}
+#tabStrip.ml3d-tappable #tabWrap{pointer-events:auto!important;cursor:pointer;touch-action:manipulation}
+@media (max-width:700px){ .ml3d-num{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:13px} }
+@media (max-width:600px),(orientation:landscape) and (max-height:500px){
+  body.phone-collapsed .bar > .ml3d-step, body.phone-collapsed .bar > #leftHandView{display:inline-flex!important;align-items:center;justify-content:center;flex-shrink:0;min-height:36px;padding:6px 9px!important;font-size:12px!important}
+}
+</style>
+<script>/* ml3d-learn-v1 */
+(function(){
+'use strict';
+const $=(id)=>document.getElementById(id);
+const ready=()=>{ try{ return !!(window.RES&&RES.events&&RES.events.length&&window.S3&&S3.cam&&typeof showEvent==='function'&&typeof CURI!=='undefined'); }catch(_){ return false; } };
+const E_=()=>RES.events;
+const hasNotes=(e)=>!!(e&&e.notes&&e.notes.some(n=>!n.dead||true));
+
+/* ---------------- controls ---------------- */
+let stepPrev, stepNext, lhBtn, rampBtn, loopChip, rampStat, numLayer;
+function mkBtn(id,txt,title){ const b=document.createElement('button'); b.type='button'; b.id=id; b.textContent=txt; b.title=title; return b; }
+function buildUI(){
+  const play=$('play'), rv=$('resetView'); if(!play||!rv) return false;
+  if(!$('stepPrev')){
+    stepPrev=mkBtn('stepPrev','◀ Step','Previous note (Left arrow key)'); stepPrev.className='ml3d-step';
+    stepNext=mkBtn('stepNext','Step ▶','Next note (Right arrow key)'); stepNext.className='ml3d-step';
+    play.parentNode.insertBefore(stepPrev,play.nextSibling); play.parentNode.insertBefore(stepNext,stepPrev.nextSibling);
+    stepPrev.onclick=()=>stepBy(-1); stepNext.onclick=()=>stepBy(1);
+  }
+  if(!$('leftHandView')){
+    lhBtn=mkBtn('leftHandView','Left-Hand','Left-hand close-up: frets 1 to 7');
+    rv.parentNode.insertBefore(lhBtn,rv.nextSibling);
+    lhBtn.onclick=()=>{ try{ window.CAMV='lefthand'; window.ORBITED=0; frameCam(true); syncCamBtn(); }catch(e){} };
+    rv.addEventListener('click',()=>setTimeout(syncCamBtn,0));
+  }
+  if(!$('mlRamp')){
+    rampBtn=mkBtn('mlRamp','Ramp','Speed ramp: loop at 50%, then 75%, then 100% (up a level every 4 repeats)');
+    rampBtn.setAttribute('aria-pressed','false');
+    loopChip=document.createElement('span'); loopChip.id='mlLoopChip'; loopChip.hidden=true;
+    loopChip.innerHTML='<span class="t"></span><button type="button" aria-label="Clear loop" title="Clear loop">×</button>';
+    loopChip.querySelector('button').onclick=(e)=>{ e.stopPropagation(); clearLoop(); };
+    rampStat=document.createElement('span'); rampStat.id='mlRampStat'; rampStat.hidden=true;
+    const sp=$('speed'); const host=sp&&sp.closest('label')?sp.closest('label'):rv;
+    host.parentNode.insertBefore(rampBtn,host.nextSibling); host.parentNode.insertBefore(loopChip,rampBtn.nextSibling); host.parentNode.insertBefore(rampStat,loopChip.nextSibling);
+    rampBtn.onclick=()=>setRamp(!S.ramp);
+  }
+  return true;
+}
+function syncCamBtn(){ const b=$('leftHandView'); if(b) b.classList.toggle('on',window.CAMV==='lefthand'); }
+
+/* ---------------- 1. step mode ---------------- */
+const S={stepped:false, idx:0, loop:null, ramp:false, tier:0, reps:0, lastRES:null};
+window.ML3D_LEARN=S;
+function pauseIfPlaying(){ try{ if(typeof SP!=='undefined'&&SP&&SP.on){ sampleStop(); } }catch(_){} }
+function stepBy(d){
+  try{
+    if(!ready()) return; const E=E_();
+    let i;
+    if(!S.stepped){ const cur=(typeof CURI==='number')?CURI:0; i=(d>0&&cur===0&&!(typeof SP!=='undefined'&&SP&&SP.on))?0:cur+d; }
+    else i=S.idx+d;
+    i=Math.max(0,Math.min(E.length-1,i));
+    pauseIfPlaying();
+    S.stepped=true; S.idx=i; PLAYI=i;
+    window.LASTUI=performance.now();
+    showEvent(i); try{ seekShow(i); }catch(_){}
+    try{ api.tickPosition=E[i].tick; }catch(_){}
+    audition(i);
+    updateNums();
+  }catch(e){ /* never throw to the page */ }
+}
+function audition(i){
+  try{
+    const SS=window.StudySamples; if(!SS) return;
+    const a=SS.ctx&&SS.ctx(); if(!a) return;
+    const go=()=>{ try{ if(a.state!=='running') return; const e=E_()[i]; if(!e) return; const nS=opens.length;
+      e.notes.forEach((nn)=>{ if(nn.tie||nn.support) return; SS.playPitch(INST,nn.pitch!=null?nn.pitch:opens[nn.s]+CAPO+nn.f,nS-1-nn.s,a.currentTime+0.02,nn.dead?0.035:Math.min(1.2,Math.max(0.35,(e.dur||960)/960*0.6)),nn.dead?0.3:0.75); }); }catch(_){} };
+    SS.load(INST).then(()=>{ if(a.state!=='running'&&a.resume){ a.resume().then(go).catch(()=>{}); } else go(); }).catch(()=>{});
+  }catch(_){}
+}
+document.addEventListener('keydown',(ev)=>{
+  if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight') return; if(ev.altKey||ev.metaKey||ev.ctrlKey) return;
+  const t=ev.target; if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  ev.preventDefault(); stepBy(ev.key==='ArrowRight'?1:-1);
+});
+
+/* numbered fret markers */
+function buildNums(){ const st=$('stage'); if(!st) return; if(numLayer&&numLayer.isConnected) return;
+  numLayer=document.createElement('div'); numLayer.id='ml3dNums'; numLayer.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:26;overflow:hidden';
+  for(let k=0;k<8;k++){ const d=document.createElement('div'); d.className='ml3d-num'; numLayer.appendChild(d); }
+  st.appendChild(numLayer); }
+function projectL(p){ const v=GUIT.localToWorld(p.clone()).project(S3.cam); const st=$('stage'); return [(v.x*0.5+0.5)*st.clientWidth,(-v.y*0.5+0.5)*st.clientHeight]; }
+function updateNums(){
+  try{
+    buildNums(); if(!numLayer) return; const dots=numLayer.children; let used=0;
+    const fg=$('fretglow'); const md=fg?fg.value:'gold';
+    if(ready()&&typeof GUIT!=='undefined'&&GUIT&&md!=='off'){
+      const e=E_()[CURI]; const resting=window.HP&&HP.REST&&!(typeof SP!=='undefined'&&SP&&SP.on)&&!S.stepped;
+      if(e&&!resting){
+        const seen=new Set();
+        e.notes.forEach((n,k)=>{ const f=e.fingers?e.fingers[k]:0; if(!(n.f>0)||!(f>=1&&f<=4)||n.support||n.dead) return;
+          const key=n.s+':'+n.f; if(seen.has(key)) return; seen.add(key);
+          const P=noteWorld(n.s,n.f,strTopZ(n.s)+0.35); const [x,y]=projectL(P);
+          if(!(x>-50&&y>-50)) return; const d=dots[used++]; if(!d) return;
+          d.textContent=String(f); d.dataset.s=n.s+1; d.dataset.f=n.f; d.dataset.finger=f;
+          d.classList.toggle('green',md==='green'); d.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)'; d.classList.add('show');
+        });
+      }
+    }
+    for(let k=used;k<dots.length;k++) dots[k].classList.remove('show');
+    S.numsShown=used;
+  }catch(_){}
+}
+(function numLoop(){ updateNums(); requestAnimationFrame(numLoop); })();
+
+/* ---------------- 2. bar loop + ramp ---------------- */
+const TIERS=[0.5,0.75,1];
+function barsOf(){ return [...new Set(E_().map(e=>e.bar))].sort((a,b)=>a-b); }
+function firstIdxOfBar(b){ return E_().findIndex(e=>e.bar===b); }
+function setLoop(a,b){ S.loop=a==null?null:{a:Math.min(a,b),b:Math.max(a,b)}; S.reps=0; if(S.loop&&S.ramp){ S.tier=0; applyTier(); } syncLoopUI(); drawLoopHL(); }
+function clearLoop(){ const wasPlaying=(typeof SP!=='undefined'&&SP&&SP.on); if(wasPlaying){ sampleStop(); } setLoop(null); if(wasPlaying) playFrom(PLAYI); }
+function tapBar(b){
+  if(!ready()) return; const L=S.loop;
+  if(!L){ setLoop(b,b); return; }
+  if(L.a===L.b){ if(b===L.a){ setLoop(null); return; } if(Math.abs(b-L.a)===1){ setLoop(L.a,b); return; } setLoop(b,b); return; }
+  if(b>=L.a&&b<=L.b){ setLoop(null); return; }
+  setLoop(b,b);
+}
+function setRamp(on){ S.ramp=!!on; if(S.ramp){ S.tier=0; S.reps=0; applyTier(); } syncLoopUI(); }
+function applyTier(){ const sp=$('speed'); if(!sp) return; const v=TIERS[S.tier]; sp.value=String(v); if(sp.value!==String(v)){ const o=[...sp.options].find(o=>Math.abs(+o.value-+o.textContent-v)<1e-6||Math.abs(+o.textContent-v)<1e-6); if(o) sp.value=o.value; } try{ sp.dispatchEvent(new Event('change')); }catch(_){} }
+function pct(v){ return Math.round(v*100)+'%'; }
+function syncLoopUI(){
+  if(!loopChip) return; const L=S.loop;
+  loopChip.hidden=!L; if(L) loopChip.querySelector('.t').textContent=(L.a===L.b)?'Loop: Bar '+L.a:'Loop: Bars '+L.a+'–'+L.b;
+  if(rampBtn){ rampBtn.classList.toggle('on',S.ramp); rampBtn.setAttribute('aria-pressed',S.ramp?'true':'false'); }
+  const showR=S.ramp&&!!L; rampStat.hidden=!showR;
+  if(showR) rampStat.textContent='Ramp '+pct(TIERS[S.tier])+' · '+(S.tier>=TIERS.length-1?'✓':(S.reps%4)+'/4');
+}
+function playFrom(i){ try{ samplePlay(null,null,i); }catch(_){} }
+function loopStartIdx(){ return Math.max(0,firstIdxOfBar(S.loop.a)); }
+S.onLoopEnd=function(){
+  if(!S.loop||!ready()) return false;
+  try{
+    SP.on=false; clearInterval(SP.iv); cancelAnimationFrame(SP.raf);
+    if(SP.live){ for(const l of SP.live){ try{ l.src.stop(0); }catch(_){} } SP.live.length=0; } StudySamples.stopAll();
+    S.reps++;
+    if(S.ramp&&S.reps%4===0&&S.tier<TIERS.length-1){ S.tier++; applyTier(); }
+    syncLoopUI();
+    const i=loopStartIdx(); PLAYI=i; samplePlay(null,null,i);
+  }catch(_){ return false; }
+  return true;
+};
+/* bar hit-testing in the bottom tab strip */
+function barBoxes(){
+  const out=[]; try{ const bl=api.renderer.boundsLookup; if(!bl) return out;
+    (bl.staffSystems||[]).forEach(sys=>(sys.bars||[]).forEach(mb=>{(mb.bars||[]).forEach(bv=>{ const r=bv.visualBounds; const idx=(bv.index!=null)?bv.index:mb.index; out.push({bar:idx+1,x:r.x,y:r.y,w:r.w,h:r.h,sys:sys}); });}));
+  }catch(_){}
+  return out;
+}
+function scaleOf(){ try{ return api.settings.display.scale||1; }catch(_){ return 1; } }
+function hookTabs(){
+  const strip=$('tabStrip'), wrap=$('tabWrap'); if(!strip||!wrap) return;
+  strip.classList.add('ml3d-tappable');
+  if(wrap._ml3dLoop) return; wrap._ml3dLoop=1;
+  let dn=null;
+  wrap.addEventListener('pointerdown',(e)=>{ dn={x:e.clientX,y:e.clientY,t:performance.now()}; },{passive:true});
+  wrap.addEventListener('pointerup',(e)=>{ if(!dn) return; const moved=Math.hypot(e.clientX-dn.x,e.clientY-dn.y); dn=null; if(moved>10) return;
+    try{ const host=$('at').querySelector('.at-surface')||$('at'); const r=host.getBoundingClientRect(); const sc=1;   /* bounds are already in rendered px */
+      const x=(e.clientX-r.left)/sc, y=(e.clientY-r.top)/sc; const boxes=barBoxes();
+      let hit=boxes.find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y-30&&y<=b.y+b.h+30);
+      if(!hit) hit=boxes.find(b=>x>=b.x&&x<=b.x+b.w);
+      if(hit) tapBar(hit.bar);
+    }catch(_){}
+  },{passive:true});
+}
+function drawLoopHL(){
+  try{ const host=$('at')&&($('at').querySelector('.at-surface')||$('at')); if(!host) return;
+    let lay=$('mlLoopLayer'); if(!lay||lay.parentNode!==host){ if(lay) lay.remove(); lay=document.createElement('div'); lay.id='mlLoopLayer'; host.appendChild(lay); }
+    lay.innerHTML=''; if(!S.loop) return; const sc=1; const doneB=new Set();
+    barBoxes().forEach(b=>{ if(b.bar<S.loop.a||b.bar>S.loop.b) return; if(doneB.has(b.bar)) return; doneB.add(b.bar); const d=document.createElement('div'); d.className='ml3d-barhl'; d.dataset.bar=b.bar;
+      d.style.left=(b.x*sc)+'px'; d.style.top=((b.y-6)*sc)+'px'; d.style.width=(b.w*sc)+'px'; d.style.height=((b.h+12)*sc)+'px'; lay.appendChild(d); });
+  }catch(_){}
+}
+S.tapBar=tapBar; S.setLoop=setLoop; S.clearLoop=clearLoop; S.setRamp=setRamp; S.barBoxes=barBoxes; S.stepBy=stepBy;
+
+/* ---------------- 3. Left-Hand close-up camera ---------------- */
+window.ML3D_LEFTCAM=function(){
+  const I=INSTR[INST];
+  const x0=CM(I,fretPx(I,0)), x7=CM(I,fretPx(I,7.15));
+  const cx=(x0+x7)/2, span=Math.abs(x0-x7);
+  const yc=-CM(I,(strY(I,0,I.nut[0][0])+strY(I,I.nut.length-1,I.nut[0][0]))/2);
+  const th=Math.tan(S3.cam.fov*Math.PI/360), asp=S3.cam.aspect||1.5;
+  const st=$('stage'), stripH=(($('tabStrip')||{}).offsetHeight)||190; const visFrac=st?Math.max(0.45,(st.clientHeight-stripH*0.55)/st.clientHeight):0.7;
+  const dW=(span/2)/th/asp*1.06, dH=(span*0.62/visFrac/2)/th;
+  const dist=Math.max(dW,dH);
+  const ty=yc-span*0.10;
+  return {cp:[cx,ty+dist*0.34,dist*0.96], la:[cx,ty,0]};
+};
+function camAnim(cp,la){
+  const cam=S3.cam; const p0=cam.position.clone(), t0=ORB?ORB.target.clone():null; const p1=new S3.THREE.Vector3(...cp), t1=new S3.THREE.Vector3(...la);
+  const tok=S.camTok=(S.camTok|0)+1, start=performance.now(), D=520;
+  const tick=()=>{ if(tok!==S.camTok) return; const u=Math.min(1,(performance.now()-start)/D), k=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    cam.position.lerpVectors(p0,p1,k); cam.up.set(0,1,0); const tg=t0?t0.clone().lerp(t1,k):t1; cam.lookAt(tg); if(ORB){ ORB.target.copy(tg); ORB.update(); }
+    try{ mirrorCam(); }catch(_){} render3d(); if(window.RSKIP&&RSKIP.force) RSKIP.force(); if(u<1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+
+/* ---------------- install ---------------- */
+function installHooks(){
+  if(window._ml3dLearnHooked) return; window._ml3dLearnHooked=1;
+  const of=frameCam;
+  frameCam=function(force){
+    if(window.CAMV!=='lefthand'||!S3) return of.apply(this,arguments);
+    const I=INSTR[INST], st=$('stage'), r=st.getBoundingClientRect(); S3.renderer.setSize(r.width,r.height,false); S3.cam.aspect=r.width/Math.max(1,r.height);
+    S3.cam.fov=22; window.NARROW=false;
+    const keep=window.ORBITED&&force!==true&&force!==1;
+    if(keep){ S3.cam.updateProjectionMatrix(); if(ORB) ORB.update(); mirrorCam(); render3d(); return; }
+    const C=window.ML3D_LEFTCAM(); S3.cam.near=0.5; S3.cam.far=Math.max(400,C.cp[2]*8);
+    const animate=force===true&&S.animNext; S.animNext=false;
+    if(animate){ S3.cam.updateProjectionMatrix(); window.ORBITED=0; camAnim(C.cp,C.la); return; }
+    S.camTok=(S.camTok|0)+1;
+    S3.cam.position.set(...C.cp); S3.cam.up.set(0,1,0); S3.cam.lookAt(...C.la); if(ORB){ ORB.target.set(...C.la); ORB.update(); } window.ORBITED=0; mirrorCam(); render3d();
+  };
+  window.frameCam=frameCam;
+  const rv=$('resetView'); if(rv) rv.addEventListener('click',()=>{ S.camTok=(S.camTok|0)+1; },true);
+}
+/* animate on preset button presses */
+document.addEventListener('click',(e)=>{ const b=e.target&&e.target.closest&&e.target.closest('#leftHandView,#resetView'); if(b) S.animNext=true; },true);
+
+/* play button respects the loop */
+function hookPlay(){
+  const play=$('play'); if(!play||play._ml3dLoop) return; play._ml3dLoop=1;
+  play.addEventListener('click',(ev)=>{
+    try{ if(!S.loop||!ready()) return; if(typeof SP!=='undefined'&&SP&&SP.on) return; /* this click pauses */ 
+      ev.stopImmediatePropagation();
+      const L=S.loop, E=E_(); let i=PLAYI; const b=E[i]?E[i].bar:L.a; if(!(b>=L.a&&b<=L.b)) i=loopStartIdx();
+      if(S.ramp&&S.reps===0){ S.tier=0; applyTier(); syncLoopUI(); }
+      samplePlay(null,null,i);
+    }catch(_){}
+  },true);
+}
+
+setInterval(()=>{ try{ buildUI(); installHooks(); hookPlay(); hookTabs(); syncCamBtn();
+  if(window.RES&&RES!==S.lastRES){ S.lastRES=RES; S.stepped=false; S.loop=null; S.reps=0; syncLoopUI(); setTimeout(drawLoopHL,300); }
+  const lay=$('mlLoopLayer'); if(S.loop&&(!lay||!lay.children.length)) drawLoopHL();
+}catch(_){} },300);
+})();
+</script>
 </body></html>
