@@ -1,1 +1,631 @@
-{"v":2,"weeks":{"101":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 101: Analysing your minor-key song. Analysing a song (its key, chords in numerals, form, and what makes the chorus lift) shows you how it works, so you learn it… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Analysing your minor-key song","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=harmony&lesson=L905&lid=4.30","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Analysing your minor-key below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=minor-key-prog-am&tempo=90","lab":"tab","btn":"Open Tab Lab: Analysing your minor-key","cue":"Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.","Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam&family=Major&mode=Aeolian","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 101 complete!","say":"Great session! You've worked through Analysing your minor-key song and locked it in across the labs.","unlock":"Analysing your minor-key song"}],"102":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 102: The CAGED system part 1: C, A, and G shapes. The five open chord shapes C, A, G, E and D can be moved up the neck to play the same chord in five places. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"The CAGED system part 1: C, A, and G shapes","say":"Tap Open Chord Lab: The CAGED system part 1 below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=chord&root=C&mode=Ionian","lab":"chord","btn":"Open Chord Lab: The CAGED system part 1","cue":"Inspect the chord diagram and strum each note cleanly, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: The CAGED system part 1 below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=caged-c-a-g&tempo=80","lab":"tab","btn":"Open Tab Lab: The CAGED system part 1","cue":"Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.","Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 102 complete!","say":"Great session! You've worked through The CAGED system part 1: C, A, and G shapes and locked it in across the labs.","unlock":"The CAGED system part 1: C, A, and G shapes"}],"103":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 103: The CAGED system part 2: E and D shapes + linking the neck. The five open chord shapes C, A, G, E and D can be moved up the neck to play the same chord in five places. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"The CAGED system part 2: E and D shapes + linking the neck","say":"Tap Open Chord Lab: The CAGED system part 2 below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=chord&root=G&mode=Ionian","lab":"chord","btn":"Open Chord Lab: The CAGED system part 2","cue":"Inspect the chord diagram and strum each note cleanly, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: The CAGED system part 2 below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=caged-e-d-link&tempo=84","lab":"tab","btn":"Open Tab Lab: The CAGED system part 2","cue":"Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 103 complete!","say":"Great session! You've worked through The CAGED system part 2: E and D shapes + linking the neck and locked it in across the labs.","unlock":"The CAGED system part 2: E and D shapes + linking the neck"}],"104":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 104: Travis picking: steady alternating thumb. Travis picking keeps the thumb moving between two bass strings on every beat while the fingers play melody notes in between,… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Travis picking: steady alternating thumb","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=technique&lesson=technique%3Afingerstyle&lid=2.30","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Fret Lab","say":"Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"./?lab=fret&game=staff-neck&play=practice","lab":"fret","btn":"Open Fret Lab","cue":"Complete a short round in Fret Lab, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 104 complete!","say":"Great session! You've worked through Travis picking: steady alternating thumb and locked it in across the labs.","unlock":"Travis picking: steady alternating thumb"}],"105":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 105: Reading notation and tab together for fingerstyle. Travis picking keeps the thumb moving between two bass strings on every beat while the fingers play melody notes in between,… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Reading notation and tab together for fingerstyle","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=technique&lesson=technique%3Afingerstyle&lid=2.30","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Reading notation and tab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=L2-13&tempo=80","lab":"tab","btn":"Open Tab Lab: Reading notation and tab","cue":"Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.","Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 105 complete!","say":"Great session! You've worked through Reading notation and tab together for fingerstyle and locked it in across the labs.","unlock":"Reading notation and tab together for fingerstyle"}],"106":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 106: Cadences: why V wants to resolve to I. Cadences are musical punctuation: the two chords at the end of a phrase tell the listener whether it's a full stop, a comma or… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Cadences: why V wants to resolve to I","say":"Tap Open Chord Lab: Cadences below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=chord&root=G&voicing=7th","lab":"chord","btn":"Open Chord Lab: Cadences","cue":"Inspect the chord diagram and strum each note cleanly, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Cadences below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=cadences-v-to-i&tempo=80","lab":"tab","btn":"Open Tab Lab: Cadences","cue":"Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.","Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 106 complete!","say":"Great session! You've worked through Cadences: why V wants to resolve to I and locked it in across the labs.","unlock":"Cadences: why V wants to resolve to I"}],"107":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 107: Songwriting 2: hooks and verse/chorus contrast. A chorus works when it sounds different from the verse: higher, longer notes, a new chord, a change of rhythm. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Songwriting 2: hooks and verse/chorus contrast","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=sw-structure&lesson=L35&lid=8.8","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Songwriting 2 below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=verse-chorus-contrast&tempo=100","lab":"tab","btn":"Open Tab Lab: Songwriting 2","cue":"Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=song&root=A&mode=Aeolian","lab":"song","btn":"Open Songwriter Lab","cue":"Map out your song idea in Songwriter Lab, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 107 complete!","say":"Great session! You've worked through Songwriting 2: hooks and verse/chorus contrast and locked it in across the labs.","unlock":"Songwriting 2: hooks and verse/chorus contrast"}],"108":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 108: Rehearsal skills: memory and recovering from slips. Even professional players make mistakes on stage; the difference is that they keep going. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Rehearsal skills: memory and recovering from slips","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=technique","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Rehearsal skills below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=rehearsal-recovery-groove&tempo=96","lab":"tab","btn":"Open Tab Lab: Rehearsal skills","cue":"Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 108 complete!","say":"Great session! You've worked through Rehearsal skills: memory and recovering from slips and locked it in across the labs.","unlock":"Rehearsal skills: memory and recovering from slips"}],"109":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 109: Keys and CAGED fretboard workout. This review checks Block 8's map of music (keys and the circle of fifths, the chords of a key, natural minor, CAGED and… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Keys and CAGED fretboard workout","say":"Tap Open the tuner below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open the tuner","cue":"Press Play Scale in Mode Lab and follow along, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Fret Lab","say":"Time to play it! Tap Open Fret Lab: Practice game below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"./?lab=fret&game=landmarks&play=practice","lab":"fret","btn":"Open Fret Lab: Practice game","cue":"Play a quick round in Fret Lab to lock it in, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 109 complete!","say":"Great session! You've worked through Keys and CAGED fretboard workout and locked it in across the labs.","unlock":"Keys and CAGED fretboard workout"}],"110":[{"k":"start","pill":"Start","title":"Tune up & warm up for your checkpoint","say":"Hi, I'm {T}! Lesson 110 is a checkpoint — a chance to play what you've built and celebrate your progress. Tap Open Mode Lab Tuner to tune up, then tap Done → Next.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tune up","cue":"Check all six strings in Mode Lab Tuner, then tap Done → Next."},{"k":"learn","pill":"Review","title":"Quick skill warm-up","say":"Tap Open the tuner below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open the tuner","cue":"Press Play Scale in Mode Lab and follow along, then tap Done → Next."},{"k":"play","pill":"Play","title":"Run your checkpoint set","say":"Play your favourite riff, exercise, or song from Unit 2.5 · Checkpoint 8 from start to finish without stopping. Tap the lab button below if you want a backing track, then tap Done → Next when finished.","href":"./?lab=jam&root=E&tempo=90","lab":"jam","btn":"Open Jam Lab: Backing track","cue":"Play your set straight through with steady timing, then tap Done → Next.","tips":["If you hit a small slip, keep the beat moving — that's what real performers do!","Record a quick 30-second voice memo on your phone so you can hear how far you've come."]},{"k":"check","pill":"Check","title":"Checkpoint sign-off & practice notes","say":"Tick off any Prove it items below and note what felt strong. Tap Next to claim your checkpoint win!","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 110 complete!","say":"Brilliant work finishing Checkpoint 8: keys, harmony, and the neck! Take a bow, then jump into the next unit whenever you're ready.","unlock":"Completed Checkpoint 8: keys, harmony, and the neck (Unit 2.5 · Checkpoint 8)."}]}}
+{
+  "v": 2,
+  "weeks": {
+    "101": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 101: Analysing your minor-key song. Analysing a song (its key, chords in numerals, form, and what makes the chorus lift) shows you how it works, so you learn it… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Analysing your minor-key song",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=harmony&lesson=L905&lid=4.30",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Analysing your minor-key below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=minor-key-prog-am&tempo=90",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Analysing your minor-key",
+        "cue": "Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.",
+          "Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam&family=Major&mode=Aeolian",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 101 complete!",
+        "say": "Great session! You've worked through Analysing your minor-key song and locked it in across the labs.",
+        "unlock": "Analysing your minor-key song"
+      }
+    ],
+    "102": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 102: The CAGED system part 1: C, A, and G shapes. The five open chord shapes C, A, G, E and D can be moved up the neck to play the same chord in five places. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "The CAGED system part 1: C, A, and G shapes",
+        "say": "Tap Open Chord Lab: The CAGED system part 1 below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=chord&root=C&mode=Ionian",
+        "lab": "chord",
+        "btn": "Open Chord Lab: The CAGED system part 1",
+        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: The CAGED system part 1 below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=caged-c-a-g&tempo=80",
+        "lab": "tab",
+        "btn": "Open Tab Lab: The CAGED system part 1",
+        "cue": "Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.",
+          "Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."
+        ]
+      },
+      {
+        "k": "play",
+        "pill": "Fret",
+        "title": "Drill CAGED shapes in Fret Lab",
+        "say": "Press Open Fret Lab: CAGED positions below to lock in the C, A and G chord shapes across the fretboard. Tap every chord tone in the zone, press Check, then press Done → Next on the bottom bar to return.",
+        "href": "./?lab=fret&game=caged&key=C&play=practice",
+        "btn": "Open Fret Lab: CAGED positions"
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 102 complete!",
+        "say": "Great session! You've worked through The CAGED system part 1: C, A, and G shapes and locked it in across the labs.",
+        "unlock": "The CAGED system part 1: C, A, and G shapes"
+      }
+    ],
+    "103": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 103: The CAGED system part 2: E and D shapes + linking the neck. The five open chord shapes C, A, G, E and D can be moved up the neck to play the same chord in five places. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "The CAGED system part 2: E and D shapes + linking the neck",
+        "say": "Tap Open Chord Lab: The CAGED system part 2 below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=chord&root=G&mode=Ionian",
+        "lab": "chord",
+        "btn": "Open Chord Lab: The CAGED system part 2",
+        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: The CAGED system part 2 below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=caged-e-d-link&tempo=84",
+        "lab": "tab",
+        "btn": "Open Tab Lab: The CAGED system part 2",
+        "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "play",
+        "pill": "Fret",
+        "title": "Link all five CAGED zones in Fret Lab",
+        "say": "Press Open Fret Lab: CAGED positions below to test yourself on E, D and all five movable shapes in G major. Press Done → Next on the bottom bar once you've completed a few rounds.",
+        "href": "./?lab=fret&game=caged&key=G&play=practice",
+        "btn": "Open Fret Lab: CAGED positions"
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 103 complete!",
+        "say": "Great session! You've worked through The CAGED system part 2: E and D shapes + linking the neck and locked it in across the labs.",
+        "unlock": "The CAGED system part 2: E and D shapes + linking the neck"
+      }
+    ],
+    "104": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 104: Travis picking: steady alternating thumb. Travis picking keeps the thumb moving between two bass strings on every beat while the fingers play melody notes in between,… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Travis picking: steady alternating thumb",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=technique&lesson=technique%3Afingerstyle&lid=2.30",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Fret Lab",
+        "say": "Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "./?lab=fret&game=staff-neck&play=practice",
+        "lab": "fret",
+        "btn": "Open Fret Lab",
+        "cue": "Complete a short round in Fret Lab, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 104 complete!",
+        "say": "Great session! You've worked through Travis picking: steady alternating thumb and locked it in across the labs.",
+        "unlock": "Travis picking: steady alternating thumb"
+      }
+    ],
+    "105": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 105: Reading notation and tab together for fingerstyle. Travis picking keeps the thumb moving between two bass strings on every beat while the fingers play melody notes in between,… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Reading notation and tab together for fingerstyle",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=technique&lesson=technique%3Afingerstyle&lid=2.30",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Reading notation and tab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=L2-13&tempo=80",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Reading notation and tab",
+        "cue": "Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.",
+          "Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 105 complete!",
+        "say": "Great session! You've worked through Reading notation and tab together for fingerstyle and locked it in across the labs.",
+        "unlock": "Reading notation and tab together for fingerstyle"
+      }
+    ],
+    "106": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 106: Cadences: why V wants to resolve to I. Cadences are musical punctuation: the two chords at the end of a phrase tell the listener whether it's a full stop, a comma or… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Cadences: why V wants to resolve to I",
+        "say": "Tap Open Chord Lab: Cadences below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=chord&root=G&voicing=7th",
+        "lab": "chord",
+        "btn": "Open Chord Lab: Cadences",
+        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Cadences below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=cadences-v-to-i&tempo=80",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Cadences",
+        "cue": "Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.",
+          "Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 106 complete!",
+        "say": "Great session! You've worked through Cadences: why V wants to resolve to I and locked it in across the labs.",
+        "unlock": "Cadences: why V wants to resolve to I"
+      }
+    ],
+    "107": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 107: Songwriting 2: hooks and verse/chorus contrast. A chorus works when it sounds different from the verse: higher, longer notes, a new chord, a change of rhythm. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Songwriting 2: hooks and verse/chorus contrast",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=sw-structure&lesson=L35&lid=8.8",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Songwriting 2 below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=verse-chorus-contrast&tempo=100",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Songwriting 2",
+        "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=song&root=A&mode=Aeolian",
+        "lab": "song",
+        "btn": "Open Songwriter Lab",
+        "cue": "Map out your song idea in Songwriter Lab, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 107 complete!",
+        "say": "Great session! You've worked through Songwriting 2: hooks and verse/chorus contrast and locked it in across the labs.",
+        "unlock": "Songwriting 2: hooks and verse/chorus contrast"
+      }
+    ],
+    "108": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 108: Rehearsal skills: memory and recovering from slips. Even professional players make mistakes on stage; the difference is that they keep going. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Rehearsal skills: memory and recovering from slips",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=technique",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Rehearsal skills below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=rehearsal-recovery-groove&tempo=96",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Rehearsal skills",
+        "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 108 complete!",
+        "say": "Great session! You've worked through Rehearsal skills: memory and recovering from slips and locked it in across the labs.",
+        "unlock": "Rehearsal skills: memory and recovering from slips"
+      }
+    ],
+    "109": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 109: Keys and CAGED fretboard workout. This review checks Block 8's map of music (keys and the circle of fifths, the chords of a key, natural minor, CAGED and… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Keys and CAGED fretboard workout",
+        "say": "Tap Open the tuner below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open the tuner",
+        "cue": "Press Play Scale in Mode Lab and follow along, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "CAGED fretboard workout in Fret Lab",
+        "say": "Press Open Fret Lab: CAGED positions below to map all five C, A, G, E and D chord shapes across the neck in any key. When you've nailed a few positions, press Done → Next on the bottom bar to come right back.",
+        "href": "./?lab=fret&game=caged&play=practice",
+        "lab": "fret",
+        "btn": "Open Fret Lab: CAGED positions",
+        "cue": "Play a quick round in Fret Lab to lock it in, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 109 complete!",
+        "say": "Great session! You've worked through Keys and CAGED fretboard workout and locked it in across the labs.",
+        "unlock": "Keys and CAGED fretboard workout"
+      }
+    ],
+    "110": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & warm up for your checkpoint",
+        "say": "Hi, I'm {T}! Lesson 110 is a checkpoint — a chance to play what you've built and celebrate your progress. Tap Open Mode Lab Tuner to tune up, then tap Done → Next.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tune up",
+        "cue": "Check all six strings in Mode Lab Tuner, then tap Done → Next."
+      },
+      {
+        "k": "learn",
+        "pill": "Review",
+        "title": "Quick skill warm-up",
+        "say": "Tap Open the tuner below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open the tuner",
+        "cue": "Press Play Scale in Mode Lab and follow along, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Run your checkpoint set",
+        "say": "Play your favourite riff, exercise, or song from Unit 2.5 · Checkpoint 8 from start to finish without stopping. Tap the lab button below if you want a backing track, then tap Done → Next when finished.",
+        "href": "./?lab=jam&root=E&tempo=90",
+        "lab": "jam",
+        "btn": "Open Jam Lab: Backing track",
+        "cue": "Play your set straight through with steady timing, then tap Done → Next.",
+        "tips": [
+          "If you hit a small slip, keep the beat moving — that's what real performers do!",
+          "Record a quick 30-second voice memo on your phone so you can hear how far you've come."
+        ]
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Checkpoint sign-off & practice notes",
+        "say": "Tick off any Prove it items below and note what felt strong. Tap Next to claim your checkpoint win!",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 110 complete!",
+        "say": "Brilliant work finishing Checkpoint 8: keys, harmony, and the neck! Take a bow, then jump into the next unit whenever you're ready.",
+        "unlock": "Completed Checkpoint 8: keys, harmony, and the neck (Unit 2.5 · Checkpoint 8)."
+      }
+    ]
+  }
+}

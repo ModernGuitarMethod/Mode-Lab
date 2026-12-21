@@ -1485,7 +1485,9 @@ const endPtr=e=>{ const st=ptrs.get(e.pointerId); ptrs.delete(e.pointerId); if(s
   if(st&&st.moved){ dragged=performance.now(); return; }   // a strum, not a tap on a part
   if(!st||st.onHot) return;
   if(MODE==='quiz' && quiz && !quiz.done && !quiz.lock && quiz.types[quiz.pos]==='find'){ const pt=toImg(e), want=P()[quiz.ids[quiz.pos]], near=Math.hypot(pt.x-want.x,pt.y-want.y)<=(want.r+18)*1.3;
-    const id=near?quiz.ids[quiz.pos]:partAt(pt); if(id) answer(id); else hint('Tap a little closer to a part.'); return; }
+    anTap=pt; const wid=quiz.ids[quiz.pos];
+    if(anHit(wid,pt)){ answer(wid); return; }
+    const id=AN_BROAD.has(wid)?anTapped(pt):(near?wid:partAt(pt)); if(id && id!==wid) answer(id); else hint('Tap a little closer to a part.'); return; }
   const p=toImg(e);
   if(typeof pointTap==='function' && pointTap){ pointTap(p); return; }
   if(typeof fretTap==='function' && fretTap){ const pos=posAt(p); if(pos){ fretTap(pos,p); return; } }
@@ -1917,6 +1919,76 @@ function renderQuiz(){
   $('show').onclick=()=>reveal(false);
 }
 // "Where is it?": a tap picks the part whose area it falls in
+
+/* Anatomy hit zones: big or repeated parts count anywhere on that real part.
+   Body / top: anywhere on the body. Headstock: anywhere on the headstock, tuners included.
+   Neck / fretboard: anywhere along the neck. Frets: any fret, anywhere on the fretboard.
+   Strings: anywhere along the strings from nut to bridge. Small landmarks keep their precise spots. */
+const AN_BODY={"acoustic":[[13,613],[28,697],[50,744],[64,764],[116,817],[145,837],[183,854],[236,868],[307,870],[388,857],[513,812],[585,782],[637,753],[699,731],[763,726],[894,742],[931,739],[1013,693],[1032,670],[1038,637],[1024,552],[1030,529],[1042,512],[1062,497],[1177,493],[1177,378],[1172,376],[1170,307],[1161,264],[1142,223],[1110,189],[1047,150],[1016,138],[979,132],[937,132],[866,140],[845,147],[761,152],[730,149],[653,122],[511,52],[439,26],[393,16],[346,11],[297,14],[251,23],[180,57],[124,99],[82,151],[56,203],[36,271],[27,334],[15,457]],"electric":[[19,220],[10,347],[22,457],[31,469],[31,486],[35,488],[35,500],[47,531],[72,569],[108,609],[173,646],[240,666],[314,667],[368,655],[398,644],[464,606],[554,530],[582,518],[621,517],[681,546],[736,564],[785,560],[799,551],[804,540],[803,530],[790,515],[777,488],[771,466],[771,444],[781,421],[798,402],[813,393],[844,390],[869,394],[899,389],[899,270],[891,266],[886,217],[899,211],[899,185],[876,192],[854,148],[823,117],[781,102],[739,101],[683,115],[619,144],[595,148],[559,139],[533,124],[475,78],[416,43],[381,28],[342,17],[275,13],[237,18],[187,33],[156,48],[107,85],[70,123],[40,187]],"bass":[[28,161],[18,192],[11,233],[6,237],[11,287],[22,300],[16,320],[28,369],[46,409],[65,437],[93,463],[143,492],[175,502],[204,506],[231,506],[264,500],[317,477],[383,433],[421,419],[448,421],[512,447],[560,454],[611,447],[627,435],[634,423],[636,408],[620,392],[596,383],[552,375],[533,359],[525,343],[532,319],[556,301],[650,297],[651,187],[641,185],[641,170],[651,155],[651,49],[518,84],[488,85],[430,68],[366,33],[314,13],[284,7],[225,8],[157,29],[100,62],[70,93],[41,152]]};
+const AN_HEAD={"acoustic":[[1916,386],[1916,483],[1949,488],[1970,510],[1971,505],[2004,505],[2005,521],[2000,530],[2000,540],[2010,551],[2016,550],[2023,540],[2018,505],[2081,505],[2082,520],[2077,538],[2080,545],[2088,550],[2093,549],[2100,538],[2095,505],[2157,505],[2158,520],[2148,529],[2144,547],[2154,563],[2170,565],[2181,556],[2184,546],[2183,536],[2171,521],[2170,511],[2193,517],[2237,517],[2249,493],[2267,480],[2283,442],[2282,423],[2263,384],[2249,379],[2241,357],[2199,356],[2174,360],[2180,331],[2175,319],[2167,313],[2159,314],[2150,325],[2151,343],[2162,354],[2161,364],[2099,364],[2098,352],[2106,343],[2107,330],[2104,322],[2094,315],[2082,317],[2075,330],[2076,342],[2086,353],[2085,364],[2024,363],[2023,348],[2031,341],[2033,327],[2025,316],[2008,313],[1996,324],[1995,334],[1998,342],[2011,351],[2010,363],[1969,362],[1957,377],[1946,384]],"electric":[[1660,281],[1660,371],[1702,376],[1720,391],[1732,407],[1751,407],[1753,410],[1748,415],[1750,425],[1745,431],[1750,455],[1759,456],[1765,450],[1767,427],[1761,419],[1768,407],[1810,407],[1811,416],[1817,423],[1802,427],[1798,439],[1806,450],[1820,455],[1835,453],[1847,441],[1847,427],[1832,425],[1826,416],[1834,408],[1841,412],[1876,416],[1884,425],[1884,454],[1892,459],[1898,459],[1904,451],[1898,427],[1910,414],[1918,416],[1918,428],[1920,421],[1960,425],[1962,422],[1963,383],[1974,362],[1975,329],[1961,295],[1960,266],[1956,261],[1903,265],[1898,256],[1902,241],[1897,235],[1889,234],[1875,246],[1880,255],[1877,260],[1850,264],[1846,244],[1840,236],[1824,233],[1806,240],[1792,264],[1770,264],[1766,252],[1768,232],[1763,222],[1757,222],[1742,235],[1737,249],[1728,251],[1706,272],[1704,280],[1676,286]],"bass":[[1468,202],[1468,269],[1494,271],[1517,280],[1546,314],[1562,322],[1581,323],[1617,317],[1619,348],[1603,362],[1601,377],[1607,385],[1629,395],[1660,381],[1667,366],[1663,355],[1633,346],[1635,313],[1667,302],[1735,298],[1757,303],[1777,314],[1791,314],[1813,302],[1825,282],[1823,254],[1808,235],[1798,229],[1751,216],[1758,205],[1779,191],[1779,176],[1774,168],[1751,156],[1728,159],[1718,164],[1713,172],[1713,184],[1728,199],[1732,210],[1714,210],[1664,197],[1664,178],[1677,168],[1682,158],[1681,146],[1670,139],[1663,138],[1653,143],[1645,154],[1646,172],[1655,180],[1654,196],[1590,183],[1589,175],[1614,158],[1617,146],[1597,125],[1580,122],[1563,126],[1550,139],[1551,153],[1569,170],[1567,178],[1523,172],[1501,187],[1487,207]]};
+const AN_BROAD=new Set(['top','body','headstock','neck','fretboard','frets','strings']);
+let anTap=null;
+function anInPoly(pt,poly){ let c=false; for(let i=0,j=poly.length-1;i<poly.length;j=i++){ const [xi,yi]=poly[i],[xj,yj]=poly[j];
+  if((yi>pt.y)!==(yj>pt.y) && pt.x<(xj-xi)*(pt.y-yi)/(yj-yi)+xi) c=!c; } return c; }
+function anBand(pt,x0,x1,mf){ if(pt.x<x0||pt.x>x1) return false; return pt.y>=boardEdge(pt.x,true,mf) && pt.y<=boardEdge(pt.x,false,mf); }
+function anNutX(){ return PH().nut[0][0]; }
+function anSadX(){ return Math.min(...PH().sad.map(q=>q[0])); }
+function anJoinX(){ return fretX(NECK_JOIN[G]||14); }
+function anOnBody(pt){ return anInPoly(pt,AN_BODY[G]); }
+function anOnHead(pt){ return anInPoly(pt,AN_HEAD[G]); }
+function anOnNeck(pt){ return pt.x>anJoinX()-6 && pt.x<=anNutX()+4 && anBand(pt,anJoinX()-6,anNutX()+4,1.05); }
+function anOnBoard(pt){ const e=fretboardEnd(); return pt.x>=e-4 && pt.x<=anNutX()+2 && anBand(pt,e-4,anNutX()+2,0.85); }
+function anOnStrings(pt){ const a=anSadX(), b=anNutX(); return pt.x>=a-PH().S*0.35 && pt.x<=b+PH().S*0.25 && anBand(pt,a-PH().S*0.35,b+PH().S*0.25,0.62); }
+function anSmallNear(id,pt){ const p=P()[id]; return !!p && Math.hypot(pt.x-p.x,pt.y-p.y)<=(p.r+18)*1.3; }
+function anInRegion(id,pt){
+  if(id==='top'||id==='body') return anOnBody(pt);
+  if(id==='headstock') return anOnHead(pt);
+  if(id==='neck') return anOnNeck(pt);
+  if(id==='fretboard') return anOnBoard(pt) || anOnNeck(pt);
+  if(id==='frets') return anOnBoard(pt);
+  if(id==='strings') return anOnStrings(pt);
+  return false; }
+// does this tap count for the wanted part?
+function anHit(want,pt){
+  if(AN_BROAD.has(want)) return anInRegion(want,pt) || anSmallNear(want,pt);
+  return anSmallNear(want,pt);
+}
+// what did the learner tap? small landmarks first (precise), then strings, neck, headstock, body
+function anTapped(pt){
+  let best=null, bd=1e9;
+  for(const id of partList()){ if(AN_BROAD.has(id)) continue; const p=P()[id], d=Math.hypot(pt.x-p.x,pt.y-p.y)/(p.r+18); if(d<bd){ bd=d; best=id; } }
+  if(best && bd<=1.0) return best;
+  const has=id=>!!P()[id];
+  if(anOnStrings(pt) && has('strings')) return 'strings';
+  if(anOnNeck(pt)) return has('neck')?'neck':'fretboard';
+  if(anOnHead(pt) && has('headstock')) return 'headstock';
+  if(anOnBody(pt)) return has('top')?'top':'body';
+  if(best && bd<=1.25) return best;
+  return null;
+}
+function anShape(id){
+  const nx=anNutX();
+  if(id==='top'||id==='body') return {poly:AN_BODY[G]};
+  if(id==='headstock') return {poly:AN_HEAD[G]};
+  if(id==='neck') return {poly:boardPoly(anJoinX(),nx,1.05)};
+  if(id==='fretboard'||id==='frets') return {poly:boardPoly(fretboardEnd(),nx,0.85)};
+  if(id==='strings') return {poly:boardPoly(anSadX(),nx,0.62)};
+  const p=P()[id]; return {x:p.x,y:p.y,r:p.r};
+}
+function anTapMark(pt,ok){ if(!pt) return; const g=el('g',{class:'mk tap pop'+(ok?' ok':' bad')}); g.dataset.x=pt.x; g.dataset.y=pt.y;
+  g.appendChild(el('circle',{r:16})); $('marks').appendChild(g); sizeMarks(); }
+// show where a part really is: the whole region for big parts, the usual circle for small ones
+function anShowPart(id,tap,ok){
+  const p=P()[id];
+  if(AN_BROAD.has(id)){ spotlight([anShape(id)]); $('labels').innerHTML='';
+    if(id==='strings') highlightStrings(anSadX(),anNutX());
+    if(id==='frets') highlightFrets();
+    const b=polyBox(anShape(id).poly,60); label(b.x+b.w/2, Math.max(30,b.y+50), p.n, 'big');
+    if(tap&&ok) anTapMark(tap,true);
+    return; }
+  spotlight([{x:p.x,y:p.y,r:p.r}]); label(p.x,p.y-p.r-26,p.n,'big');
+  if(tap&&ok) anTapMark(tap,true);
+}
 function partAt(pt){
   let best=null, bd=1e9;
   for(const id of partList()){ const p=P()[id], d=Math.hypot(pt.x-p.x,pt.y-p.y)/(p.r+18); if(d<bd){ bd=d; best=id; } }
@@ -1928,12 +2000,16 @@ function answer(id,btn){
   if(id===want){ if(q.tries===0) q.score++; if(btn) btn.classList.add('right'); reveal(true); speak(['Yes, well done!','That\u2019s right!','Perfect!','Great job!'][q.pos%4]); }
   else { q.tries++; if(btn){ btn.classList.add('wrong'); btn.disabled=true; }
     q.fb=`Not quite: that\u2019s the ${P()[id].n.toLowerCase()}. Try again.`; q.ok=false;
-    if(!btn){ renderQuiz(); } else { const f=document.querySelector('#card .fb'); f.textContent=q.fb; f.className='fb no'; }
+    if(!btn){ renderQuiz(); anShowPart(want,null,false); if(anTap) anTapMark(anTap,false);
+      q.fb=`Not quite: that\u2019s the ${P()[id].n.toLowerCase()}. The ${P()[want].n.toLowerCase()} is highlighted. Try again.`;
+      const fw=document.querySelector('#card .fb'); if(fw) fw.textContent=q.fb; }
+    else { const f=document.querySelector('#card .fb'); f.textContent=q.fb; f.className='fb no'; }
     speak(btn?'Not quite. Have another go.':`Not quite. That's the ${P()[id].n}. Have another go.`); }
 }
 function reveal(ok){
   const q=quiz, id=q.ids[q.pos], p=P()[id]; q.lock=true;
-  spotlight([{x:p.x,y:p.y,r:p.r}]); label(p.x,p.y-p.r-26,p.n,'big'); if(q.types[q.pos]==='find') animateTo(around(p.x,p.y,p.r));
+  if(q.types[q.pos]==='find' && AN_BROAD.has(id)){ anShowPart(id, ok?anTap:null, ok); animateTo(WHOLE()); }
+  else { spotlight([{x:p.x,y:p.y,r:p.r}]); label(p.x,p.y-p.r-26,p.n,'big'); if(q.types[q.pos]==='find'){ if(ok) anTapMark(anTap,true); animateTo(around(p.x,p.y,p.r)); } }
   q.fb=ok?'Correct!':'Here it is.'; q.ok=ok;
   const f=document.querySelector('#card .fb'); if(f){ f.textContent=q.fb; f.className='fb '+(ok?'ok':'no'); }
   document.querySelectorAll('#card .choice').forEach(bt=>{ bt.disabled=true; if(bt.dataset.id===id) bt.classList.add('right'); });
@@ -4405,8 +4481,8 @@ SUBJECTS.push({ id:'anatomy', name:'Anatomy Lab', blurb:'Every part of the acous
     {id:'an-find', title:'Part sprint', desc:'The whole guitar, one part named at a time. Tap it as fast as you can.', stars:[5,10,15],
       gen(){ const id=rnd(partList()), p=P()[id];
         return {key:id, guitar:{view:'whole'}, prompt:`Tap the ${p.n.toLowerCase()}`, sub:p.s,
-          point(pt){ const near=Math.hypot(pt.x-p.x,pt.y-p.y)<=(p.r+18)*1.3, got=near?id:partAt(pt); if(!got){ hint('Tap a little closer to a part.'); return null; } return {ok:got===id,msg:got===id?'':`That's the ${P()[got].n.toLowerCase()}.`}; },
-          reveal(){ spotlight([{x:p.x,y:p.y,r:p.r}]); label(p.x,p.y-p.r-26,p.n,'big'); }, say:`Tap the ${p.n}.`}; }}
+          point(pt){ anTap=pt; if(anHit(id,pt)) return {ok:true,msg:''}; const near=Math.hypot(pt.x-p.x,pt.y-p.y)<=(p.r+18)*1.3, got=AN_BROAD.has(id)?anTapped(pt):(near?id:partAt(pt)); if(got===id) return {ok:true,msg:''}; if(!got){ hint('Tap a little closer to a part.'); return null; } return {ok:false,msg:`That's the ${P()[got].n.toLowerCase()}. Here is the ${p.n.toLowerCase()}.`}; },
+          reveal(){ anShowPart(id,null,false); }, say:`Tap the ${p.n}.`}; }}
   ]});
 
 /* ======================================================================

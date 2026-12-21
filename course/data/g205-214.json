@@ -1,1 +1,651 @@
-{"v":2,"weeks":{"205":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 205: Secondary dominants: brightening any chord. Many favourite songs use chords that don't belong to the key, and the most common is the secondary dominant: the V7 of another… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Secondary dominants: brightening any chord","say":"Tap Open Chord Lab: Secondary dominants below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=chord&root=C&voicing=7th","lab":"chord","btn":"Open Chord Lab: Secondary dominants","cue":"Inspect the chord diagram and strum each note cleanly, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Secondary dominants below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=sec-dominants-c&tempo=92","lab":"tab","btn":"Open Tab Lab: Secondary dominants","cue":"Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 205 complete!","say":"Great session! You've worked through Secondary dominants: brightening any chord and locked it in across the labs.","unlock":"Secondary dominants: brightening any chord"}],"206":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 206: Diminished 7th chords as smooth connectors. A diminished 7th chord is built from equal steps, so one shape moved three frets gives the same chord again. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Diminished 7th chords as smooth connectors","say":"Tap Open Chord Lab: Diminished 7th chords as smooth  below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=chord&root=C&voicing=dim7","lab":"chord","btn":"Open Chord Lab: Diminished 7th chords as smooth ","cue":"Inspect the chord diagram and strum each note cleanly, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Diminished 7th chords as below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=dim7-connectors&tempo=88","lab":"tab","btn":"Open Tab Lab: Diminished 7th chords as","cue":"Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 206 complete!","say":"Great session! You've worked through Diminished 7th chords as smooth connectors and locked it in across the labs.","unlock":"Diminished 7th chords as smooth connectors"}],"207":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 207: Augmented chords and chromatic bass lines. Raise the 5th of a major chord and it starts to lean: C+ wants to move to F or to C6. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Augmented chords and chromatic bass lines","say":"Tap Open Chord Lab: Augmented chords and chromatic b below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=chord&root=C&voicing=aug","lab":"chord","btn":"Open Chord Lab: Augmented chords and chromatic b","cue":"Inspect the chord diagram and strum each note cleanly, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Augmented chords and below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=aug-chromatic-line&tempo=84","lab":"tab","btn":"Open Tab Lab: Augmented chords and","cue":"Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 207 complete!","say":"Great session! You've worked through Augmented chords and chromatic bass lines and locked it in across the labs.","unlock":"Augmented chords and chromatic bass lines"}],"208":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 208: Borrowed chords and modal mixture (iv, ♭VI, ♭VII). A major-key song can borrow chords from the minor key on the same home note: Fm, A♭ and B♭ in C major. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Borrowed chords and modal mixture (iv, ♭VI, ♭VII)","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=theory","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Borrowed chords and modal below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=modal-mixture-c&tempo=88","lab":"tab","btn":"Open Tab Lab: Borrowed chords and modal","cue":"Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=song&root=C&mode=Ionian","lab":"song","btn":"Open Songwriter Lab","cue":"Map out your song idea in Songwriter Lab, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 208 complete!","say":"Great session! You've worked through Borrowed chords and modal mixture (iv, ♭VI, ♭VII) and locked it in across the labs.","unlock":"Borrowed chords and modal mixture (iv, ♭VI, ♭VII)"}],"209":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 209: Diminished symmetrical scale (half-whole and whole-half). Some scales repeat the same step pattern all the way up: the whole-tone scale (all tones) and the diminished scales (semitone… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Diminished symmetrical scale (half-whole and whole-half)","say":"Tap Open Mode Lab: Diminished symmetrical scale (ha below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=mode&root=G&family=Symmetrical&mode=Half-Whole+Diminished&tempo=90","lab":"mode","btn":"Open Mode Lab: Diminished symmetrical scale (ha","cue":"Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Fret Lab","say":"Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"./?lab=fret&game=scale-tones&play=practice","lab":"fret","btn":"Open Fret Lab","cue":"Complete a short round in Fret Lab, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 209 complete!","say":"Great session! You've worked through Diminished symmetrical scale (half-whole and whole-half) and locked it in across the labs.","unlock":"Diminished symmetrical scale (half-whole and whole-half)"}],"210":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 210: Whole-tone and augmented symmetrical scales. Some scales repeat the same step pattern all the way up: the whole-tone scale (all tones) and the diminished scales (semitone… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Whole-tone and augmented symmetrical scales","say":"Tap Open Mode Lab: Whole-tone and augmented symmetr below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=mode&root=C&family=Symmetrical&mode=Whole+Tone&tempo=90","lab":"mode","btn":"Open Mode Lab: Whole-tone and augmented symmetr","cue":"Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Fret Lab","say":"Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"./?lab=fret&game=scale-tones&play=practice","lab":"fret","btn":"Open Fret Lab","cue":"Complete a short round in Fret Lab, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 210 complete!","say":"Great session! You've worked through Whole-tone and augmented symmetrical scales and locked it in across the labs.","unlock":"Whole-tone and augmented symmetrical scales"}],"211":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 211: The melodic minor scale: modern jazz and fusion colour. Melodic minor is minor with a raised 6th and 7th. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"The melodic minor scale: modern jazz and fusion colour","say":"Tap Open Mode Lab: The melodic minor scale below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=mode&root=C&family=Melodic+Minor&mode=Melodic+Minor&tempo=90","lab":"mode","btn":"Open Mode Lab: The melodic minor scale","cue":"Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Fret Lab","say":"Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"./?lab=fret&game=scale-tones&play=practice","lab":"fret","btn":"Open Fret Lab","cue":"Complete a short round in Fret Lab, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam&root=G&family=Melodic+Minor&mode=Lydian+Dominant","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 211 complete!","say":"Great session! You've worked through The melodic minor scale: modern jazz and fusion colour and locked it in across the labs.","unlock":"The melodic minor scale: modern jazz and fusion colour"}],"212":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 212: Lydian Dominant and Altered modes in action. Melodic minor is minor with a raised 6th and 7th. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Lydian Dominant and Altered modes in action","say":"Tap Open Mode Lab: Lydian Dominant and Altered mode below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=mode&root=G&family=Melodic+Minor&mode=Lydian+Dominant&tempo=95","lab":"mode","btn":"Open Mode Lab: Lydian Dominant and Altered mode","cue":"Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Fret Lab","say":"Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"./?lab=fret&game=scale-tones&play=practice","lab":"fret","btn":"Open Fret Lab","cue":"Complete a short round in Fret Lab, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam&root=G&family=Melodic+Minor&mode=Lydian+Dominant","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 212 complete!","say":"Great session! You've worked through Lydian Dominant and Altered modes in action and locked it in across the labs.","unlock":"Lydian Dominant and Altered modes in action"}],"213":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 213: Modulation basics: pivot chords and direct key shifts. Changing key mid-song gives a lift or a new chapter: the last chorus a tone higher, a bridge in a new key, a verse that slides… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Modulation basics: pivot chords and direct key shifts","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=theory","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Modulation basics below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=modulation-pivot&tempo=90","lab":"tab","btn":"Open Tab Lab: Modulation basics","cue":"Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=song&root=G&mode=Ionian","lab":"song","btn":"Open Songwriter Lab","cue":"Map out your song idea in Songwriter Lab, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 213 complete!","say":"Great session! You've worked through Modulation basics: pivot chords and direct key shifts and locked it in across the labs.","unlock":"Modulation basics: pivot chords and direct key shifts"}],"214":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 214: Analysing chromatic chords in modern songs. Analysis means writing a Roman numeral under every chord and naming the job of each outside chord: secondary dominant,… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Analysing chromatic chords in modern songs","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=theory","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Fret Lab","say":"Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"./?lab=fret&game=semitone&play=practice","lab":"fret","btn":"Open Fret Lab","cue":"Complete a short round in Fret Lab, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 214 complete!","say":"Great session! You've worked through Analysing chromatic chords in modern songs and locked it in across the labs.","unlock":"Analysing chromatic chords in modern songs"}]}}
+{
+  "v": 2,
+  "weeks": {
+    "205": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 205: Secondary dominants: brightening any chord. Many favourite songs use chords that don't belong to the key, and the most common is the secondary dominant: the V7 of another… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Secondary dominants: brightening any chord",
+        "say": "Tap Open Chord Lab: Secondary dominants below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=chord&root=C&voicing=7th",
+        "lab": "chord",
+        "btn": "Open Chord Lab: Secondary dominants",
+        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Secondary dominants below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=sec-dominants-c&tempo=92",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Secondary dominants",
+        "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 205 complete!",
+        "say": "Great session! You've worked through Secondary dominants: brightening any chord and locked it in across the labs.",
+        "unlock": "Secondary dominants: brightening any chord"
+      }
+    ],
+    "206": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 206: Diminished 7th chords as smooth connectors. A diminished 7th chord is built from equal steps, so one shape moved three frets gives the same chord again. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Diminished 7th chords as smooth connectors",
+        "say": "Tap Open Chord Lab: Diminished 7th chords as smooth  below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=chord&root=C&voicing=dim7",
+        "lab": "chord",
+        "btn": "Open Chord Lab: Diminished 7th chords as smooth ",
+        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Diminished 7th chords as below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=dim7-connectors&tempo=88",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Diminished 7th chords as",
+        "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "play",
+        "pill": "Fret",
+        "title": "Find triad & diminished shapes in Fret Lab",
+        "say": "Press Open Fret Lab: Triad shapes below to practise spotting root-position and inverted triads (including diminished shapes) across adjacent strings. Press Done → Next on the bottom bar to come right back.",
+        "href": "./?lab=fret&game=triads&key=C&play=practice",
+        "btn": "Open Fret Lab: Triad shapes"
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 206 complete!",
+        "say": "Great session! You've worked through Diminished 7th chords as smooth connectors and locked it in across the labs.",
+        "unlock": "Diminished 7th chords as smooth connectors"
+      }
+    ],
+    "207": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 207: Augmented chords and chromatic bass lines. Raise the 5th of a major chord and it starts to lean: C+ wants to move to F or to C6. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Augmented chords and chromatic bass lines",
+        "say": "Tap Open Chord Lab: Augmented chords and chromatic b below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=chord&root=C&voicing=aug",
+        "lab": "chord",
+        "btn": "Open Chord Lab: Augmented chords and chromatic b",
+        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Augmented chords and below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=aug-chromatic-line&tempo=84",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Augmented chords and",
+        "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "play",
+        "pill": "Fret",
+        "title": "Map augmented & triad inversions in Fret Lab",
+        "say": "Press Open Fret Lab: Triad shapes below to see how raising the 5th turns a major triad into an augmented shape across string sets. Press Done → Next on the bottom bar when you're done.",
+        "href": "./?lab=fret&game=triads&key=C&play=practice",
+        "btn": "Open Fret Lab: Triad shapes"
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 207 complete!",
+        "say": "Great session! You've worked through Augmented chords and chromatic bass lines and locked it in across the labs.",
+        "unlock": "Augmented chords and chromatic bass lines"
+      }
+    ],
+    "208": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 208: Borrowed chords and modal mixture (iv, ♭VI, ♭VII). A major-key song can borrow chords from the minor key on the same home note: Fm, A♭ and B♭ in C major. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Borrowed chords and modal mixture (iv, ♭VI, ♭VII)",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=theory",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Borrowed chords and modal below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=modal-mixture-c&tempo=88",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Borrowed chords and modal",
+        "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=song&root=C&mode=Ionian",
+        "lab": "song",
+        "btn": "Open Songwriter Lab",
+        "cue": "Map out your song idea in Songwriter Lab, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 208 complete!",
+        "say": "Great session! You've worked through Borrowed chords and modal mixture (iv, ♭VI, ♭VII) and locked it in across the labs.",
+        "unlock": "Borrowed chords and modal mixture (iv, ♭VI, ♭VII)"
+      }
+    ],
+    "209": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 209: Diminished symmetrical scale (half-whole and whole-half). Some scales repeat the same step pattern all the way up: the whole-tone scale (all tones) and the diminished scales (semitone… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Diminished symmetrical scale (half-whole and whole-half)",
+        "say": "Tap Open Mode Lab: Diminished symmetrical scale (ha below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=mode&root=G&family=Symmetrical&mode=Half-Whole+Diminished&tempo=90",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Diminished symmetrical scale (ha",
+        "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Fret Lab",
+        "say": "Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "./?lab=fret&game=scale-tones&play=practice",
+        "lab": "fret",
+        "btn": "Open Fret Lab",
+        "cue": "Complete a short round in Fret Lab, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 209 complete!",
+        "say": "Great session! You've worked through Diminished symmetrical scale (half-whole and whole-half) and locked it in across the labs.",
+        "unlock": "Diminished symmetrical scale (half-whole and whole-half)"
+      }
+    ],
+    "210": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 210: Whole-tone and augmented symmetrical scales. Some scales repeat the same step pattern all the way up: the whole-tone scale (all tones) and the diminished scales (semitone… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Whole-tone and augmented symmetrical scales",
+        "say": "Tap Open Mode Lab: Whole-tone and augmented symmetr below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=mode&root=C&family=Symmetrical&mode=Whole+Tone&tempo=90",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Whole-tone and augmented symmetr",
+        "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hear augmented & symmetrical colours in Fret Lab",
+        "say": "Press Open Fret Lab: Triad by ear below to train your ear on the dreamy augmented triad alongside major, minor and diminished shapes. Press Done → Next on the bottom bar when you're ready.",
+        "href": "./?lab=fret&game=ear-triad&play=practice",
+        "lab": "fret",
+        "btn": "Open Fret Lab: Triad by ear",
+        "cue": "Complete a short round in Fret Lab, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 210 complete!",
+        "say": "Great session! You've worked through Whole-tone and augmented symmetrical scales and locked it in across the labs.",
+        "unlock": "Whole-tone and augmented symmetrical scales"
+      }
+    ],
+    "211": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 211: The melodic minor scale: modern jazz and fusion colour. Melodic minor is minor with a raised 6th and 7th. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "The melodic minor scale: modern jazz and fusion colour",
+        "say": "Tap Open Mode Lab: The melodic minor scale below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=mode&root=C&family=Melodic+Minor&mode=Melodic+Minor&tempo=90",
+        "lab": "mode",
+        "btn": "Open Mode Lab: The melodic minor scale",
+        "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Fret Lab",
+        "say": "Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "./?lab=fret&game=scale-tones&play=practice",
+        "lab": "fret",
+        "btn": "Open Fret Lab",
+        "cue": "Complete a short round in Fret Lab, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam&root=G&family=Melodic+Minor&mode=Lydian+Dominant",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 211 complete!",
+        "say": "Great session! You've worked through The melodic minor scale: modern jazz and fusion colour and locked it in across the labs.",
+        "unlock": "The melodic minor scale: modern jazz and fusion colour"
+      }
+    ],
+    "212": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 212: Lydian Dominant and Altered modes in action. Melodic minor is minor with a raised 6th and 7th. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Lydian Dominant and Altered modes in action",
+        "say": "Tap Open Mode Lab: Lydian Dominant and Altered mode below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=mode&root=G&family=Melodic+Minor&mode=Lydian+Dominant&tempo=95",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Lydian Dominant and Altered mode",
+        "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Fret Lab",
+        "say": "Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "./?lab=fret&game=scale-tones&play=practice",
+        "lab": "fret",
+        "btn": "Open Fret Lab",
+        "cue": "Complete a short round in Fret Lab, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam&root=G&family=Melodic+Minor&mode=Lydian+Dominant",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 212 complete!",
+        "say": "Great session! You've worked through Lydian Dominant and Altered modes in action and locked it in across the labs.",
+        "unlock": "Lydian Dominant and Altered modes in action"
+      }
+    ],
+    "213": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 213: Modulation basics: pivot chords and direct key shifts. Changing key mid-song gives a lift or a new chapter: the last chorus a tone higher, a bridge in a new key, a verse that slides… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Modulation basics: pivot chords and direct key shifts",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=theory",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Modulation basics below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=modulation-pivot&tempo=90",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Modulation basics",
+        "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=song&root=G&mode=Ionian",
+        "lab": "song",
+        "btn": "Open Songwriter Lab",
+        "cue": "Map out your song idea in Songwriter Lab, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 213 complete!",
+        "say": "Great session! You've worked through Modulation basics: pivot chords and direct key shifts and locked it in across the labs.",
+        "unlock": "Modulation basics: pivot chords and direct key shifts"
+      }
+    ],
+    "214": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 214: Analysing chromatic chords in modern songs. Analysis means writing a Roman numeral under every chord and naming the job of each outside chord: secondary dominant,… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 95 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Analysing chromatic chords in modern songs",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=theory",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Fret Lab",
+        "say": "Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "./?lab=fret&game=semitone&play=practice",
+        "lab": "fret",
+        "btn": "Open Fret Lab",
+        "cue": "Complete a short round in Fret Lab, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 214 complete!",
+        "say": "Great session! You've worked through Analysing chromatic chords in modern songs and locked it in across the labs.",
+        "unlock": "Analysing chromatic chords in modern songs"
+      }
+    ]
+  }
+}

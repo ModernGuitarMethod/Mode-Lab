@@ -6080,6 +6080,16 @@ async function restore(){
         }catch(_e){}
       }
     }
+    try{
+      var _fh=JSON.parse(sessionStorage.getItem("modelab.tablab.handoff")||"null");
+      if(_fh && _fh.tex && Date.now()-(_fh.at||0)<120000){
+        sessionStorage.removeItem("modelab.tablab.handoff");
+        var _ab2=new TextEncoder().encode(_fh.tex).buffer;
+        loadBytes((_fh.title||"Fret-Lab")+".alphatex", _ab2, {quiet:false});
+        if(_fh.tempo>=40 && _fh.tempo<=220){ try{ userTempo=_fh.tempo; }catch(_e){} }
+        return;
+      }
+    }catch(_he){}
     if(q.get("reopen")==="1"){
       var rec=await tlGetLastFile();
       if(rec && rec.bytes && rec.name) loadBytes(rec.name, rec.bytes, {quiet:true});

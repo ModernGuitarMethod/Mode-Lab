@@ -1115,27 +1115,42 @@ header .rail-left .logo-dale:not(.logo-dale-full){display:none !important}
     <label class="check">Family<select class="sel" id="familySelect"></select></label>
     <label class="check">Mode<select class="sel" id="modeSelect"></select></label>
     <label class="check">Game<select class="sel" id="gameSelect">
-      <option value="staff-neck" selected>Staff → neck</option>
-      <option value="landmarks">Landmarks</option>
-      <option value="first-four">First four frets</option>
-      <option value="multi">Multi-location</option>
-      <option value="semitone">Semitone traps</option>
-      <option value="rhythm">Rhythm keep</option>
-      <option value="one-string">One-string</option>
-      <option value="intervals">Intervals</option>
-      <option value="scale-tones">Scale tones</option>
-      <option value="scale-next">Next in scale</option>
-      <option value="scale-degrees">Scale degree (1 ♭3 4 …)</option>
-      <option value="study-threes">Study: Sequence in 3s (123 · 234 … 321)</option>
-      <option value="study-pyramid">Study: Pyramid (121 · 12321 …)</option>
-      <option value="study-thirds">Study: Broken 3rds (13 · 24 · 35 …)</option>
-      <option value="flash">Flash (timed)</option>
-      <option value="circle5">Circle of fifths</option>
-      <!-- v1.91: Intervals game (lesson 3.7) -->
+      <optgroup label="Fretboard">
+        <option value="landmarks">Landmarks (Open · 5 · 7 · 12)</option>
+        <option value="first-four">First four frets (0–4)</option>
+        <option value="one-string">One-string fluency</option>
+        <option value="multi">Multi-location (every match)</option>
+        <option value="octave-jump">Octave shapes</option>
+        <option value="flash">Flash (timed memory)</option>
+      </optgroup>
+      <optgroup label="Reading">
+        <option value="staff-neck" selected>Staff → neck</option>
+        <option value="semitone">Semitone traps (E–F · B–C)</option>
+        <option value="rhythm">Rhythm keep</option>
+      </optgroup>
+      <optgroup label="Scales &amp; Chords">
+        <option value="intervals">Intervals</option>
+        <option value="interval-hunt">Interval hunt (neck shapes)</option>
+        <option value="triads">Triad shapes</option>
+        <option value="arpeggios">Arpeggio tones</option>
+        <option value="caged">CAGED positions</option>
+        <option value="scale-tones">Scale tones (box)</option>
+        <option value="scale-next">Next in scale</option>
+        <option value="scale-degrees">Scale degree (1 ♭3 4 …)</option>
+        <option value="study-threes">Study: Sequence in 3s (123 · 234 …)</option>
+        <option value="study-pyramid">Study: Pyramid (121 · 12321 …)</option>
+        <option value="study-thirds">Study: Broken 3rds (13 · 24 · 35 …)</option>
+        <option value="circle5">Circle of fifths</option>
+      </optgroup>
+      <optgroup label="Ear Training">
+        <option value="ear-note">Note by ear</option>
+        <option value="ear-interval">Interval by ear</option>
+        <option value="ear-triad">Triad by ear</option>
+      </optgroup>
     </select></label>
   </div>
   <div class="literacy-note" id="literacyNote">Note-reading game: Family and Mode don’t apply.</div>
-  <details class="more-fing" id="moreFingering" open>
+  <details class="more-fing" id="moreFingering">
     <summary>More / Fingering</summary>
     <div class="row" id="moreFingRow">
     <label class="check">Tuning<select class="sel" id="tuningSelect"></select></label>
@@ -1192,15 +1207,20 @@ header .rail-left .logo-dale:not(.logo-dale-full){display:none !important}
     </select></label>
     </div>
   </details>
-  <div class="method-row">
-    <button type="button" class="method-pill" data-m="m1">Semitone traps</button>
-    <button type="button" class="method-pill" data-m="m2">First four frets</button>
-    <button type="button" class="method-pill" data-m="rhythm">Rhythm</button>
-    <button type="button" class="method-pill on" data-m="staff">Staff → neck</button>
-    <button type="button" class="method-pill" data-m="scale">Scale (tones / next)</button>
-    <button type="button" class="method-pill" data-m="studies">Scale studies</button>
-    <button type="button" class="method-pill" data-m="circle5">Circle of 5ths</button>
+  <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Study categories">
+    <button type="button" class="cat-tab" data-cat="fretboard" role="tab">Fretboard</button>
+    <button type="button" class="cat-tab on" data-cat="reading" role="tab">Reading</button>
+    <button type="button" class="cat-tab" data-cat="scales" role="tab">Scales &amp; Chords</button>
+    <button type="button" class="cat-tab" data-cat="ear" role="tab">Ear Training</button>
   </div>
+  <div class="method-row" id="catGamePills"></div>
+  <div class="progress-tools" id="progressTools">
+    <label class="pt-toggle" title="Bring back notes and frets you miss most often"><input type="checkbox" id="adaptiveToggle"/> Focus missed notes</label>
+    <label class="pt-toggle" title="Colour-code frets from needs-work to mastered"><input type="checkbox" id="heatmapToggle"/> Mastery heatmap</label>
+    <button type="button" class="pt-btn" id="soundBtn" title="Toggle guitar sound">🔊 Sound on</button>
+    <button type="button" class="pt-btn" id="resetProgressBtn" title="Reset saved Fret Lab stats">Reset stats</button>
+  </div>
+  <div class="enharmonic-tip" id="enharmonicTip" style="display:none"></div>
   <div class="tempo-row">
     <label>Tempo</label>
     <input type="range" id="tempo" min="40" max="200" value="120" step="5"/>
@@ -1223,18 +1243,22 @@ header .rail-left .logo-dale:not(.logo-dale-full){display:none !important}
     <label class="check"><input type="checkbox" id="rhythmOn" checked/> Rhythm</label>
     <label class="check"><input type="checkbox" id="hapticOn" checked/> Haptics</label>
   </div>
-  <div class="controls">
-    <button class="action" id="btnPlay" type="button">▶ Play Scale</button>
+  <div class="controls" id="mainControls">
+    <button class="action" id="btnPlay" type="button">▶ Play</button>
     <button class="action practice" id="btnPractice" type="button">Practice</button>
     <button class="action test" id="btnTest" type="button">Test me</button>
     <button class="action ghost" id="tunerBtn" type="button">Tuner</button>
     <span class="listen-chip" id="listenChip">Mic off</span>
     <span class="listen-note" id="listenNote">–</span>
-    <a class="action ghost" id="openMode" href="Mode-Lab-v1.93.html" target="_top" >Open Mode</a>
-    <a class="action ghost" id="jamScale" href="Jam-Lab-v1.93.html?lab=jam&genre=rock" target="_top" >Jam this scale</a>
-    <a class="action ghost" id="play3d" href="3D-Lab.html">Play in 3D</a>
   </div>
-  <div class="banner show" id="audioBanner">Tap <strong>Play Scale</strong> once to unlock audio.</div>
+  <div class="handoff-row" id="handoffRow">
+    <a class="action ghost handoff-btn" id="openMode" href="Mode-Lab-v1.93.html" target="_top">Open Mode</a>
+    <a class="action ghost handoff-btn" id="jamScale" href="Jam-Lab-v1.93.html?lab=jam&genre=rock" target="_top">Jam in Key</a>
+    <a class="action ghost handoff-btn" id="play3d" href="3D-Lab.html">Play in 3D</a>
+    <a class="action ghost handoff-btn" id="sendTabBtn" href="Tab-Lab-v1.93.html" target="_top">Send to Tab Lab</a>
+    <a class="action ghost handoff-btn" id="studyTheoryBtn" href="Study-Lab-v1.93.html" target="_top">Study Theory</a>
+  </div>
+  <div class="banner" id="audioBanner">Tap any note or Play to start sound.</div>
   <div class="banner" id="micBanner"></div>
   <div class="banner" id="banner"></div>
   <div class="tuner-panel" id="tunerPanel">
@@ -1257,9 +1281,14 @@ header .rail-left .logo-dale:not(.logo-dale-full){display:none !important}
     <p class="gb-do" id="gbDo">Read the staff note, then tap the matching fret on the neck.</p>
     <span class="gb-phase" id="gbPhase">Practice</span>
   </div>
-  <div class="prompt-box">
+  <div class="prompt-box" id="promptBox">
     <div class="hint" id="promptHint">Staff → neck</div>
     <div class="q" id="promptQ">Ready</div>
+    <div class="prompt-extras" id="promptExtras">
+      <button type="button" class="mini-pill" id="btnHint" style="display:none">Show hint</button>
+      <div class="ear-controls" id="earControls" style="display:none"></div>
+      <div class="string-lock-row" id="stringLockRow" style="display:none"></div>
+    </div>
   </div>
   <div class="status ask" id="status">Tap Practice or Test me</div>
   <div class="ans-row" id="ansRow"></div>
@@ -1303,7 +1332,7 @@ header .rail-left .logo-dale:not(.logo-dale-full){display:none !important}
     </div>
   </div>
 </div>
-<div class="footer"><span>Dale Taylor</span> · Fret Lab v1.92</div>
+<div class="footer"><span>Dale Taylor</span> · Fret Lab v1.93</div>
 </div>
 
 <div class="howto" id="howto">
@@ -1313,15 +1342,14 @@ header .rail-left .logo-dale:not(.logo-dale-full){display:none !important}
       <button type="button" class="howto-close" id="howtoClose">Close</button>
     </div>
     <div class="howto-body"><h3 class="ml-art-h">Natural notes on the neck</h3><figure class="ml-art" data-art="08-fret-neck"><img class="d" src="img/art/08-fret-neck-dark-1200.webp" srcset="img/art/08-fret-neck-dark-1200.webp 1200w, img/art/08-fret-neck-dark-2000.webp 2000w" sizes="(max-width:700px) 100vw, 900px" width="2000" height="1000" loading="lazy" decoding="async" alt="Natural notes on the neck from the open strings to fret 12. E to F and B to C are one fret apart, the other naturals two. Fret 12 is the open strings an octave up."><img class="l" src="img/art/08-fret-neck-light-1200.webp" srcset="img/art/08-fret-neck-light-1200.webp 1200w, img/art/08-fret-neck-light-2000.webp 2000w" sizes="(max-width:700px) 100vw, 900px" width="2000" height="1000" loading="lazy" decoding="async" alt="Natural notes on the neck from the open strings to fret 12. E to F and B to C are one fret apart, the other naturals two. Fret 12 is the open strings an octave up."><button class="ml-art-zoom" type="button" aria-label="Enlarge: Natural notes on the neck" data-art="08-fret-neck">⤢</button></figure>
-      <p>Fret Lab trains notes on the neck and staff with short games, plus scale studies (sequences, pyramid, broken 3rds).</p>
+      <p>Fret Lab is your interactive gym for knowing every note, chord shape, scale pattern and sound on the guitar neck.</p>
       <ol>
-        <li>Read the big gold box: <strong>what this game is</strong> and <strong>what you do</strong>.</li>
-        <li><strong>Practice</strong> may teach with extra help. <strong>Test me</strong> = no hints.</li>
-        <li>Start here: <strong>Staff → neck</strong>. Read the note and tap the exact fret (the octave matters).</li>
-        <li><strong>Scale studies</strong> (works on every family/mode here): <em>Sequence in 3s</em> = 123 234 345 … then back down; <em>Pyramid</em> = 121, 12321, … up to the octave, every group ends on 1; <em>Broken 3rds</em> = 13 24 35 … then back down (called <em>Skip-a-step</em> in 5-, 6- and 8-note scales, where 1-3 is not always a 3rd).</li>
-        <li><strong>Multi-location</strong>: same pitch in many places — tap every match. The neck is blank until you tap.</li>
-        <li>Guitar music is <strong>written</strong> an octave higher than it sounds. Open strings sit left of the nut.</li>
-        <li>Key, family and mode carry over from Mode Lab, and back again when you open Mode Lab or Jam.</li>
+        <li>Pick a category tab (<strong>Fretboard</strong>, <strong>Reading</strong>, <strong>Scales &amp; Chords</strong> or <strong>Ear Training</strong>) and choose a study.</li>
+        <li>Read the short gold task bar — it tells you what to do and why it helps your playing.</li>
+        <li>Start in <strong>Practice</strong> to learn with optional hints. When you feel ready, tap <strong>Test me</strong> for no hints and live microphone checking on your real guitar.</li>
+        <li>In <strong>Ear Training</strong>, listen first with Replay, then find the note, interval or triad straight on the neck.</li>
+        <li>Turn on <strong>Mastery heatmap</strong> to see which frets you own (green) and which ones need work (amber), then tick <strong>Focus missed notes</strong> to drill your weak spots.</li>
+        <li>Use <strong>Open Mode</strong>, <strong>Jam in Key</strong>, <strong>Play in 3D</strong>, <strong>Send to Tab Lab</strong> or <strong>Study Theory</strong> to carry your exact key and scale into any other lab.</li>
       </ol>
     </div>
   </div>
@@ -2158,6 +2186,7 @@ function methodForGame(g){
 const LITERACY_GAMES=["staff-neck","landmarks","first-four","multi","semitone","rhythm","one-string","flash","intervals"];
 function gameIsLiteracy(g){ return LITERACY_GAMES.indexOf(g==null?game:g)>=0; }
 function nextQuestion(){
+  if(typeof flashTimer!=="undefined" && flashTimer){ clearTimeout(flashTimer); flashTimer=null; }
   try{ document.dispatchEvent(new CustomEvent("fl-disclosure")); }catch(e){}
   rhythmRunGen++;
   try{ refreshStudyUi(); }catch(e){}
@@ -3819,7 +3848,7 @@ updateStats();
     return false;
   }
   /* Which note the mic should hear for the literacy/scale note games (null = mic doesn't grade this question) */
-  const MIC_NOTE_GAMES={"staff-neck":1,"name-fret":1,"first-four":1,"semitone":1,"one-string":1,"flash":1,"scale-next":1,"intervals":1};
+  const MIC_NOTE_GAMES={"staff-neck":1,"name-fret":1,"first-four":1,"semitone":1,"one-string":1,"flash":1,"scale-next":1,"intervals":1,"interval-hunt":1,"octave-jump":1,"ear-note":1,"ear-interval":1};
   function micTargetFor(q){
     if(!q || q.midi==null || !MIC_NOTE_GAMES[q.type]) return null; /* scale-deg: answer is a degree button, q.midi is the prompt */
     if(q.__micScored || q.__scored || q.done) return null;          /* latched until the next question loads */
@@ -4007,9 +4036,19 @@ updateStats();
       ok = acceptHeard(midi);
     }
     if(ok && (r.clarity>=0.9 || !circleTesting())){
-      hold++;
-      if(hold>=3){ window._fretHeardAt=performance.now(); /* v1.91: lesson check knows this answer came from the mic */ acceptHeard(midi); hold=-20; }
-    } else hold=0;
+      hold++; window._fretWrongHold=0;
+      if(hold>=3){ window._fretHeardAt=performance.now(); acceptHeard(midi); hold=-20; }
+    } else {
+      hold=0;
+      if(q && q.midi!=null && !q.__micScored && !q.__scored && !q.done && r.clarity>=0.82 && r.rms>=MIC_RMS_HIT*2.5){
+        window._fretWrongHold=(window._fretWrongHold||0)+1;
+        if(window._fretWrongHold>=10){
+          window._fretWrongHold=0;
+          micNeedRelease=midi; micReleaseFrames=0;
+          if(typeof window._fretReportWrongMic==="function") window._fretReportWrongMic(midi, q);
+        }
+      } else { window._fretWrongHold=0; }
+    }
     rafId=requestAnimationFrame(listenLoop);
   }
   window._fretMicLive = function(){ return !!(listenOn && analyser); }; /* v1.91: lesson check (tap counts only without a mic) */
@@ -7169,5 +7208,1490 @@ html[data-theme="light"] #mlArtBox,body.light #mlArtBox{background:rgba(245,240,
   header .rail-right{gap:3px!important}
 }
 </style>
+
+<style id="fretlab-v193-upgrade-css">
+/* === Fret Lab v1.93 Complete Upgrade: Above-the-Fold Layout, Clean Categories, Heatmap & Touch Targets === */
+html, body {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 100dvh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+.app {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+.app > .card {
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+  padding: .6rem .75rem !important;
+}
+/* Category tabs */
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: .2rem 0 .35rem;
+}
+.cat-tab {
+  appearance: none;
+  border: 1px solid rgba(212,160,23,.45);
+  background: rgba(255,255,255,.04);
+  color: var(--ink, #e5e7eb);
+  border-radius: 999px;
+  padding: .38rem .78rem;
+  min-height: 38px;
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+body.light .cat-tab { background: rgba(0,0,0,.04); color: #18181b; }
+.cat-tab.on {
+  background: var(--gold, #d4a017);
+  color: #111 !important;
+  border-color: var(--gold, #d4a017);
+}
+#catGamePills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 .35rem !important;
+}
+#catGamePills .method-pill {
+  min-height: 34px !important;
+  padding: .28rem .65rem !important;
+  font-size: .74rem !important;
+  border-radius: 999px !important;
+}
+/* Progress & Audio toolbar */
+.progress-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: .25rem 0 .35rem;
+  font-size: .76rem;
+}
+.pt-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: .2rem .55rem;
+  border-radius: 8px;
+  border: 1px solid rgba(212,160,23,.3);
+  background: rgba(255,255,255,.03);
+  cursor: pointer;
+  font-weight: 600;
+  user-select: none;
+}
+body.light .pt-toggle { background: rgba(0,0,0,.03); color: #18181b; }
+.pt-btn {
+  appearance: none;
+  border: 1px solid rgba(148,163,184,.4);
+  background: transparent;
+  color: inherit;
+  border-radius: 8px;
+  min-height: 34px;
+  padding: .2rem .6rem;
+  font-size: .74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pt-btn.warn { border-color: #ef4444; color: #f87171; }
+/* Cross-lab handoff row */
+.handoff-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: .25rem 0 .3rem;
+}
+.handoff-btn {
+  min-height: 36px !important;
+  padding: .32rem .62rem !important;
+  font-size: .74rem !important;
+  text-decoration: none !important;
+}
+/* Enharmonic tip */
+.enharmonic-tip {
+  font-size: .76rem;
+  line-height: 1.35;
+  padding: .35rem .55rem;
+  border-radius: 8px;
+  border: 1px solid rgba(212,160,23,.4);
+  background: rgba(212,160,23,.09);
+  color: var(--gold, #e5b832);
+  margin: .2rem 0 .35rem;
+}
+body.light .enharmonic-tip { color: #7c5800; background: rgba(212,160,23,.14); }
+/* Prompt extras: Show hint + Ear replay + String lock */
+#btnHint, #listenChip {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  min-height: 34px !important;
+  height: auto !important;
+  padding: .3rem .75rem !important;
+  border-radius: 999px !important;
+}
+.prompt-extras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: .35rem;
+}
+.ear-controls, .string-lock-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.ear-btn {
+  appearance: none;
+  border: 1px solid var(--gold, #d4a017);
+  background: rgba(212,160,23,.14);
+  color: var(--gold, #f3c84b);
+  border-radius: 999px;
+  min-height: 38px;
+  padding: .3rem .8rem;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.light .ear-btn { color: #7c5800; background: rgba(212,160,23,.18); }
+.ear-btn:hover { background: var(--gold, #d4a017); color: #111; }
+.str-lock-pill {
+  appearance: none;
+  border: 1px solid rgba(148,163,184,.4);
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  min-height: 32px;
+  min-width: 36px;
+  padding: .15rem .5rem;
+  font-size: .74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.str-lock-pill.on { background: var(--gold, #d4a017); color: #111; border-color: var(--gold, #d4a017); }
+/* Compact 1-line gold task banner */
+#gameBrief {
+  padding: .42rem .65rem !important;
+  margin: .2rem 0 .35rem !important;
+}
+#gameBrief .gb-title { font-size: .86rem !important; margin: 0 0 .12rem !important; }
+#gameBrief .gb-do { font-size: .78rem !important; line-height: 1.32 !important; margin: 0 !important; }
+#gameBrief .gb-phase { font-size: .66rem !important; margin-top: .18rem !important; display: inline-block; }
+/* Mastery Heatmap overlays on fret cells */
+#neckHost.heatmap-on .fret-cell.hm-weak { box-shadow: inset 0 0 0 2px rgba(239,68,68,.85); background: rgba(239,68,68,.24) !important; }
+#neckHost.heatmap-on .fret-cell.hm-mid { box-shadow: inset 0 0 0 2px rgba(234,179,8,.85); background: rgba(234,179,8,.22) !important; }
+#neckHost.heatmap-on .fret-cell.hm-strong { box-shadow: inset 0 0 0 2px rgba(34,197,94,.85); background: rgba(34,197,94,.24) !important; }
+/* Wrong-answer reveal pulse on the correct fret */
+@keyframes flRevealPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,.95), inset 0 0 0 3px #22c55e; background: rgba(34,197,94,.42); }
+  50% { box-shadow: 0 0 0 8px rgba(34,197,94,0), inset 0 0 0 3px #facc15; background: rgba(250,204,21,.45); }
+}
+#neckHost .fret-cell.reveal-correct {
+  animation: flRevealPulse .65s ease-in-out 2 !important;
+  background: rgba(34,197,94,.38) !important;
+  box-shadow: inset 0 0 0 2.5px #22c55e !important;
+  z-index: 4;
+}
+/* Compact stats & prompt */
+.stats { margin: .25rem 0 !important; gap: 6px !important; }
+.stat { padding: .28rem .4rem !important; }
+.prompt-box { padding: .45rem .65rem !important; margin: .25rem 0 !important; }
+.prompt-box .q { font-size: 1.15rem !important; }
+.blurb { display: none !important; }
+#literacyNote { padding: .24rem .5rem !important; margin: .15rem 0 .25rem !important; font-size: .74rem !important; }
+
+/* === Desktop & iPad Landscape: Above-the-Fold 2-Column Workspace === */
+@media (min-width:1024px) and (orientation:landscape) {
+  .app > .card {
+    display: grid !important;
+    grid-template-columns: minmax(370px, 36%) minmax(0, 1fr) !important;
+    grid-template-rows: auto repeat(25, auto) minmax(0, 1fr) !important;
+    column-gap: 14px !important;
+    row-gap: 0 !important;
+    align-items: start !important;
+    align-content: start !important;
+  }
+  .app > .card > #layoutMain {
+    grid-column: 2 !important;
+    grid-row: 2 / span 24 !important;
+  }
+  .app > .card > #catTabs { order: 1 !important; }
+  .app > .card > #catGamePills { order: 2 !important; }
+  .app > .card > #alwaysKeyRow { order: 3 !important; margin-bottom: .25rem !important; }
+  .app > .card > #mainControls { order: 4 !important; margin-bottom: .25rem !important; }
+  .app > .card > #gameBrief { order: 5 !important; }
+  .app > .card > #promptBox { order: 6 !important; }
+  .app > .card > #status { order: 7 !important; margin: .15rem 0 !important; }
+  .app > .card > #ansRow { order: 8 !important; margin: .2rem 0 !important; }
+  .app > .card > #rhythmHost, .app > .card > #m2GridHost { order: 9 !important; }
+  .app > .card > .banner { order: 10 !important; }
+  .app > .card > #tunerPanel { order: 11 !important; }
+  .app > .card > .stats { order: 12 !important; }
+  .app > .card > #progressTools { order: 13 !important; }
+  .app > .card > #handoffRow { order: 14 !important; }
+  .app > .card > #enharmonicTip { order: 15 !important; }
+  .app > .card > #literacyNote { order: 16 !important; }
+  .app > .card > #liveBoxes { order: 17 !important; }
+  .app > .card > .tempo-row { order: 18 !important; }
+  .app > .card > .visual-tempo { order: 19 !important; }
+  .app > .card > .metro-row { order: 20 !important; }
+  .app > .card > #moreFingering { order: 21 !important; }
+  .app > .card > #glSharedBar { order: 22 !important; }
+  /* Right column: compact fretboard + compact staff both visible above the fold! */
+  .app > .card > #layoutMain .neck-section { padding: .45rem .55rem !important; margin-bottom: .45rem !important; }
+  .app > .card > #layoutMain .score-section { padding: .45rem .55rem !important; }
+  .app > .card > #layoutMain .at-viewport { max-height: 280px !important; overflow-y: auto !important; }
+}
+
+/* === iPad Portrait & Phone: Board-First, High-Up Prompt + Fretboard, Bigger Touch Targets === */
+@media not all and (min-width:1024px) and (orientation:landscape) {
+  .app > .card > #catTabs { order: 1 !important; }
+  .app > .card > #alwaysKeyRow { order: 2 !important; }
+  .app > .card > #mainControls { order: 3 !important; }
+  .app > .card > #gameBrief { order: 4 !important; }
+  .app > .card > #promptBox { order: 5 !important; }
+  .app > .card > #status { order: 6 !important; }
+  .app > .card > #ansRow { order: 7 !important; }
+  .app > .card > #rhythmHost, .app > .card > #m2GridHost { order: 8 !important; }
+  .app > .card > #viewRow { order: 9 !important; }
+  .app > .card > #layoutMain { order: 10 !important; }
+  .app > .card > #progressTools { order: 11 !important; }
+  .app > .card > .stats { order: 12 !important; }
+  .app > .card > #handoffRow { order: 13 !important; }
+  .app > .card > #enharmonicTip { order: 14 !important; }
+  .app > .card > #catGamePills { order: 15 !important; }
+  .app > .card > #tunerPanel { order: 16 !important; }
+  .app > .card > #liveBoxes { order: 17 !important; }
+  .app > .card > .tempo-row { order: 18 !important; }
+  .app > .card > .visual-tempo { order: 19 !important; }
+  .app > .card > .metro-row { order: 20 !important; }
+  .app > .card > #moreFingering { order: 21 !important; }
+  .app > .card > #literacyNote { order: 22 !important; }
+}
+@media (max-width: 520px) {
+  .app > .card { padding: .45rem .45rem !important; }
+  .cat-tabs { gap: 4px !important; margin: .1rem 0 .25rem !important; }
+  .cat-tab { padding: .3rem .56rem !important; font-size: .72rem !important; min-height: 36px !important; }
+  #alwaysKeyRow { gap: 4px !important; }
+  #alwaysKeyRow .sel { min-height: 36px !important; font-size: .78rem !important; }
+  #mainControls { gap: 5px !important; }
+  #mainControls .action { min-height: 38px !important; padding: .32rem .65rem !important; font-size: .78rem !important; }
+  #gameBrief { display: block !important; padding: .28rem .48rem !important; margin: .1rem 0 .15rem !important; }
+  #gameBrief .gb-phase { display: none !important; }
+  .prompt-box { padding: .32rem .5rem !important; margin: .15rem 0 !important; }
+  .prompt-box .q { font-size: 1rem !important; }
+  #neckHost .fret-cell { min-height: 34px !important; height: 34px !important; }
+  #neckHost .string-row { min-height: 34px !important; height: 34px !important; }
+  .view-pill { min-height: 36px !important; padding: .28rem .75rem !important; }
+}
+</style>
+
+
+<script id="fretlab-v193-upgrade-js">
+/* === Fret Lab v1.93 Complete Upgrade ===
+   1) Warm low-latency plucked Guitar & Bass physical model audio engine
+   2) Persistent localStorage progress, Focus-on-Missed-Notes weighting, Mastery Heatmap
+   3) 7 new studies (ear-note, ear-interval, ear-triad, triads, arpeggios, caged, octave-jump) + interval-hunt
+   4) Staff-first Practice mode for Staff -> neck + string= URL lock for One-string
+   5) Clear wrong-tap & wrong-mic feedback with correct-fret reveal pulse
+   6) Enharmonic helper note for double-accidental exotic scales
+   7) Full Mode Lab suite integration (Study Theory, Send to Tab Lab, Play in 3D, key/game/string/frets URL params) */
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+
+/* ---------- 1. Realistic Plucked Guitar & Bass Audio Engine ---------- */
+const FretAudio = (function(){
+  let ctx = null, master = null, comp = null;
+  let muted = false;
+  try { muted = localStorage.getItem("fretlab.muted.v1") === "1"; } catch(e){}
+
+  function ensure(){
+    if(!ctx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      ctx = new AC({ latencyHint: "interactive" });
+      comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -14; comp.knee.value = 12; comp.ratio.value = 4;
+      comp.attack.value = 0.003; comp.release.value = 0.15;
+      master = ctx.createGain();
+      master.gain.value = muted ? 0 : 0.72;
+      comp.connect(master);
+      master.connect(ctx.destination);
+    }
+    if(ctx.state === "suspended") { try { ctx.resume(); } catch(e){} }
+    const ab = $("audioBanner"); if(ab) ab.classList.remove("show");
+    return ctx;
+  }
+
+  function midiHz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+
+  function playNote(midi, dur, vel, isBass, delaySec){
+    if(muted) return;
+    const c = ensure(); if(!c) return;
+    const now = c.currentTime + (delaySec || 0);
+    const d = Math.max(0.18, Math.min(2.6, dur || 0.75));
+    const v = Math.max(0.12, Math.min(1, vel == null ? 0.85 : vel));
+    const f0 = midiHz(midi);
+
+    // Tell mic to ignore our own note
+    try {
+      const until = performance.now() + ((delaySec || 0) + d + 0.25) * 1000;
+      if(!(window._fretMicMuteUntil > until)) window._fretMicMuteUntil = until;
+    } catch(e){}
+
+    // Body resonance peaking filter
+    const body = c.createBiquadFilter();
+    body.type = "peaking";
+    body.frequency.setValueAtTime(isBass ? 105 : 215, now);
+    body.Q.value = 1.6;
+    body.gain.value = isBass ? 5 : 3.5;
+
+    // Dynamic string damping low-pass filter (bright pluck -> warm wood decay)
+    const damp = c.createBiquadFilter();
+    damp.type = "lowpass";
+    damp.frequency.setValueAtTime(Math.min(isBass ? 1800 : 4800, f0 * (isBass ? 6 : 11)), now);
+    damp.frequency.exponentialRampToValueAtTime(Math.max(160, f0 * (isBass ? 1.8 : 2.3)), now + d * 0.9);
+    damp.Q.value = 0.9;
+
+    const env = c.createGain();
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(0.34 * v, now + (isBass ? 0.008 : 0.004));
+    env.gain.exponentialRampToValueAtTime(0.16 * v, now + 0.09);
+    env.gain.exponentialRampToValueAtTime(0.0008, now + d);
+
+    damp.connect(body); body.connect(env); env.connect(comp);
+
+    // Multi-harmonic plucked string partials
+    const partials = isBass
+      ? [[1, "triangle", 1.0], [2, "sine", 0.55], [3, "sine", 0.22]]
+      : [[1, "sawtooth", 0.58], [2, "triangle", 0.36], [3, "sine", 0.18], [4, "sine", 0.08]];
+    partials.forEach(function(p){
+      const o = c.createOscillator();
+      const g = c.createGain();
+      o.type = p[1];
+      o.frequency.setValueAtTime(f0 * p[0] * (p[0] > 1 ? 1 + 0.0004 * p[0] : 1), now);
+      g.gain.setValueAtTime(p[2], now);
+      o.connect(g); g.connect(damp);
+      o.start(now); o.stop(now + d + 0.04);
+    });
+
+    // Short pick transient noise burst
+    const nLen = Math.floor(c.sampleRate * 0.014);
+    const nBuf = c.createBuffer(1, nLen, c.sampleRate);
+    const data = nBuf.getChannelData(0);
+    for(let i = 0; i < nLen; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.28));
+    const nSrc = c.createBufferSource(); nSrc.buffer = nBuf;
+    const nFilt = c.createBiquadFilter(); nFilt.type = "bandpass";
+    nFilt.frequency.setValueAtTime(isBass ? 650 : 2100, now); nFilt.Q.value = 1.4;
+    const nGain = c.createGain(); nGain.gain.setValueAtTime(0.16 * v, now);
+    nSrc.connect(nFilt); nFilt.connect(nGain); nGain.connect(env);
+    nSrc.start(now);
+  }
+
+  function playChord(midis, opts){
+    opts = opts || {};
+    const isBass = (typeof instrument !== "undefined" && instrument === "bass");
+    const list = (midis || []).slice().sort((a,b) => a - b);
+    let t = 0;
+    if(opts.arpeggiate){
+      list.forEach(function(m, i){ playNote(m - (isBass ? 12 : 0), 0.75, 0.8, isBass, i * 0.28); });
+      t = list.length * 0.28 + 0.22;
+    }
+    if(opts.strum !== false){
+      list.forEach(function(m, i){ playNote(m - (isBass ? 12 : 0), 1.35, 0.75, isBass, t + i * 0.032); });
+    }
+  }
+
+  function playCue(kind){
+    if(muted) return;
+    const c = ensure(); if(!c) return;
+    const now = c.currentTime;
+    const o = c.createOscillator(), g = c.createGain();
+    if(kind === "ok"){
+      o.type = "sine"; o.frequency.setValueAtTime(880, now); o.frequency.setValueAtTime(1174.66, now + 0.07);
+      g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.09, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, now + 0.22);
+      o.connect(g); g.connect(master); o.start(now); o.stop(now + 0.24);
+    } else {
+      o.type = "triangle"; o.frequency.setValueAtTime(190, now); o.frequency.exponentialRampToValueAtTime(125, now + 0.14);
+      g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.11, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, now + 0.16);
+      o.connect(g); g.connect(master); o.start(now); o.stop(now + 0.18);
+    }
+  }
+
+  function setMuted(m){
+    muted = !!m;
+    try { localStorage.setItem("fretlab.muted.v1", muted ? "1" : "0"); } catch(e){}
+    if(master && ctx) master.gain.setValueAtTime(muted ? 0 : 0.72, ctx.currentTime);
+    const b = $("soundBtn");
+    if(b) b.textContent = muted ? "🔇 Muted" : "🔊 Sound on";
+  }
+
+  // Unlock automatically on first user gesture
+  ["pointerdown", "keydown"].forEach(function(ev){
+    window.addEventListener(ev, function(){ ensure(); }, { once: true, passive: true });
+  });
+
+  return { ensure, playNote, playChord, playCue, isMuted: () => muted, setMuted };
+})();
+window.FretAudio = FretAudio;
+
+// Upgrade global playMidi to use our warm plucked physical model
+window.playMidi = function(midi, dur, vel){
+  const isBass = (typeof instrument !== "undefined" && instrument === "bass");
+  const m = isBass ? midi - 12 : midi;
+  FretAudio.playNote(m, dur == null ? 0.65 : dur, vel == null ? 0.85 : vel, isBass, 0);
+};
+try { playMidi = window.playMidi; } catch(e){}
+
+/* ---------- 2. Persistent Progress, Adaptive Weighting & Mastery Heatmap ---------- */
+const PROG_KEY = "fretlab.progress.v2";
+const FretProgress = (function(){
+  let data = { overall: { score: 0, tried: 0, streak: 0, best: 0 }, games: {}, frets: {}, notes: {}, adaptive: false, heatmap: false };
+  function load(){
+    try {
+      const raw = JSON.parse(localStorage.getItem(PROG_KEY) || "null");
+      if(raw && typeof raw === "object"){
+        data = Object.assign(data, raw);
+        data.overall = Object.assign({ score: 0, tried: 0, streak: 0, best: 0 }, raw.overall || {});
+        data.games = raw.games || {};
+        data.frets = raw.frets || {};
+        data.notes = raw.notes || {};
+      }
+    } catch(e){}
+    return data;
+  }
+  function save(){
+    try { localStorage.setItem(PROG_KEY, JSON.stringify(data)); } catch(e){}
+  }
+  function record(ok, q, gameId){
+    data.overall.tried++;
+    if(ok){ data.overall.score++; data.overall.streak++; if(data.overall.streak > data.overall.best) data.overall.best = data.overall.streak; }
+    else { data.overall.streak = 0; }
+    if(gameId){
+      const g = data.games[gameId] || { score: 0, tried: 0, bestStreak: 0, curStreak: 0 };
+      g.tried++;
+      if(ok){ g.score++; g.curStreak = (g.curStreak || 0) + 1; if(g.curStreak > g.bestStreak) g.bestStreak = g.curStreak; }
+      else g.curStreak = 0;
+      data.games[gameId] = g;
+    }
+    const fretList = [];
+    if(q && Array.isArray(q.locs) && q.locs.length) q.locs.forEach(l => fretList.push([l[0], l[1]]));
+    else if(q && q.s != null && q.f != null) fretList.push([q.s, q.f]);
+    fretList.forEach(function(pt){
+      const fk = pt[0] + "-" + pt[1];
+      const fr = data.frets[fk] || { ok: 0, total: 0 };
+      fr.total++; if(ok) fr.ok++;
+      data.frets[fk] = fr;
+    });
+    if(q && q.midi != null){
+      const pc = ((q.midi % 12) + 12) % 12;
+      const nt = data.notes[pc] || { ok: 0, total: 0 };
+      nt.total++; if(ok) nt.ok++;
+      data.notes[pc] = nt;
+    }
+    save();
+    applyHeatmap();
+  }
+  function applyHeatmap(){
+    const host = $("neckHost");
+    if(!host) return;
+    host.classList.toggle("heatmap-on", !!data.heatmap);
+    if(!data.heatmap) return;
+    host.querySelectorAll(".fret-cell").forEach(function(cell){
+      cell.classList.remove("hm-weak", "hm-mid", "hm-strong");
+      const fk = cell.dataset.s + "-" + cell.dataset.f;
+      const fr = data.frets[fk];
+      if(!fr || !fr.total) return;
+      const acc = fr.ok / fr.total;
+      if(acc < 0.6) cell.classList.add("hm-weak");
+      else if(acc < 0.85 || fr.total < 2) cell.classList.add("hm-mid");
+      else cell.classList.add("hm-strong");
+    });
+  }
+  function pickWeighted(items, keyFn){
+    if(!items || !items.length) return null;
+    if(!data.adaptive) return items[Math.floor(Math.random() * items.length)];
+    let totalW = 0;
+    const weights = items.map(function(it){
+      const k = keyFn(it);
+      const fr = data.frets[k];
+      let w = 1.4; // unpractised
+      if(fr && fr.total > 0){
+        const acc = fr.ok / fr.total;
+        if(acc < 0.65) w = 5.0;       // strongly prioritise weak frets
+        else if(acc < 0.85) w = 2.6;  // review learning frets
+        else w = 0.65;                // light maintenance for mastered frets
+      }
+      totalW += w;
+      return w;
+    });
+    let r = Math.random() * totalW;
+    for(let i = 0; i < items.length; i++){
+      r -= weights[i];
+      if(r <= 0) return items[i];
+    }
+    return items[items.length - 1];
+  }
+  function reset(){
+    data = { overall: { score: 0, tried: 0, streak: 0, best: 0 }, games: {}, frets: {}, notes: {}, adaptive: data.adaptive, heatmap: data.heatmap };
+    save();
+    try { score = 0; tried = 0; streak = 0; best = 0; updateStats(); } catch(e){}
+    applyHeatmap();
+  }
+  load();
+  return { get: () => data, save, record, applyHeatmap, pickWeighted, reset };
+})();
+window.FretProgress = FretProgress;
+
+// Hydrate initial stats from saved progress
+(function hydrateStats(){
+  const d = FretProgress.get();
+  try {
+    score = d.overall.score || 0;
+    tried = d.overall.tried || 0;
+    streak = d.overall.streak || 0;
+    best = d.overall.best || 0;
+    if(typeof updateStats === "function") updateStats();
+  } catch(e){}
+})();
+
+// Wrap buildNeck so Mastery Heatmap always paints cleanly after any neck redraw
+const _origBuildNeck = window.buildNeck;
+if(typeof _origBuildNeck === "function"){
+  window.buildNeck = function(opts){
+    const r = _origBuildNeck.apply(this, arguments);
+    FretProgress.applyHeatmap();
+    return r;
+  };
+  try { buildNeck = window.buildNeck; } catch(e){}
+}
+
+// Reveal correct fret helper on any wrong answer
+function revealCorrectFret(q){
+  if(!q) return;
+  const targets = [];
+  if(Array.isArray(q.locs)) {
+    q.locs.forEach(l => targets.push([l[0], l[1]]));
+  } else if(q.expectMidi && q.stringLock == null && q.midi != null) {
+    const o = opens();
+    for(let s = 0; s < o.length; s++){
+      const f = q.midi - o[s];
+      if(f >= 0 && f <= 15) targets.push([s, f]);
+    }
+  } else if(q.s != null && q.f != null) {
+    targets.push([q.s, q.f]);
+  }
+  targets.forEach(function(t){
+    const el = document.querySelector('#neckHost .fret-cell[data-s="' + t[0] + '"][data-f="' + t[1] + '"]');
+    if(el){
+      el.classList.remove("reveal-correct");
+      void el.offsetWidth;
+      el.classList.add("reveal-correct");
+      setTimeout(() => el.classList.remove("reveal-correct"), 1400);
+    }
+  });
+}
+
+// Friendly note+octave formatting
+function fmtMidi(m){
+  const nm = (typeof keySpell === "function") ? keySpell(((m % 12) + 12) % 12) : NOTE_SHARP[((m % 12) + 12) % 12];
+  return nm + (Math.floor(m / 12) - 1);
+}
+
+// Wrap markAnswer to persist progress + play subtle cue + reveal target on miss
+const _origMarkAnswer = window.markAnswer;
+window.markAnswer = function(ok, customMsg){
+  const q = window.currentQ;
+  const gId = ($("gameSelect") && $("gameSelect").value) || (typeof game !== "undefined" ? game : "");
+  FretProgress.record(ok, q, gId);
+  const d = FretProgress.get().overall;
+  try { score = d.score; tried = d.tried; streak = d.streak; best = d.best; } catch(e){}
+  if(typeof updateStats === "function") updateStats();
+  try { if(ok && q) q.__scored = true; } catch(e){}
+  if(ok){
+    FretAudio.playCue("ok");
+    if(typeof setStatus === "function") setStatus(customMsg || "Spot on! Keep that groove going.", "ok");
+    if(typeof setBanner === "function") setBanner("", "");
+  } else {
+    FretAudio.playCue("bad");
+    revealCorrectFret(q);
+    if(typeof setStatus === "function") setStatus(customMsg || "Close — look at the highlighted fret in green and try the next one.", "bad");
+    if(typeof setBanner === "function") setBanner("", "");
+  }
+};
+try { markAnswer = window.markAnswer; } catch(e){}
+
+// Sustained wrong mic pitch reporter (called from script11 listenLoop)
+window._fretReportWrongMic = function(heardMidi, q){
+  const targetMidi = q.midi - ((typeof instrument !== "undefined" && instrument === "bass") ? 12 : 0);
+  const diff = targetMidi - heardMidi;
+  const dirHint = diff > 0 ? (" — try " + Math.abs(diff) + " fret" + (Math.abs(diff)===1?"":"s") + " higher")
+                : diff < 0 ? (" — try " + Math.abs(diff) + " fret" + (Math.abs(diff)===1?"":"s") + " lower") : "";
+  const msg = "Heard " + fmtMidi(heardMidi) + " — looking for " + fmtMidi(targetMidi) + dirHint;
+  window.markAnswer(false, msg);
+};
+
+/* ---------- 3. Enharmonic Helper Tip for Double-Accidental Exotic Scales ---------- */
+function updateEnharmonicTip(){
+  const el = $("enharmonicTip");
+  if(!el) return;
+  try {
+    const sp = (typeof scaleSpelling === "function") ? scaleSpelling() : null;
+    if(!sp){ el.style.display = "none"; return; }
+    const dbls = sp.filter(n => /##|bb/.test(n));
+    if(!dbls.length){ el.style.display = "none"; return; }
+    const mapNote = function(n){
+      const pc = (typeof noteNamePc === "function") ? noteNamePc(n) : null;
+      const simple = pc != null ? NOTE_SHARP[pc] : "";
+      return n.replace(/##/g, "♯♯").replace(/bb/g, "♭♭") + " sounds like " + simple;
+    };
+    el.textContent = "Enharmonic tip: " + dbls.map(mapNote).join(" · ") + " (spelled this way so every scale degree keeps its own letter).";
+    el.style.display = "block";
+  } catch(e){ el.style.display = "none"; }
+}
+
+/* ---------- 4. Category Tabs & Clean Game Navigation ---------- */
+const CATS = {
+  fretboard: [
+    ["landmarks", "Landmarks"],
+    ["first-four", "First 4 frets"],
+    ["one-string", "One-string"],
+    ["multi", "Multi-location"],
+    ["octave-jump", "Octave shapes"],
+    ["flash", "Flash"]
+  ],
+  reading: [
+    ["staff-neck", "Staff → neck"],
+    ["semitone", "Semitone traps"],
+    ["rhythm", "Rhythm keep"]
+  ],
+  scales: [
+    ["intervals", "Intervals"],
+    ["interval-hunt", "Interval hunt"],
+    ["triads", "Triad shapes"],
+    ["arpeggios", "Arpeggio tones"],
+    ["caged", "CAGED"],
+    ["scale-tones", "Scale tones"],
+    ["scale-next", "Next in scale"],
+    ["scale-degrees", "Scale degree"],
+    ["study-threes", "Seq in 3s"],
+    ["study-pyramid", "Pyramid"],
+    ["study-thirds", "Broken 3rds"],
+    ["circle5", "Circle of 5ths"]
+  ],
+  ear: [
+    ["ear-note", "Note by ear"],
+    ["ear-interval", "Interval by ear"],
+    ["ear-triad", "Triad by ear"]
+  ]
+};
+
+function catForGame(g){
+  for(const c in CATS){
+    if(CATS[c].some(pair => pair[0] === g)) return c;
+  }
+  return "reading";
+}
+
+let _origGameOnChange = null;
+function syncNativeGame(g){
+  const gs = $("gameSelect");
+  if(!gs) return;
+  if(gs.value !== g) gs.value = g;
+  if(typeof _origGameOnChange === "function"){
+    try { _origGameOnChange.call(gs, { target: gs }); } catch(e){}
+  }
+}
+function renderCatUI(activeGame){
+  const cat = catForGame(activeGame);
+  document.querySelectorAll("#catTabs .cat-tab").forEach(b => b.classList.toggle("on", b.dataset.cat === cat));
+  const host = $("catGamePills");
+  if(!host) return;
+  host.innerHTML = CATS[cat].map(function(pair){
+    return '<button type="button" class="method-pill' + (pair[0] === activeGame ? ' on' : '') + '" data-g="' + pair[0] + '">' + pair[1] + '</button>';
+  }).join("");
+  host.querySelectorAll("button").forEach(function(b){
+    b.onclick = function(){
+      const g = b.dataset.g;
+      const sel = $("gameSelect");
+      if(sel) sel.value = g;
+      try { game = g; } catch(e){}
+      renderCatUI(g);
+      updateCrossLabLinks();
+      nextQuestion();
+    };
+  });
+}
+
+/* ---------- 5. New Studies: Octave Shapes, Interval Hunt, Triads, Arpeggios, CAGED & 3 Ear Games ---------- */
+let lockedStringIdx = null; // 0-based index into opens() when ?string= is set or user picks a string
+
+function clearExtras(){
+  const bh = $("btnHint"); if(bh){ bh.style.display = "none"; bh.onclick = null; }
+  const ec = $("earControls"); if(ec){ ec.style.display = "none"; ec.innerHTML = ""; }
+  const sl = $("stringLockRow"); if(sl){ sl.style.display = "none"; sl.innerHTML = ""; }
+}
+
+function pickFromFretPool(pool){
+  return FretProgress.pickWeighted(pool, item => item.s + "-" + item.f);
+}
+
+// 5a. Octave Shapes (octave-jump)
+function startOctaveJump(){
+  clearExtras();
+  try { game = "octave-jump"; } catch(e){}
+  const names = strNames(), om = opens(), nf = nFrets();
+  const isBass = (typeof instrument !== "undefined" && instrument === "bass");
+  const pool = [];
+  // Root on strings that have a string 2 higher (e.g. guitar E, A, D, G -> s = 5, 4, 3, 2)
+  for(let rs = om.length - 1; rs >= 2; rs--){
+    for(let rf = 0; rf <= 9; rf++){
+      const targetMidi = om[rs] + rf + 12;
+      const ts = rs - 2;
+      const tf = targetMidi - om[ts];
+      if(tf >= 0 && tf <= nf) pool.push({ rs, rf, s: ts, f: tf, midi: targetMidi, rootMidi: om[rs] + rf });
+    }
+  }
+  const q = pickFromFretPool(pool);
+  if(!q) return startLandmarks();
+  const rName = keySpell(pcOf(q.rootMidi));
+  const shiftFrets = q.f - q.rf;
+  const why = "Octave shapes let you jump instantly across the neck without counting frets.";
+  setGameBrief("Octave shapes",
+    (phase === "test"
+      ? "Find the octave two strings higher from the lit root (R) — no hints. "
+      : "From R on " + names[q.rs] + ", go 2 strings higher and " + shiftFrets + " frets up" + (shiftFrets === 3 ? " (extra fret across G–B)" : "") + ". ") + why);
+  window.currentQ = { type: "octave-jump", s: q.s, f: q.f, midi: q.midi, rootS: q.rs, rootF: q.rf, rootMidi: q.rootMidi, expectMidi: true };
+  $("promptQ").textContent = "Root " + rName + " (" + names[q.rs] + (q.rf===0?" open":" fret "+q.rf) + ") → find the octave";
+  $("promptHint").textContent = phase === "test" ? "Exact octave · 2 strings up" : ("+" + shiftFrets + " frets, 2 strings up");
+  applyTestSurfaces("neck");
+  clearPromptSurfaces();
+  $("ansRow").innerHTML = "";
+  if(phase === "test"){
+    buildNeck({ lit: [[q.rs, q.rf, "R"]], litClass: "lit" });
+    setStatus("Tap or play the octave above R", "ask");
+  } else {
+    buildNeck({ lit: [[q.rs, q.rf, "R"]], litClass: "lit", targets: [[q.s, q.f, "8"]] });
+    setStatus("Tap the lit octave (8) — then try Test me!", "ask");
+  }
+  FretAudio.playNote(q.rootMidi - (isBass?12:0), 0.55, 0.8, isBass, 0);
+}
+
+// 5b. Interval Hunt (first-class mode of Intervals with D string + full interval set)
+function startIntervalHunt(){
+  clearExtras();
+  try { game = "interval-hunt"; } catch(e){}
+  const FULL_IV = [
+    {n:"m2",s:1,w:"minor 2nd",d:"♭2"},{n:"M2",s:2,w:"major 2nd",d:"2"},{n:"m3",s:3,w:"minor 3rd",d:"♭3"},
+    {n:"M3",s:4,w:"major 3rd",d:"3"},{n:"P4",s:5,w:"perfect 4th",d:"4"},{n:"b5",s:6,w:"tritone (♭5)",d:"♭5"},
+    {n:"P5",s:7,w:"perfect 5th",d:"5"},{n:"m6",s:8,w:"minor 6th",d:"♭6"},{n:"M6",s:9,w:"major 6th",d:"6"},
+    {n:"m7",s:10,w:"minor 7th",d:"♭7"},{n:"M7",s:11,w:"major 7th",d:"7"},{n:"P8",s:12,w:"octave",d:"8"}
+  ];
+  const names = strNames(), om = opens(), nf = nFrets();
+  const roots = [names.length - 1, names.length - 2, Math.max(0, names.length - 3)];
+  const pool = [];
+  roots.forEach(rs => {
+    for(let rf = 1; rf <= 7; rf++){
+      FULL_IV.forEach(iv => {
+        const want = om[rs] + rf + iv.s;
+        let best = null;
+        for(let s = rs; s >= 0; s--){
+          const f = want - om[s];
+          if(f < 0 || f > nf) continue;
+          const cost = Math.abs(f - rf) + (rs - s) * 0.12;
+          if(!best || cost < best.cost) best = { s, f, cost };
+        }
+        if(best) pool.push({ rs, rf, iv, s: best.s, f: best.f, midi: want, rootMidi: om[rs] + rf });
+      });
+    }
+  });
+  const q = pickFromFretPool(pool);
+  if(!q) return startIntervals();
+  const rName = keySpell(pcOf(q.rootMidi));
+  setGameBrief("Interval hunt",
+    (phase === "test" ? "Locate the named interval above the root (R) anywhere nearby on the neck. " : "Practice lights the interval shape from R so your fingers memorise the distance. ") + "Seeing intervals turns scales into melodies.");
+  window.currentQ = { type: "interval-hunt", s: q.s, f: q.f, midi: q.midi, rootS: q.rs, rootF: q.rf, rootMidi: q.rootMidi, iv: q.iv.n, expectMidi: true };
+  $("promptQ").textContent = "Root " + rName + " (" + names[q.rs] + " fret " + q.rf + ") → " + q.iv.w;
+  $("promptHint").textContent = phase === "test" ? "Tap or play the target interval" : (q.iv.n + " (" + q.iv.d + ") · shape lit");
+  applyTestSurfaces("neck"); clearPromptSurfaces(); $("ansRow").innerHTML = "";
+  if(phase === "test"){
+    buildNeck({ lit: [[q.rs, q.rf, "R"]], litClass: "lit" });
+    setStatus("Tap or play the " + q.iv.w, "ask");
+  } else {
+    buildNeck({ lit: [[q.rs, q.rf, "R"]], litClass: "lit", targets: [[q.s, q.f, q.iv.d]] });
+    setStatus("Tap the lit " + q.iv.w, "ask");
+  }
+}
+
+// 5c. Triad Shapes (triads)
+const TRIAD_DEFS = [
+  { name: "Major", iv: [0, 4, 7], degs: ["R", "3", "5"] },
+  { name: "Minor", iv: [0, 3, 7], degs: ["R", "♭3", "5"] },
+  { name: "Diminished", iv: [0, 3, 6], degs: ["R", "♭3", "♭5"] },
+  { name: "Augmented", iv: [0, 4, 8], degs: ["R", "3", "♯5"] }
+];
+function buildTriadVoicings(rpc){
+  const om = opens(), nf = nFrets();
+  const out = [];
+  const invNames = ["Root position", "1st inversion", "2nd inversion"];
+  for(let top = 0; top <= om.length - 3; top++){
+    const strs = [top + 2, top + 1, top]; // low -> high
+    TRIAD_DEFS.forEach(td => {
+      for(let inv = 0; inv < 3; inv++){
+        const order = [inv, (inv + 1) % 3, (inv + 2) % 3];
+        // Pick lowest playable fret for lowest string
+        for(let f0 = 0; f0 <= 10; f0++){
+          if(pcOf(om[strs[0]] + f0) !== (rpc + td.iv[order[0]]) % 12) continue;
+          const m0 = om[strs[0]] + f0;
+          // Next two strings: nearest fret within 4 frets
+          const picks = [[strs[0], f0, m0, td.degs[order[0]]]];
+          let ok = true;
+          for(let k = 1; k < 3; k++){
+            const wantPc = (rpc + td.iv[order[k]]) % 12;
+            let bestF = null;
+            for(let f = Math.max(0, f0 - 3); f <= Math.min(nf, f0 + 4); f++){
+              if(pcOf(om[strs[k]] + f) === wantPc && om[strs[k]] + f > picks[k-1][2]){
+                if(bestF == null || Math.abs(f - f0) < Math.abs(bestF - f0)) bestF = f;
+              }
+            }
+            if(bestF == null){ ok = false; break; }
+            picks.push([strs[k], bestF, om[strs[k]] + bestF, td.degs[order[k]]]);
+          }
+          if(ok){
+            const fs = picks.map(p => p[1]);
+            if(Math.max(...fs) - Math.min(...fs) <= 4){
+              out.push({ def: td, inv: invNames[inv], strs, picks });
+              break;
+            }
+          }
+        }
+      }
+    });
+  }
+  return out;
+}
+function startTriads(){
+  clearExtras();
+  try { game = "triads"; } catch(e){}
+  const rpc = rootPc();
+  const voicings = buildTriadVoicings(rpc);
+  if(!voicings.length) return startScaleTones();
+  const v = voicings[Math.floor(Math.random() * voicings.length)];
+  const names = strNames();
+  const strLabel = "strings " + (v.strs[2]+1) + "–" + (v.strs[1]+1) + "–" + (v.strs[0]+1) + " (" + v.strs.map(i => names[i]).reverse().join("-") + ")";
+  setGameBrief("Triad shapes",
+    (phase === "test"
+      ? "Tap all 3 chord tones of this triad on " + strLabel + ", then press Check. "
+      : "Practice lights R, 3 and 5 on " + strLabel + ". Tap all 3 tones and press Check. ") + "Triads unlock soloing and chord voicing anywhere on the neck.");
+  const locs = v.picks.map(p => [p[0], p[1], p[2]]);
+  window.currentQ = { type: "multi", subtype: "triads", pc: null, name: rootName + " " + v.def.name, locs, need: 3, blank: true, triad: v, s: locs[0][0], f: locs[0][1], midi: locs[0][2] };
+  try { multiPicks = new Set(); } catch(e){}
+  $("promptQ").textContent = rootName + " " + v.def.name + " triad · " + v.inv;
+  $("promptHint").textContent = strLabel + " · tap all 3 notes, then Check";
+  applyTestSurfaces("neck"); clearPromptSurfaces();
+  if(phase === "test"){
+    const rootPick = v.picks.find(p => p[3] === "R") || v.picks[0];
+    buildNeck({ lit: [[rootPick[0], rootPick[1], "R"]], litClass: "lit" });
+  } else {
+    buildNeck({ noBox: true, targets: v.picks.map(p => [p[0], p[1], p[3]]) });
+  }
+  $("ansRow").innerHTML = '<button type="button" class="action" id="multiDone">Check (0/3)</button>';
+  $("multiDone").onclick = () => checkMulti();
+  const ec = $("earControls");
+  if(ec){
+    ec.style.display = "flex";
+    ec.innerHTML = '<button type="button" class="ear-btn" id="triadHearBtn">🎸 Hear Triad</button>';
+    $("triadHearBtn").onclick = () => FretAudio.playChord(locs.map(l => l[2]), { arpeggiate: true, strum: true });
+  }
+  FretAudio.playChord(locs.map(l => l[2]), { arpeggiate: false, strum: true });
+  setStatus("Tap all 3 triad frets, then Check", "ask");
+}
+
+// 5d. Arpeggio Tones (arpeggios)
+const ARP_DEFS = [
+  { name: "Major 7", iv: [0, 4, 7, 11], degs: ["1", "3", "5", "7"] },
+  { name: "Minor 7", iv: [0, 3, 7, 10], degs: ["1", "♭3", "5", "♭7"] },
+  { name: "Dominant 7", iv: [0, 4, 7, 10], degs: ["1", "3", "5", "♭7"] },
+  { name: "Minor 7♭5", iv: [0, 3, 6, 10], degs: ["1", "♭3", "♭5", "♭7"] },
+  { name: "Major Triad", iv: [0, 4, 7], degs: ["1", "3", "5"] },
+  { name: "Minor Triad", iv: [0, 3, 7], degs: ["1", "♭3", "5"] }
+];
+function startArpeggios(){
+  clearExtras();
+  try { game = "arpeggios"; } catch(e){}
+  const rpc = rootPc(), om = opens(), nf = nFrets();
+  const def = ARP_DEFS[Math.floor(Math.random() * ARP_DEFS.length)];
+  // Build 1-octave + 2-string box starting from low E or A root
+  const lowS = om.length - 1;
+  let rootF = 1;
+  for(let f = 0; f <= 10; f++){ if(pcOf(om[lowS] + f) === rpc){ rootF = f; break; } }
+  const minF = Math.max(0, rootF - 1), maxF = Math.min(nf, rootF + 4);
+  const pcs = def.iv.map(x => (rpc + x) % 12);
+  const locs = [];
+  for(let s = lowS; s >= 0; s--){
+    for(let f = minF; f <= maxF; f++){
+      const m = om[s] + f, idx = pcs.indexOf(pcOf(m));
+      if(idx >= 0) locs.push([s, f, m, def.degs[idx]]);
+    }
+  }
+  if(locs.length < 4) return startTriads();
+  setGameBrief("Arpeggio tones",
+    (phase === "test"
+      ? "Tap every chord tone of this " + def.name + " arpeggio in frets " + minF + "–" + maxF + ", then Check. "
+      : "Practice highlights " + def.degs.join(" · ") + " across frets " + minF + "–" + maxF + ". Tap them all and press Check. ") + "Arpeggios help your solos land on strong chord tones.");
+  window.currentQ = { type: "multi", subtype: "arpeggios", pc: null, name: rootName + " " + def.name + " arpeggio", locs: locs.map(l => [l[0], l[1], l[2]]), need: locs.length, blank: true, s: locs[0][0], f: locs[0][1], midi: locs[0][2] };
+  try { multiPicks = new Set(); } catch(e){}
+  $("promptQ").textContent = rootName + " " + def.name + " arpeggio (frets " + minF + "–" + maxF + ")";
+  $("promptHint").textContent = locs.length + " chord tones (" + def.degs.join(" ") + ") · tap each, then Check";
+  applyTestSurfaces("neck"); clearPromptSurfaces();
+  if(phase === "test"){
+    buildNeck({ lit: [[lowS, rootF, "R"]], litClass: "lit" });
+  } else {
+    buildNeck({ targets: locs.map(l => [l[0], l[1], l[3]]) });
+  }
+  $("ansRow").innerHTML = '<button type="button" class="action" id="multiDone">Check (0/' + locs.length + ')</button>';
+  $("multiDone").onclick = () => checkMulti();
+  const ec = $("earControls");
+  if(ec){
+    ec.style.display = "flex";
+    ec.innerHTML = '<button type="button" class="ear-btn" id="arpHearBtn">🔊 Hear Arpeggio</button>';
+    const uniqM = [...new Set(locs.map(l => l[2]))].sort((a,b)=>a-b).slice(0, 6);
+    $("arpHearBtn").onclick = () => FretAudio.playChord(uniqM, { arpeggiate: true, strum: false });
+  }
+  setStatus("Tap all " + locs.length + " arpeggio tones, then Check", "ask");
+}
+
+// 5e. CAGED Positions (caged)
+const CAGED_SHAPES = [
+  { letter: "C", basePc: 0, offsets: [[4,3,"R"],[3,2,"3"],[2,0,"5"],[1,1,"R"],[0,0,"3"]] },
+  { letter: "A", basePc: 9, offsets: [[4,0,"R"],[3,2,"5"],[2,2,"R"],[1,2,"3"],[0,0,"5"]] },
+  { letter: "G", basePc: 7, offsets: [[5,3,"R"],[4,2,"3"],[3,0,"5"],[2,0,"R"],[1,0,"3"],[0,3,"R"]] },
+  { letter: "E", basePc: 4, offsets: [[5,0,"R"],[4,2,"5"],[3,2,"R"],[2,1,"3"],[1,0,"5"],[0,0,"R"]] },
+  { letter: "D", basePc: 2, offsets: [[3,0,"R"],[2,2,"5"],[1,3,"R"],[0,2,"3"]] }
+];
+function startCaged(){
+  clearExtras();
+  try { game = "caged"; } catch(e){}
+  const om = opens(), nf = nFrets(), rpc = rootPc();
+  if(om.length < 6) return startTriads(); // guitar 6+ strings
+  const sh = CAGED_SHAPES[Math.floor(Math.random() * CAGED_SHAPES.length)];
+  let shift = ((rpc - sh.basePc) % 12 + 12) % 12;
+  const maxOff = Math.max(...sh.offsets.map(o => o[1]));
+  if(shift + maxOff > nf && shift >= 12) shift -= 12;
+  if(shift + maxOff > nf) shift = Math.max(0, shift - 12);
+  const picks = sh.offsets.map(o => [o[0], o[1] + shift, om[o[0]] + o[1] + shift, o[2]]).filter(p => p[1] >= 0 && p[1] <= nf);
+  if(picks.length < 3) return startTriads();
+  const loF = Math.min(...picks.map(p => p[1])), hiF = Math.max(...picks.map(p => p[1]));
+  setGameBrief("CAGED positions",
+    (phase === "test"
+      ? "Map the " + sh.letter + "-shape chord tones for " + rootName + " Major around frets " + loF + "–" + hiF + ", then Check. "
+      : "Practice shows the " + sh.letter + "-shape for " + rootName + " Major (frets " + loF + "–" + hiF + "). Tap every chord tone, then Check. ") + "CAGED links all five chord and scale zones up the neck.");
+  const locs = picks.map(p => [p[0], p[1], p[2]]);
+  window.currentQ = { type: "multi", subtype: "caged", pc: null, name: rootName + " (" + sh.letter + " shape)", locs, need: locs.length, blank: true, s: locs[0][0], f: locs[0][1], midi: locs[0][2] };
+  try { multiPicks = new Set(); } catch(e){}
+  $("promptQ").textContent = rootName + " Major · " + sh.letter + " shape (frets " + loF + "–" + hiF + ")";
+  $("promptHint").textContent = locs.length + " chord tones · tap each, then Check";
+  applyTestSurfaces("neck"); clearPromptSurfaces();
+  const rootsOnly = picks.filter(p => p[3] === "R").map(p => [p[0], p[1], "R"]);
+  if(phase === "test"){
+    buildNeck({ lit: rootsOnly, litClass: "lit" });
+  } else {
+    buildNeck({ targets: picks.map(p => [p[0], p[1], p[3]]) });
+  }
+  $("ansRow").innerHTML = '<button type="button" class="action" id="multiDone">Check (0/' + locs.length + ')</button>';
+  $("multiDone").onclick = () => checkMulti();
+  const ec = $("earControls");
+  if(ec){
+    ec.style.display = "flex";
+    ec.innerHTML = '<button type="button" class="ear-btn" id="cagedHearBtn">🎸 Strum ' + sh.letter + ' Shape</button>';
+    $("cagedHearBtn").onclick = () => FretAudio.playChord(locs.map(l => l[2]), { arpeggiate: false, strum: true });
+  }
+  FretAudio.playChord(locs.map(l => l[2]), { arpeggiate: false, strum: true });
+  setStatus("Tap all " + locs.length + " " + sh.letter + "-shape notes, then Check", "ask");
+}
+
+// 5f. Ear Training 1: Note by Ear (ear-note)
+function startEarNote(){
+  clearExtras();
+  try { game = "ear-note"; } catch(e){}
+  const om = opens(), nf = Math.min(12, nFrets()), isBass = (typeof instrument !== "undefined" && instrument === "bass");
+  const pcs = new Set(scalePcs());
+  const pool = [];
+  for(let s = 0; s < om.length; s++){
+    for(let f = 0; f <= nf; f++){
+      const m = om[s] + f;
+      if(pcs.has(pcOf(m))) pool.push({ s, f, midi: m });
+    }
+  }
+  const q = pickFromFretPool(pool);
+  if(!q) return startLandmarks();
+  // Reference root near middle of neck
+  const rpc = rootPc();
+  let refMidi = om[om.length - 1];
+  for(let f = 0; f <= 12; f++){ if(pcOf(om[om.length - 1] + f) === rpc){ refMidi = om[om.length - 1] + f; break; } }
+  const names = strNames();
+  setGameBrief("Note by ear",
+    (phase === "test"
+      ? "Listen carefully — no visual hints. Find the exact pitch on the neck or play it on your guitar. "
+      : "Listen to the plucked note, use Hear Root if you want a reference, then find the pitch on the neck. ") + "Connecting your ear directly to the fretboard is the fastest path to playing songs by ear.");
+  window.currentQ = { type: "ear-note", s: q.s, f: q.f, midi: q.midi, refMidi, expectMidi: true };
+  $("promptQ").textContent = "Listen & find this note on the neck";
+  $("promptHint").textContent = rootName + " " + mode + (phase === "practice" ? " · try string " + names[q.s] + " or any matching octave" : " · exact pitch");
+  applyTestSurfaces("neck"); clearPromptSurfaces(); $("ansRow").innerHTML = "";
+  buildNeck({ noBox: true });
+  const ec = $("earControls");
+  if(ec){
+    ec.style.display = "flex";
+    ec.innerHTML = '<button type="button" class="ear-btn" id="earReplayBtn">🔊 Replay Note</button>'
+                 + '<button type="button" class="ear-btn" id="earRootBtn">🎯 Hear Root (' + rootName + ')</button>';
+    $("earReplayBtn").onclick = () => FretAudio.playNote(q.midi - (isBass?12:0), 0.9, 0.9, isBass, 0);
+    $("earRootBtn").onclick = () => FretAudio.playNote(refMidi - (isBass?12:0), 0.85, 0.85, isBass, 0);
+  }
+  FretAudio.playNote(q.midi - (isBass?12:0), 0.95, 0.9, isBass, 0.08);
+  setStatus("Listen, then tap the matching fret (or play it)", "ask");
+}
+
+// 5g. Ear Training 2: Interval by Ear (ear-interval)
+function startEarInterval(){
+  clearExtras();
+  try { game = "ear-interval"; } catch(e){}
+  const IV_EAR = [
+    {n:"M2",s:2,w:"Major 2nd"},{n:"m3",s:3,w:"Minor 3rd"},{n:"M3",s:4,w:"Major 3rd"},
+    {n:"P4",s:5,w:"Perfect 4th"},{n:"P5",s:7,w:"Perfect 5th"},{n:"M6",s:9,w:"Major 6th"},
+    {n:"m7",s:10,w:"Minor 7th"},{n:"P8",s:12,w:"Octave"}
+  ];
+  const om = opens(), nf = nFrets(), isBass = (typeof instrument !== "undefined" && instrument === "bass");
+  const pool = [];
+  for(let rs = om.length - 1; rs >= Math.max(0, om.length - 2); rs--){
+    for(let rf = 1; rf <= 7; rf++){
+      IV_EAR.forEach(iv => {
+        const want = om[rs] + rf + iv.s;
+        let best = null;
+        for(let s = rs; s >= 0; s--){
+          const f = want - om[s];
+          if(f < 0 || f > nf) continue;
+          const cost = Math.abs(f - rf) + (rs - s) * 0.1;
+          if(!best || cost < best.cost) best = { s, f, cost };
+        }
+        if(best) pool.push({ rs, rf, iv, s: best.s, f: best.f, midi: want, rootMidi: om[rs] + rf });
+      });
+    }
+  }
+  const q = pickFromFretPool(pool);
+  if(!q) return startEarNote();
+  const rName = keySpell(pcOf(q.rootMidi));
+  setGameBrief("Interval by ear",
+    "The root (R) is lit on the neck. Listen to the two notes, then tap the target note on the neck (or pick its interval name). Hearing intervals unlocks riffs and melodies.");
+  window.currentQ = { type: "ear-interval", s: q.s, f: q.f, midi: q.midi, rootS: q.rs, rootF: q.rf, rootMidi: q.rootMidi, iv: q.iv.n, ansName: q.iv.w, expectMidi: true };
+  $("promptQ").textContent = "Root " + rName + " (R) → listen & find the target note";
+  $("promptHint").textContent = "Tap the target fret on the neck, OR tap the interval name below";
+  applyTestSurfaces("neck"); clearPromptSurfaces();
+  buildNeck({ noBox: true, lit: [[q.rs, q.rf, "R"]], litClass: "lit" });
+  fillAnswerButtons(IV_EAR.map(x => x.w), q.iv.w);
+  const playMelodic = () => {
+    FretAudio.playNote(q.rootMidi - (isBass?12:0), 0.55, 0.85, isBass, 0);
+    FretAudio.playNote(q.midi - (isBass?12:0), 0.85, 0.9, isBass, 0.52);
+  };
+  const playHarmonic = () => {
+    FretAudio.playNote(q.rootMidi - (isBass?12:0), 1.0, 0.8, isBass, 0);
+    FretAudio.playNote(q.midi - (isBass?12:0), 1.0, 0.85, isBass, 0.02);
+  };
+  const ec = $("earControls");
+  if(ec){
+    ec.style.display = "flex";
+    ec.innerHTML = '<button type="button" class="ear-btn" id="earMelBtn">🔊 Replay Melodic</button>'
+                 + '<button type="button" class="ear-btn" id="earHarmBtn">🎸 Hear Together</button>';
+    $("earMelBtn").onclick = playMelodic;
+    $("earHarmBtn").onclick = playHarmonic;
+  }
+  setTimeout(playMelodic, 80);
+  setStatus("Listen, then tap the target fret or name the interval", "ask");
+}
+
+// 5h. Ear Training 3: Triad by Ear (ear-triad)
+function startEarTriad(){
+  clearExtras();
+  try { game = "ear-triad"; } catch(e){}
+  const rpc = rootPc();
+  const voicings = buildTriadVoicings(rpc);
+  if(!voicings.length) return startEarInterval();
+  const v = voicings[Math.floor(Math.random() * voicings.length)];
+  const midis = v.picks.map(p => p[2]);
+  setGameBrief("Triad by ear",
+    "Listen to the arpeggio and strum, then choose whether you heard a Major, Minor, Diminished or Augmented triad. After you answer, the chord lights up on the neck.");
+  window.currentQ = { type: "ear-triad", ansName: v.def.name, locs: v.picks.map(p => [p[0], p[1], p[2]]), picks: v.picks, s: v.picks[0][0], f: v.picks[0][1], midi: v.picks[0][2] };
+  $("promptQ").textContent = "Listen: which triad quality is this?";
+  $("promptHint").textContent = "Root: " + rootName + " · listen to the mood (bright, sad, tense or dreamy)";
+  applyTestSurfaces("neck"); clearPromptSurfaces();
+  buildNeck({ noBox: true });
+  // Custom answer buttons that reveal the chord shape on the neck!
+  const row = $("ansRow");
+  row.innerHTML = TRIAD_DEFS.map(td => '<button type="button" class="ans-btn" data-a="' + td.name + '">' + td.name + '</button>').join("");
+  row.querySelectorAll(".ans-btn").forEach(btn => {
+    btn.onclick = function(){
+      if(window.currentQ && window.currentQ.__answered) return;
+      if(window.currentQ) window.currentQ.__answered = true;
+      const ok = btn.dataset.a === v.def.name;
+      btn.classList.add(ok ? "correct" : "wrong");
+      if(!ok) row.querySelectorAll(".ans-btn").forEach(b => { if(b.dataset.a === v.def.name) b.classList.add("correct"); });
+      // Reveal the triad shape on the neck so ear connects to visual shape!
+      buildNeck({ targets: v.picks.map(p => [p[0], p[1], p[3]]) });
+      window.markAnswer(ok, ok ? ("Spot on — " + rootName + " " + v.def.name + "! See the shape on the neck.") : ("That was " + rootName + " " + v.def.name + " — see its shape on the neck."));
+      setTimeout(nextQuestion, ok ? 1300 : 1800);
+    };
+  });
+  const ec = $("earControls");
+  if(ec){
+    ec.style.display = "flex";
+    ec.innerHTML = '<button type="button" class="ear-btn" id="earArpBtn">🔊 Replay Arpeggio</button>'
+                 + '<button type="button" class="ear-btn" id="earStrumBtn">🎸 Replay Strum</button>';
+    $("earArpBtn").onclick = () => FretAudio.playChord(midis, { arpeggiate: true, strum: false });
+    $("earStrumBtn").onclick = () => FretAudio.playChord(midis, { arpeggiate: false, strum: true });
+  }
+  setTimeout(() => FretAudio.playChord(midis, { arpeggiate: true, strum: true }), 80);
+  setStatus("Listen and pick the triad quality", "ask");
+}
+
+/* ---------- 6. Upgrade Staff -> neck (Staff-First Practice + Phone Visibility) & One-String Lock ---------- */
+const _origStartStaffNeck = window.startStaffNeck;
+if(typeof _origStartStaffNeck === "function"){
+  window.startStaffNeck = function(){
+    clearExtras();
+    _origStartStaffNeck.apply(this, arguments);
+    // Keep staff visible on phones too!
+    if(typeof applyViewMode === "function") applyViewMode("both");
+    if(phase === "practice" && window.currentQ){
+      const q = window.currentQ;
+      // Staff-first: hide note name & tab giveaway until learner clicks Show hint!
+      $("promptQ").textContent = "Read the staff note & tap the neck";
+      const exp = $("expectedNote"); if(exp) exp.textContent = "?";
+      try {
+        if(typeof atApi !== "undefined" && atApi && alphaTab && alphaTab.StaveProfile){
+          atApi.settings.display.staveProfile = alphaTab.StaveProfile.Score || 2;
+          atApi.updateSettings(); atApi.render();
+        }
+      } catch(e){}
+      if(typeof setScoreCaption === "function") setScoreCaption("Staff-first practice — tap Show hint if you need the note name");
+      const bh = $("btnHint");
+      if(bh){
+        bh.style.display = "inline-flex";
+        bh.textContent = "Show hint";
+        bh.onclick = function(){
+          $("promptQ").textContent = q.name + (q.f === 0 ? " (open string)" : " · fret " + q.f + " on " + strNames()[q.s]);
+          if(exp) exp.textContent = q.name;
+          bh.style.display = "none";
+          try {
+            if(typeof atApi !== "undefined" && atApi && alphaTab && alphaTab.StaveProfile){
+              atApi.settings.display.staveProfile = alphaTab.StaveProfile.ScoreTab || 1;
+              atApi.updateSettings(); atApi.render();
+            }
+          } catch(e){}
+        };
+      }
+    }
+  };
+  try { startStaffNeck = window.startStaffNeck; } catch(e){}
+}
+
+const _origStartOneString = window.startOneString;
+if(typeof _origStartOneString === "function"){
+  window.startOneString = function(){
+    clearExtras();
+    const om = opens(), names = strNames();
+    // Render quick string-lock selector pills (All + each string)
+    const sl = $("stringLockRow");
+    if(sl){
+      sl.style.display = "flex";
+      let html = '<button type="button" class="str-lock-pill' + (lockedStringIdx == null ? ' on' : '') + '" data-si="">Any string</button>';
+      names.forEach(function(nm, idx){
+        const num = idx + 1; // 1 = high e ... 6 = low E
+        html += '<button type="button" class="str-lock-pill' + (lockedStringIdx === idx ? ' on' : '') + '" data-si="' + idx + '">Str ' + num + ' (' + nm + ')</button>';
+      });
+      sl.innerHTML = html;
+      sl.querySelectorAll("button").forEach(b => {
+        b.onclick = function(){
+          lockedStringIdx = b.dataset.si === "" ? null : parseInt(b.dataset.si, 10);
+          window.startOneString();
+        };
+      });
+    }
+    if(lockedStringIdx != null && lockedStringIdx >= 0 && lockedStringIdx < om.length){
+      const s = lockedStringIdx;
+      const f = Math.random() < 1/6 ? 0 : 1 + Math.floor(Math.random() * 11);
+      const midi = om[s] + f;
+      const name = keySpell(pcOf(midi));
+      try { game = "one-string"; } catch(e){}
+      setGameBrief("One-string (String " + (s+1) + " · " + names[s] + ")",
+        (phase === "test"
+          ? "Stay on string " + (s+1) + " (" + names[s] + "). Tap or play the named note. "
+          : "Climb string " + (s+1) + " (" + names[s] + ") from open to fret 11. ") + "Mastering one string at a time unlocks horizontal soloing.");
+      window.currentQ = { type: "one-string", s, f, midi, name, expectMidi: true, stringLock: s, pcOnString: true };
+      $("promptQ").textContent = phase === "test" ? ("String " + (s+1) + " (" + names[s] + ") · find " + name) : ("String " + (s+1) + " (" + names[s] + ") · fret " + (f===0?"OPEN":f));
+      $("promptHint").textContent = "Locked to string " + (s+1) + " (" + names[s] + ")";
+      applyTestSurfaces("neck");
+      if(phase === "test"){
+        buildNeck({}); clearPromptSurfaces(); $("ansRow").innerHTML = "";
+        setStatus("Tap or play " + name + " on string " + (s+1), "ask");
+      } else {
+        buildNeck({ lit: [[s, f]], litClass: "target" });
+        renderStaff(midi, true, "ask");
+        fillAnswerButtons(keyNoteNames(), name);
+        setStatus("Name the lit fret on string " + (s+1), "ask");
+      }
+      return;
+    }
+    _origStartOneString.apply(this, arguments);
+  };
+  try { startOneString = window.startOneString; } catch(e){}
+}
+
+/* ---------- 7. Wrap nextQuestion & onFretTap to dispatch all 24 studies + clear wrong-tap feedback ---------- */
+const _origNextQuestion = window.nextQuestion;
+window.nextQuestion = function(){
+  if(typeof flashTimer !== "undefined" && flashTimer){ clearTimeout(flashTimer); flashTimer = null; }
+  const sel = $("gameSelect");
+  const g = (sel && sel.value) || (typeof game !== "undefined" ? game : "staff-neck");
+  try { game = g; } catch(e){}
+  renderCatUI(g);
+  updateEnharmonicTip();
+  updateCrossLabLinks();
+  if(g === "octave-jump") return startOctaveJump();
+  if(g === "interval-hunt") return startIntervalHunt();
+  if(g === "triads") return startTriads();
+  if(g === "arpeggios") return startArpeggios();
+  if(g === "caged") return startCaged();
+  if(g === "ear-note") return startEarNote();
+  if(g === "ear-interval") return startEarInterval();
+  if(g === "ear-triad") return startEarTriad();
+  clearExtras();
+  if(typeof _origNextQuestion === "function") return _origNextQuestion.apply(this, arguments);
+};
+try { nextQuestion = window.nextQuestion; } catch(e){}
+
+// Handle fret taps for new games + clear diagnostic on wrong taps
+const _origOnFretTap = window.onFretTap;
+window.onFretTap = function(s, f, midi, el){
+  const q = window.currentQ;
+  if(q && (q.type === "octave-jump" || q.type === "interval-hunt" || q.type === "ear-note" || q.type === "ear-interval")){
+    FretAudio.ensure();
+    window.playMidi(midi, 0.55);
+    if(q.__answered) return;
+    q.__answered = true;
+    const exactOk = (midi === q.midi);
+    const pcOk = (phase === "practice" && q.type === "ear-note" && pcOf(midi) === pcOf(q.midi));
+    const ok = exactOk || pcOk;
+    if(el) el.classList.add(ok ? "correct" : "wrong");
+    const tappedStr = fmtMidi(midi) + " (" + strNames()[s] + (f===0?" open":" fret "+f) + ")";
+    const targetStr = fmtMidi(q.midi) + " (" + strNames()[q.s] + (q.f===0?" open":" fret "+q.f) + ")";
+    window.markAnswer(ok, ok ? ("Spot on — " + targetStr + "!") : ("You tapped " + tappedStr + " — target was " + targetStr + " (highlighted green)."));
+    setTimeout(window.nextQuestion, ok ? 750 : 1400);
+    return;
+  }
+  // For existing games, let original run, and if wrong, show diagnostic message
+  const beforeScore = (typeof score !== "undefined") ? score : 0;
+  const beforeTried = (typeof tried !== "undefined") ? tried : 0;
+  if(typeof _origOnFretTap === "function") _origOnFretTap.apply(this, arguments);
+  if(q && q.midi != null && q.type !== "multi" && q.type !== "circle5" && typeof tried !== "undefined" && tried > beforeTried && score === beforeScore){
+    const tappedStr = fmtMidi(midi) + " (fret " + f + ")";
+    const targetStr = fmtMidi(q.midi) + (q.s != null ? " (" + strNames()[q.s] + " fret " + q.f + ")" : "");
+    if(typeof setStatus === "function") setStatus("You tapped " + tappedStr + " — target was " + targetStr + " (highlighted green).", "bad");
+  }
+};
+try { onFretTap = window.onFretTap; } catch(e){}
+
+/* ---------- 8. Cross-Lab Integration (Study Theory, Send to Tab Lab, Play in 3D, URL params) ---------- */
+function studySubjectForGame(g){
+  if(g === "intervals" || g === "interval-hunt" || g === "ear-interval") return "th-intervals";
+  if(g === "triads" || g === "arpeggios" || g === "caged" || g === "ear-triad") return "chords";
+  if(g === "staff-neck") return "notation";
+  if(g === "rhythm") return "rhythm";
+  if(g === "scale-tones" || g === "scale-next" || g === "scale-degrees" || g.indexOf("study-") === 0 || g === "circle5") return "th-scales";
+  return "fretboard";
+}
+
+function updateCrossLabLinks(){
+  try {
+    const q = (typeof sharedQuery === "function") ? sharedQuery() : new URLSearchParams();
+    const qs = "?" + q.toString();
+    // Carry settings to Study pill too!
+    const ss = $("studySwap");
+    if(ss && ss.tagName === "A") ss.href = "Study-Lab-v1.93.html" + qs;
+    // Study Theory deep link
+    const st = $("studyTheoryBtn");
+    if(st){
+      const sq = new URLSearchParams(q.toString());
+      sq.set("subject", studySubjectForGame(($("gameSelect") && $("gameSelect").value) || "staff-neck"));
+      st.href = "Study-Lab-v1.93.html?" + sq.toString();
+    }
+    // Send to Tab Lab link
+    const tb = $("sendTabBtn");
+    if(tb) tb.href = "Tab-Lab-v1.93.html" + qs;
+  } catch(e){}
+}
+
+const _origUpdatePills = window.updatePills;
+if(typeof _origUpdatePills === "function"){
+  window.updatePills = function(){
+    const r = _origUpdatePills.apply(this, arguments);
+    updateCrossLabLinks();
+    updateEnharmonicTip();
+    return r;
+  };
+  try { updatePills = window.updatePills; } catch(e){}
+}
+
+// Wire Send to Tab Lab button to hand off current scale/triad/arpeggio alphaTex via sessionStorage
+function wireSendToTab(){
+  const btn = $("sendTabBtn");
+  if(!btn || btn.__wiredTab) return;
+  btn.__wiredTab = 1;
+  btn.addEventListener("click", function(ev){
+    try {
+      const P = (typeof play3dPayload === "function") ? play3dPayload() : null;
+      if(P && P.tex){
+        sessionStorage.setItem("modelab.tablab.handoff", JSON.stringify({
+          from: "fret", title: P.title || (rootName + " " + mode), tex: P.tex, tempo: P.tempo || 120, at: Date.now()
+        }));
+      }
+    } catch(e){}
+  });
+}
+
+// Upgrade play3dNotes so triad/arpeggio/CAGED games also export their exact notes to 3D Lab & Tab Lab
+const _origPlay3dNotes = window.play3dNotes;
+if(typeof _origPlay3dNotes === "function"){
+  window.play3dNotes = function(){
+    const q = window.currentQ;
+    if(q && (q.subtype === "triads" || q.subtype === "arpeggios" || q.subtype === "caged" || q.type === "ear-triad") && Array.isArray(q.locs) && q.locs.length){
+      return q.locs.map(l => ({ s: l[0], f: l[1], midi: l[2] }));
+    }
+    return _origPlay3dNotes.apply(this, arguments);
+  };
+  try { play3dNotes = window.play3dNotes; } catch(e){}
+}
+
+/* ---------- 9. Boot: Wire Controls & First-Class URL Parameters ---------- */
+function bootUpgrade(){
+  // Category tab clicks
+  document.querySelectorAll("#catTabs .cat-tab").forEach(function(tab){
+    tab.onclick = function(){
+      const cat = tab.dataset.cat;
+      const firstGame = CATS[cat] && CATS[cat][0] ? CATS[cat][0][0] : "staff-neck";
+      const sel = $("gameSelect");
+      if(sel) sel.value = firstGame;
+      try { game = firstGame; } catch(e){}
+      renderCatUI(firstGame);
+      updateCrossLabLinks();
+      window.nextQuestion();
+    };
+  });
+
+  // Adaptive + Heatmap + Sound + Reset controls
+  const d = FretProgress.get();
+  const at = $("adaptiveToggle");
+  if(at){ at.checked = !!d.adaptive; at.onchange = () => { d.adaptive = at.checked; FretProgress.save(); }; }
+  const ht = $("heatmapToggle");
+  if(ht){ ht.checked = !!d.heatmap; ht.onchange = () => { d.heatmap = ht.checked; FretProgress.save(); FretProgress.applyHeatmap(); }; }
+  const sb = $("soundBtn");
+  if(sb){
+    sb.textContent = FretAudio.isMuted() ? "🔇 Muted" : "🔊 Sound on";
+    sb.onclick = () => FretAudio.setMuted(!FretAudio.isMuted());
+  }
+  const rb = $("resetProgressBtn");
+  if(rb){
+    let armed = false, armT = null;
+    rb.onclick = function(){
+      if(!armed){
+        armed = true; rb.textContent = "Confirm reset?"; rb.classList.add("warn");
+        armT = setTimeout(() => { armed = false; rb.textContent = "Reset stats"; rb.classList.remove("warn"); }, 3500);
+      } else {
+        clearTimeout(armT); armed = false; rb.textContent = "Reset stats"; rb.classList.remove("warn");
+        FretProgress.reset();
+        if(typeof setStatus === "function") setStatus("Progress reset — fresh start!", "ask");
+      }
+    };
+  }
+
+  wireSendToTab();
+
+  // First-class URL param support: key=, game=, string=, tempo=, frets=/pos=, play=
+  try {
+    const q = new URLSearchParams(location.search || "");
+    const keyP = q.get("key");
+    if(keyP && $("rootSelect")){
+      const ENH = {"Db":"C#","D#":"Eb","Gb":"F#","G#":"Ab","A#":"Bb"};
+      const normKey = ENH[keyP] || keyP;
+      if([...$("rootSelect").options].some(o => o.value === normKey)){
+        $("rootSelect").value = normKey;
+        try { rootName = normKey; } catch(e){}
+      }
+    }
+    const strP = q.get("string");
+    if(strP){
+      const n = parseInt(strP, 10);
+      if(n >= 1 && n <= opens().length) lockedStringIdx = n - 1;
+    }
+    const tempoP = q.get("tempo");
+    if(tempoP && $("tempo")){
+      const bpm = parseInt(tempoP, 10);
+      if(bpm >= 40 && bpm <= 200){ $("tempo").value = String(bpm); if($("tempoVal")) $("tempoVal").textContent = bpm + " BPM"; }
+    }
+    const gameP = q.get("game");
+    if(gameP && $("gameSelect") && [...$("gameSelect").options].some(o => o.value === gameP)){
+      $("gameSelect").value = gameP;
+      try { game = gameP; } catch(e){}
+    }
+    const playP = q.get("play");
+    if(playP === "test") { try { phase = "test"; } catch(e){} }
+    else if(playP === "practice") { try { phase = "practice"; } catch(e){} }
+  } catch(e){}
+
+  if($("gameSelect")){
+    _origGameOnChange = $("gameSelect").onchange;
+    $("gameSelect").onchange = function(e){
+      syncNativeGame(e.target.value);
+      renderCatUI(e.target.value);
+      updateCrossLabLinks();
+      window.nextQuestion();
+    };
+  }
+  document.addEventListener("ml-deeplink-ready", function(){
+    const cur = ($("gameSelect") && $("gameSelect").value) || "staff-neck";
+    syncNativeGame(cur);
+    renderCatUI(cur);
+    updateCrossLabLinks();
+    window.nextQuestion();
+  });
+
+  const curG = ($("gameSelect") && $("gameSelect").value) || "staff-neck";
+  syncNativeGame(curG);
+  renderCatUI(curG);
+  updateCrossLabLinks();
+  updateEnharmonicTip();
+  window.nextQuestion();
+  FretProgress.applyHeatmap();
+
+  // Ensure scrollY === 0 on load
+  try { window.scrollTo(0, 0); } catch(e){}
+}
+
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(bootUpgrade, 140));
+else setTimeout(bootUpgrade, 140);
+})();
+</script>
+
 </body>
 </html>

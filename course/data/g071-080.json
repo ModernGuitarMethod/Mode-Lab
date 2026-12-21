@@ -1,1 +1,632 @@
-{"v":2,"weeks":{"71":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 71: Major 7th chords: warm, dreamy colour. Change one note and a 7th chord changes colour: major 7 sounds dreamy (the sound of soul and bossa nova), minor 7 sounds… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Major 7th chords: warm, dreamy colour","say":"Tap Open Chord Lab: Major 7th chords below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=chord&root=C&voicing=7th&mode=Ionian","lab":"chord","btn":"Open Chord Lab: Major 7th chords","cue":"Inspect the chord diagram and strum each note cleanly, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Major 7th chords below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=maj7-dreamy-prog&tempo=80","lab":"tab","btn":"Open Tab Lab: Major 7th chords","cue":"Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.","Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam&root=A&voicing=sevenths","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 71 complete!","say":"Great session! You've worked through Major 7th chords: warm, dreamy colour and locked it in across the labs.","unlock":"Major 7th chords: warm, dreamy colour"}],"72":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 72: Minor 7th chords: smooth soul and indie voicings. Change one note and a 7th chord changes colour: major 7 sounds dreamy (the sound of soul and bossa nova), minor 7 sounds… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Minor 7th chords: smooth soul and indie voicings","say":"Tap Open Chord Lab: Minor 7th chords below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=chord&root=A&voicing=7th&mode=Aeolian","lab":"chord","btn":"Open Chord Lab: Minor 7th chords","cue":"Inspect the chord diagram and strum each note cleanly, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Minor 7th chords below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=min7-soul-groove&tempo=86","lab":"tab","btn":"Open Tab Lab: Minor 7th chords","cue":"Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam&root=A&voicing=sevenths","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 72 complete!","say":"Great session! You've worked through Minor 7th chords: smooth soul and indie voicings and locked it in across the labs.","unlock":"Minor 7th chords: smooth soul and indie voicings"}],"73":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 73: Notes on the whole neck: landmark frets. Until now you've mostly played in the first few frets. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Notes on the whole neck: landmark frets","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=fretboard&lesson=fretboard%3Aoctaves&lid=1.30","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Fret Lab","say":"Time to play it! Tap Open Fret Lab: Practice game below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"./?lab=fret&game=landmarks&play=practice","lab":"fret","btn":"Open Fret Lab: Practice game","cue":"Play a quick round in Fret Lab to lock it in, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam&root=A&voicing=sevenths","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 73 complete!","say":"Great session! You've worked through Notes on the whole neck: landmark frets and locked it in across the labs.","unlock":"Notes on the whole neck: landmark frets"}],"74":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 74: Octave shapes: finding any note in two seconds. Until now you've mostly played in the first few frets. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Octave shapes: finding any note in two seconds","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=fretboard&lesson=fretboard%3Aoctaves&lid=1.30","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Fret Lab","say":"Time to play it! Tap Open Fret Lab: Practice game below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"./?lab=fret&game=octave-jump&play=practice","lab":"fret","btn":"Open Fret Lab: Practice game","cue":"Play a quick round in Fret Lab to lock it in, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam&root=A&voicing=sevenths","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 74 complete!","say":"Great session! You've worked through Octave shapes: finding any note in two seconds and locked it in across the labs.","unlock":"Octave shapes: finding any note in two seconds"}],"75":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 75: Swing vs straight feel: the shuffle. The same notes can feel completely different played straight (even pairs) or swung (long-short pairs). Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Swing vs straight feel: the shuffle","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=th-rhythm&lesson=L7&lid=2.25","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Fret Lab","say":"Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"./?lab=fret&game=rhythm&play=practice","lab":"fret","btn":"Open Fret Lab","cue":"Complete a short round in Fret Lab, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam&root=A&genre=blues&tempo=90","lab":"jam","btn":"Open Jam Lab: Play in your style","cue":"Press Play in Jam Lab and play along in your chosen style, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 75 complete!","say":"Great session! You've worked through Swing vs straight feel: the shuffle and locked it in across the labs.","unlock":"Swing vs straight feel: the shuffle"}],"76":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 76: Triplets and groove subdivision. The same notes can feel completely different played straight (even pairs) or swung (long-short pairs). Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Triplets and groove subdivision","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=th-rhythm&lesson=L7&lid=2.25","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Fret Lab","say":"Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"./?lab=fret&game=rhythm&play=practice","lab":"fret","btn":"Open Fret Lab","cue":"Complete a short round in Fret Lab, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam&root=E&genre=blues&tempo=85","lab":"jam","btn":"Open Jam Lab: Play in your style","cue":"Press Play in Jam Lab and play along in your chosen style, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 76 complete!","say":"Great session! You've worked through Triplets and groove subdivision and locked it in across the labs.","unlock":"Triplets and groove subdivision"}],"77":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 77: Ear training: major, minor, or dominant 7?. Recognising chord types by ear is the first step to working out songs without a tab: if you can hear that a chord is major,… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Ear training: major, minor, or dominant 7?","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=theory","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Ear training below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=ear-maj-min-dom7&tempo=76","lab":"tab","btn":"Open Tab Lab: Ear training","cue":"Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.","Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 77 complete!","say":"Great session! You've worked through Ear training: major, minor, or dominant 7? and locked it in across the labs.","unlock":"Ear training: major, minor, or dominant 7?"}],"78":[{"k":"start","pill":"Start","title":"Tune up & warm up for your checkpoint","say":"Hi, I'm {T}! Lesson 78 is a checkpoint — a chance to play what you've built and celebrate your progress. Tap Open Mode Lab Tuner to tune up, then tap Done → Next.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tune up","cue":"Check all six strings in Mode Lab Tuner, then tap Done → Next."},{"k":"learn","pill":"Review","title":"Quick skill warm-up","say":"Tap Open the tuner below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open the tuner","cue":"Press Play Scale in Mode Lab and follow along, then tap Done → Next."},{"k":"play","pill":"Play","title":"Run your checkpoint set","say":"Play your favourite riff, exercise, or song from Unit 2.2 · Checkpoint 6 from start to finish without stopping. Tap the lab button below if you want a backing track, then tap Done → Next when finished.","href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Play your set straight through with steady timing, then tap Done → Next.","tips":["If you hit a small slip, keep the beat moving — that's what real performers do!","Record a quick 30-second voice memo on your phone so you can hear how far you've come."]},{"k":"check","pill":"Check","title":"Checkpoint sign-off & practice notes","say":"Tick off any Prove it items below and note what felt strong. Tap Next to claim your checkpoint win!","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 78 complete!","say":"Brilliant work finishing Checkpoint 6: reading, 7th chords, and the neck! Take a bow, then jump into the next unit whenever you're ready.","unlock":"Completed Checkpoint 6: reading, 7th chords, and the neck (Unit 2.2 · Checkpoint 6)."}],"79":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 79: Minor pentatonic: joining positions 1 and 2. Most great solos don't stay in one box: they climb the neck, which is why they sound like they're going somewhere. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Minor pentatonic: joining positions 1 and 2","say":"Tap Open Mode Lab: Minor pentatonic below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=mode&root=A&family=Pentatonic&mode=Minor+Pentatonic&tempo=85","lab":"mode","btn":"Open Mode Lab: Minor pentatonic","cue":"Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Fret Lab","say":"Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"./?lab=fret&root=A&family=Foundations&mode=Minor+Pentatonic&game=scale-tones&play=practice","lab":"fret","btn":"Open Fret Lab","cue":"Complete a short round in Fret Lab, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 79 complete!","say":"Great session! You've worked through Minor pentatonic: joining positions 1 and 2 and locked it in across the labs.","unlock":"Minor pentatonic: joining positions 1 and 2"}],"80":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 80: Minor pentatonic: linking three positions up the neck. Most great solos don't stay in one box: they climb the neck, which is why they sound like they're going somewhere. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Minor pentatonic: linking three positions up the neck","say":"Tap Open Mode Lab: Minor pentatonic below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=mode&root=A&family=Pentatonic&mode=Minor+Pentatonic&tempo=90","lab":"mode","btn":"Open Mode Lab: Minor pentatonic","cue":"Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Fret Lab","say":"Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"./?lab=fret&root=A&family=Foundations&mode=Minor+Pentatonic&game=scale-tones&play=practice","lab":"fret","btn":"Open Fret Lab","cue":"Complete a short round in Fret Lab, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 80 complete!","say":"Great session! You've worked through Minor pentatonic: linking three positions up the neck and locked it in across the labs.","unlock":"Minor pentatonic: linking three positions up the neck"}]}}
+{
+  "v": 2,
+  "weeks": {
+    "71": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 71: Major 7th chords: warm, dreamy colour. Change one note and a 7th chord changes colour: major 7 sounds dreamy (the sound of soul and bossa nova), minor 7 sounds… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Major 7th chords: warm, dreamy colour",
+        "say": "Tap Open Chord Lab: Major 7th chords below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=chord&root=C&voicing=7th&mode=Ionian",
+        "lab": "chord",
+        "btn": "Open Chord Lab: Major 7th chords",
+        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Major 7th chords below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=maj7-dreamy-prog&tempo=80",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Major 7th chords",
+        "cue": "Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.",
+          "Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam&root=A&voicing=sevenths",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 71 complete!",
+        "say": "Great session! You've worked through Major 7th chords: warm, dreamy colour and locked it in across the labs.",
+        "unlock": "Major 7th chords: warm, dreamy colour"
+      }
+    ],
+    "72": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 72: Minor 7th chords: smooth soul and indie voicings. Change one note and a 7th chord changes colour: major 7 sounds dreamy (the sound of soul and bossa nova), minor 7 sounds… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Minor 7th chords: smooth soul and indie voicings",
+        "say": "Tap Open Chord Lab: Minor 7th chords below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=chord&root=A&voicing=7th&mode=Aeolian",
+        "lab": "chord",
+        "btn": "Open Chord Lab: Minor 7th chords",
+        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Minor 7th chords below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=min7-soul-groove&tempo=86",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Minor 7th chords",
+        "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam&root=A&voicing=sevenths",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 72 complete!",
+        "say": "Great session! You've worked through Minor 7th chords: smooth soul and indie voicings and locked it in across the labs.",
+        "unlock": "Minor 7th chords: smooth soul and indie voicings"
+      }
+    ],
+    "73": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 73: Notes on the whole neck: landmark frets. Until now you've mostly played in the first few frets. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Notes on the whole neck: landmark frets",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=fretboard&lesson=fretboard%3Aoctaves&lid=1.30",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Fret Lab",
+        "say": "Time to play it! Tap Open Fret Lab: Practice game below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "./?lab=fret&game=landmarks&play=practice",
+        "lab": "fret",
+        "btn": "Open Fret Lab: Practice game",
+        "cue": "Play a quick round in Fret Lab to lock it in, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam&root=A&voicing=sevenths",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 73 complete!",
+        "say": "Great session! You've worked through Notes on the whole neck: landmark frets and locked it in across the labs.",
+        "unlock": "Notes on the whole neck: landmark frets"
+      }
+    ],
+    "74": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 74: Octave shapes: finding any note in two seconds. Until now you've mostly played in the first few frets. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Octave shapes: finding any note in two seconds",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=fretboard&lesson=fretboard%3Aoctaves&lid=1.30",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Fret Lab",
+        "say": "Time to play it! Tap Open Fret Lab: Practice game below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "./?lab=fret&game=octave-jump&play=practice",
+        "lab": "fret",
+        "btn": "Open Fret Lab: Practice game",
+        "cue": "Play a quick round in Fret Lab to lock it in, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam&root=A&voicing=sevenths",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 74 complete!",
+        "say": "Great session! You've worked through Octave shapes: finding any note in two seconds and locked it in across the labs.",
+        "unlock": "Octave shapes: finding any note in two seconds"
+      }
+    ],
+    "75": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 75: Swing vs straight feel: the shuffle. The same notes can feel completely different played straight (even pairs) or swung (long-short pairs). Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Swing vs straight feel: the shuffle",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=th-rhythm&lesson=L7&lid=2.25",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Fret Lab",
+        "say": "Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "./?lab=fret&game=rhythm&play=practice",
+        "lab": "fret",
+        "btn": "Open Fret Lab",
+        "cue": "Complete a short round in Fret Lab, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam&root=A&genre=blues&tempo=90",
+        "lab": "jam",
+        "btn": "Open Jam Lab: Play in your style",
+        "cue": "Press Play in Jam Lab and play along in your chosen style, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 75 complete!",
+        "say": "Great session! You've worked through Swing vs straight feel: the shuffle and locked it in across the labs.",
+        "unlock": "Swing vs straight feel: the shuffle"
+      }
+    ],
+    "76": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 76: Triplets and groove subdivision. The same notes can feel completely different played straight (even pairs) or swung (long-short pairs). Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Triplets and groove subdivision",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=th-rhythm&lesson=L7&lid=2.25",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Fret Lab",
+        "say": "Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "./?lab=fret&game=rhythm&play=practice",
+        "lab": "fret",
+        "btn": "Open Fret Lab",
+        "cue": "Complete a short round in Fret Lab, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam&root=E&genre=blues&tempo=85",
+        "lab": "jam",
+        "btn": "Open Jam Lab: Play in your style",
+        "cue": "Press Play in Jam Lab and play along in your chosen style, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 76 complete!",
+        "say": "Great session! You've worked through Triplets and groove subdivision and locked it in across the labs.",
+        "unlock": "Triplets and groove subdivision"
+      }
+    ],
+    "77": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 77: Ear training: major, minor, or dominant 7?. Recognising chord types by ear is the first step to working out songs without a tab: if you can hear that a chord is major,… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Ear training: major, minor, or dominant 7?",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=theory",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Ear training below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=ear-maj-min-dom7&tempo=76",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Ear training",
+        "cue": "Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.",
+          "Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."
+        ]
+      },
+      {
+        "k": "play",
+        "pill": "Ear",
+        "title": "Train your chord ear in Fret Lab",
+        "say": "Press Open Fret Lab: Triad by ear below to sharpen your ear on Major, Minor, Diminished and Augmented chord moods — and see each shape light up on the neck after you answer. Press Done → Next on the bottom bar when you're ready.",
+        "href": "./?lab=fret&game=ear-triad&key=A&play=practice",
+        "btn": "Open Fret Lab: Triad by ear"
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 77 complete!",
+        "say": "Great session! You've worked through Ear training: major, minor, or dominant 7? and locked it in across the labs.",
+        "unlock": "Ear training: major, minor, or dominant 7?"
+      }
+    ],
+    "78": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & warm up for your checkpoint",
+        "say": "Hi, I'm {T}! Lesson 78 is a checkpoint — a chance to play what you've built and celebrate your progress. Tap Open Mode Lab Tuner to tune up, then tap Done → Next.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tune up",
+        "cue": "Check all six strings in Mode Lab Tuner, then tap Done → Next."
+      },
+      {
+        "k": "learn",
+        "pill": "Review",
+        "title": "Quick skill warm-up",
+        "say": "Tap Open the tuner below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open the tuner",
+        "cue": "Press Play Scale in Mode Lab and follow along, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Run your checkpoint set",
+        "say": "Play your favourite riff, exercise, or song from Unit 2.2 · Checkpoint 6 from start to finish without stopping. Tap the lab button below if you want a backing track, then tap Done → Next when finished.",
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Play your set straight through with steady timing, then tap Done → Next.",
+        "tips": [
+          "If you hit a small slip, keep the beat moving — that's what real performers do!",
+          "Record a quick 30-second voice memo on your phone so you can hear how far you've come."
+        ]
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Checkpoint sign-off & practice notes",
+        "say": "Tick off any Prove it items below and note what felt strong. Tap Next to claim your checkpoint win!",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 78 complete!",
+        "say": "Brilliant work finishing Checkpoint 6: reading, 7th chords, and the neck! Take a bow, then jump into the next unit whenever you're ready.",
+        "unlock": "Completed Checkpoint 6: reading, 7th chords, and the neck (Unit 2.2 · Checkpoint 6)."
+      }
+    ],
+    "79": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 79: Minor pentatonic: joining positions 1 and 2. Most great solos don't stay in one box: they climb the neck, which is why they sound like they're going somewhere. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Minor pentatonic: joining positions 1 and 2",
+        "say": "Tap Open Mode Lab: Minor pentatonic below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=mode&root=A&family=Pentatonic&mode=Minor+Pentatonic&tempo=85",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Minor pentatonic",
+        "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Fret Lab",
+        "say": "Time to play it! Tap Open Fret Lab below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "./?lab=fret&root=A&family=Foundations&mode=Minor+Pentatonic&game=scale-tones&play=practice",
+        "lab": "fret",
+        "btn": "Open Fret Lab",
+        "cue": "Complete a short round in Fret Lab, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 79 complete!",
+        "say": "Great session! You've worked through Minor pentatonic: joining positions 1 and 2 and locked it in across the labs.",
+        "unlock": "Minor pentatonic: joining positions 1 and 2"
+      }
+    ],
+    "80": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 80: Minor pentatonic: linking three positions up the neck. Most great solos don't stay in one box: they climb the neck, which is why they sound like they're going somewhere. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Minor pentatonic: linking three positions up the neck",
+        "say": "Tap Open Mode Lab: Minor pentatonic below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=mode&root=A&family=Pentatonic&mode=Minor+Pentatonic&tempo=90",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Minor pentatonic",
+        "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Link positions with Octave shapes in Fret Lab",
+        "say": "Press Open Fret Lab: Octave shapes below to practise jumping from any root to its octave across two strings — the fastest shortcut for linking pentatonic positions. Press Done → Next on the bottom bar when you're done.",
+        "href": "./?lab=fret&game=octave-jump&key=A&play=practice",
+        "lab": "fret",
+        "btn": "Open Fret Lab: Octave shapes",
+        "cue": "Complete a short round in Fret Lab, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 80 complete!",
+        "say": "Great session! You've worked through Minor pentatonic: linking three positions up the neck and locked it in across the labs.",
+        "unlock": "Minor pentatonic: linking three positions up the neck"
+      }
+    ]
+  }
+}
