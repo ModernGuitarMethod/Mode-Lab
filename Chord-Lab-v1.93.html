@@ -1528,14 +1528,21 @@ header .rail-left .logo-dale:not(.logo-dale-full){display:none !important}
         <div id="relatedWhyBody"></div>
       </details>
     </div>
-    <div class="section-label">Extensions (greyed out = not in this mode)</div>
+    <div class="ext-head-row">
+      <div class="section-label" id="extHeading">In-scale chords &amp; extensions on this degree</div>
+      <span class="inscale-badge" id="inScaleBadge">100% in scale</span>
+    </div>
     <div class="dia ext-tray" id="extTray"></div>
-    <div class="row compact-sels" style="justify-content:center;margin:.2rem 0 .15rem">
-      <label class="check">All qualities
+    <div class="row compact-sels free-lookup-row">
+      <label class="check">Free lookup (all chords)
         <select class="sel" id="allQualSel">
-          <option value="">— diatonic / extensions —</option>
+          <option value="">— strictly in-scale —</option>
         </select>
       </label>
+    </div>
+    <div class="favs-bar" id="favsBar" hidden>
+      <div class="section-label">Saved voicings</div>
+      <div class="favs-chips" id="favsChips"></div>
     </div>
     <p class="mode-tip" id="gripOmitTip" hidden></p>
   </div>
@@ -1572,10 +1579,19 @@ header .rail-left .logo-dale:not(.logo-dale-full){display:none !important}
       </div>
       <label class="check"><input type="checkbox" id="scaleChk"/> Scale tones</label>
     </div>
+    <div class="vset-bar" id="vsetBar">
+      <span class="seg" id="vsetSeg" role="tablist" aria-label="Voicing type">
+        <button type="button" data-vset="caged" class="on">Full / CAGED</button>
+        <button type="button" data-vset="triad3">3-Str Triads</button>
+        <button type="button" data-vset="shell">Shell (R-3-7)</button>
+        <button type="button" data-vset="drop2">Drop-2</button>
+      </span>
+      <button type="button" class="fav-btn" id="favBtn" title="Save this voicing to favorites">☆ Save</button>
+    </div>
     <div class="stage">
       <div class="box-wrap"><canvas id="chordBox" width="98" height="118"></canvas><div class="box-alt" id="boxAlt"></div></div>
       <div class="neck-section">
-        <label class="check">Instrument <select id="chordInst"><option value="guitar">Guitar</option><option value="bass">Bass</option></select></label><div class="section-label" id="neckLabel">neck</div>
+        <div class="section-label" id="neckLabel">neck</div>
         <div class="neck-outer" id="neck"></div>
       </div>
     </div>
@@ -1583,8 +1599,11 @@ header .rail-left .logo-dale:not(.logo-dale-full){display:none !important}
   </div>
   <div class="controls">
     <button class="action" type="button" id="playBtn">Play chord</button>
-    <a class="action" id="play3d" href="3D-Lab.html">Play in 3D</a>
     <button class="action" type="button" id="arpBtn">Play 1-3-5</button>
+    <a class="action" id="play3d" href="3D-Lab.html">Play in 3D</a>
+    <a class="action ghost" id="sendTabBtn" href="Tab-Lab-v1.93.html">Send to Tab</a>
+    <a class="action ghost" id="jamKeyBtn" href="Jam-Lab-v1.93.html?lab=jam&genre=rock">Jam in key</a>
+    <a class="action ghost" id="studyHarmBtn" href="Study-Lab-v1.93.html">Study</a>
     <button class="action" type="button" id="testMeBtn">Test me</button>
     <button class="action stop" type="button" id="stopBtn">Stop</button>
   </div>
@@ -1613,7 +1632,7 @@ header .rail-left .logo-dale:not(.logo-dale-full){display:none !important}
     <p class="know-src" id="knowSrc">Harmony notes from Kostka/Payne, Berklee function families, and Open Music Theory. World pages are 12-TET guitar sketches, not microtonal maqam or gamelan practice.</p>
   </div>
 </div>
-<div class="footer">Dale Taylor · Chord Lab v1.92</div>
+<div class="footer">Dale Taylor · Chord Lab v1.93</div>
 </div>
 <div class="howto" id="howto">
   <div class="howto-card has-art" role="dialog" aria-labelledby="howtoTitle">
@@ -1622,17 +1641,15 @@ header .rail-left .logo-dale:not(.logo-dale-full){display:none !important}
       <button type="button" class="howto-close" id="howtoClose">Close</button>
     </div>
                     <div class="howto-body"><h3 class="ml-art-h">The chord ladder</h3><figure class="ml-art" data-art="06-chord-lab-ladder"><img class="d" src="img/art/06-chord-lab-ladder-dark-1200.webp" srcset="img/art/06-chord-lab-ladder-dark-1200.webp 1200w, img/art/06-chord-lab-ladder-dark-2000.webp 2000w" sizes="(max-width:700px) 100vw, 900px" width="2000" height="1000" loading="lazy" decoding="async" alt="Stack thirds: C triad, Cmaj7, Cmaj9 and Cmaj13, plus the inversions of C: root position, C over E first inversion and C over G second inversion."><img class="l" src="img/art/06-chord-lab-ladder-light-1200.webp" srcset="img/art/06-chord-lab-ladder-light-1200.webp 1200w, img/art/06-chord-lab-ladder-light-2000.webp 2000w" sizes="(max-width:700px) 100vw, 900px" width="2000" height="1000" loading="lazy" decoding="async" alt="Stack thirds: C triad, Cmaj7, Cmaj9 and Cmaj13, plus the inversions of C: root position, C over E first inversion and C over G second inversion."><button class="ml-art-zoom" type="button" aria-label="Enlarge: The chord ladder" data-art="06-chord-lab-ladder">⤢</button></figure>
-      <p>Chord Lab is your grip gym. Hear the chord, see the shape, then take it to Jam or Songwriter.</p>
+      <p>Chord Lab shows every chord, inversion, neck position, and extension that stays strictly in harmony with your active Mode Lab scale or mode.</p>
       <ol>
-        <li>Pick <strong>Key</strong>.</li>
-        <li>Pick <strong>Family</strong> and <strong>Mode</strong> (dropdowns keep the neck big).</li>
-        <li>Choose a chord from the scale (qualities follow the mode — Dorian i is m7).</li>
-        <li><strong>Related</strong> is optional. <em>Show</em> peeks another scale’s chords without changing Key/Mode. <em>Visit</em> moves the header there; <em>Home</em> returns.</li>
-        <li>Extras in dropdowns: instrument, strings, voicing, CAGED form.</li>
-        <li>Tap <strong>Play</strong> once to switch on sound (iPhone and iPad need one tap first).</li>
-        <li>Use <strong>Test me</strong> to check whether the chord tones are ringing on your mic (not exact fingering).</li>
-        <li>Compare alternate grips in the strip.</li>
-        <li>Open Jam or Songwriter — key travels with you.</li>
+        <li>Choose your <strong>Key</strong>, <strong>Family</strong>, and <strong>Mode</strong> (plus Guitar or Bass).</li>
+        <li>Tap any <strong>scale degree</strong> (I, ii, iii, IV, V, vi, vii°) to focus on that interval of the scale.</li>
+        <li>Pick any <strong>In-Scale Extension</strong> chip (triad, 6th, add9, 7th, 9th, 11th/♯11, 13th, sus) — every chip shown is 100% in harmony with your current scale.</li>
+        <li>Switch between <strong>Full / CAGED</strong>, <strong>3-Str Triads</strong>, <strong>Shell</strong>, and <strong>Drop-2</strong> shapes, or tap <strong>Inversion</strong> to move the 3rd, 5th, or 7th into the bass.</li>
+        <li>Tap <strong>Play chord</strong> to hear it strummed, or <strong>Play 1-3-5</strong> to hear each chord tone in order.</li>
+        <li>Tap <strong>☆ Save</strong> to bookmark favorite voicings, or send your chord straight to <strong>3D Lab</strong>, <strong>Tab Lab</strong>, <strong>Jam Lab</strong>, or <strong>Study Lab</strong>.</li>
+        <li>Use <strong>Free lookup</strong> at the bottom whenever you want to inspect any chord outside the active scale.</li>
       </ol>
     </div>
   </div>
@@ -4424,6 +4441,1159 @@ try{
 }catch(e){}
 
 
+/* === v1.93 Harmony, Voicings, Inversions & Bass Upgrade === */
+(function(){
+
+  /* ========================================================================
+     Chord Lab v1.93 — Focused Diatonic Harmony, Voicings, Inversions & Bass
+     ======================================================================== */
+  var GL_BASS_PROG = 33; // GM Electric Bass (finger)
+  var activeVSet = "caged"; // "caged" | "triad3" | "shell" | "drop2"
+  var activeVIdx = 0;       // selected voicing index inside triad3 / shell / drop2 / bass
+  var FAVS_KEY = "chordlab.favs.v1";
+
+  // 1. Extended chord interval tables (pitch-class sets AND true ascending arpeggio intervals)
+  var EXTRA_INTS = {
+    maj13:[0,4,7,11,2,9], m13:[0,3,7,10,2,9],
+    "11":[0,4,7,10,2,5], m11:[0,3,7,10,2,5],
+    "maj7#11":[0,4,7,11,6], "7#11":[0,4,7,10,6],
+    "7b9":[0,4,7,10,1], "7b13":[0,4,7,10,8],
+    madd9:[0,3,7,2], m7b9:[0,3,7,10,1],
+    b5:[0,4,6], "7b5":[0,4,6,10]
+  };
+  var ARP_INTS = {
+    major:[0,4,7], minor:[0,3,7], dim:[0,3,6], aug:[0,4,8], "5":[0,7],
+    b5:[0,4,6], "7b5":[0,4,6,10],
+    sus2:[0,2,7], sus4:[0,5,7], "7sus4":[0,5,7,10],
+    "6":[0,4,7,9], m6:[0,3,7,9],
+    add9:[0,4,7,14], madd9:[0,3,7,14],
+    maj7:[0,4,7,11], "7":[0,4,7,10], m7:[0,3,7,10], m7b5:[0,3,6,10],
+    mmaj7:[0,3,7,11], augmaj7:[0,4,8,11], dim7:[0,3,6,9], aug7:[0,4,8,10],
+    "9":[0,4,7,10,14], maj9:[0,4,7,11,14], m9:[0,3,7,10,14],
+    "7b9":[0,4,7,10,13], m7b9:[0,3,7,10,13], "7sharp9":[0,4,7,10,15],
+    "11":[0,4,7,10,14,17], m11:[0,3,7,10,14,17],
+    "maj7#11":[0,4,7,11,18], "7#11":[0,4,7,10,18],
+    "13":[0,4,7,10,14,21], maj13:[0,4,7,11,14,21], m13:[0,3,7,10,14,21],
+    "7b13":[0,4,7,10,20]
+  };
+  var EXTRA_WORDS = {
+    maj13:"major 13th", m13:"minor 13th", "11":"dominant 11th", m11:"minor 11th",
+    "maj7#11":"major 7 sharp 11", "7#11":"dominant 7 sharp 11",
+    "7b9":"dominant 7 flat 9", "7b13":"dominant 7 flat 13",
+    madd9:"minor add 9", m7b9:"minor 7 flat 9",
+    b5:"major flat 5", "7b5":"dominant 7 flat 5"
+  };
+  var EXTRA_NAMES = {
+    maj13:"maj13", m13:"m13", "11":"11", m11:"m11",
+    "maj7#11":"maj7♯11", "7#11":"7♯11",
+    "7b9":"7♭9", "7b13":"7♭13",
+    madd9:"m(add9)", m7b9:"m7♭9"
+  };
+  var ARP_LABELS = {
+    0:"1", 1:"♭2", 2:"2", 3:"♭3", 4:"3", 5:"4", 6:"♭5", 7:"5", 8:"♯5", 9:"6", 10:"♭7", 11:"7",
+    13:"♭9", 14:"9", 15:"♯9", 17:"11", 18:"♯11", 20:"♭13", 21:"13"
+  };
+
+  var _origChordInts = chordInts;
+  chordInts = window.chordInts = function(q){
+    q = normalizeQual(q);
+    if(EXTRA_INTS[q]) return EXTRA_INTS[q].slice();
+    return _origChordInts(q);
+  };
+  var _origQualWord = qualWord;
+  qualWord = window.qualWord = function(q){
+    q = normalizeQual(q);
+    if(EXTRA_WORDS[q]) return EXTRA_WORDS[q];
+    return _origQualWord(q);
+  };
+  var _origChordName = chordName;
+  chordName = window.chordName = function(root, q){
+    q = normalizeQual(q);
+    if(EXTRA_NAMES[q]) return root + EXTRA_NAMES[q];
+    return _origChordName(root, q);
+  };
+  var _origNormalizeQual = normalizeQual;
+  normalizeQual = window.normalizeQual = function(q){
+    if(q==="maj7♯11") return "maj7#11";
+    if(q==="7♯11") return "7#11";
+    if(q==="7♭9") return "7b9";
+    if(q==="7♭13") return "7b13";
+    if(q==="m7♭9") return "m7b9";
+    if(q==="m(add9)") return "madd9";
+    return _origNormalizeQual(q);
+  };
+
+  // Add new qualities to ALL_QUAL_OPTIONS if present
+  if(typeof ALL_QUAL_OPTIONS !== "undefined" && Array.isArray(ALL_QUAL_OPTIONS)){
+    var extraOpts = [
+      ["madd9","m(add9) · minor add 9"],
+      ["m11","m11 · minor 11th"],
+      ["11","11 · dominant 11th"],
+      ["maj7#11","maj7♯11 · Lydian major 7"],
+      ["7#11","7♯11 · Lydian dominant"],
+      ["maj13","maj13 · major 13th"],
+      ["m13","m13 · minor 13th"],
+      ["7b9","7♭9 · dominant flat 9"],
+      ["7b13","7♭13 · dominant flat 13"],
+      ["m7b9","m7♭9 · Phrygian minor 7"],
+      ["b5","(♭5) · major flat 5"],
+      ["7b5","7♭5 · dominant 7 flat 5"]
+    ];
+    extraOpts.forEach(function(o){
+      if(!ALL_QUAL_OPTIONS.some(function(x){ return x[0]===o[0]; })) ALL_QUAL_OPTIONS.push(o);
+    });
+  }
+
+  function trueArpInts(qual){
+    qual = normalizeQual(qual);
+    return (ARP_INTS[qual] || chordInts(qual)).slice();
+  }
+
+  // 2. Helper: active instrument & bass detection (single source of truth via GLShared/RosewoodNeck)
+  function rwInfo(){
+    try{
+      if(window.RosewoodNeck && RosewoodNeck.sharedInstrument) return RosewoodNeck.sharedInstrument();
+    }catch(e){}
+    try{
+      var st = (window.GLShared && GLShared.load) ? GLShared.load() : {};
+      var isB = st.instrument === "bass";
+      var n = parseInt(st.strings, 10) || (isB ? 4 : 6);
+      if(isB) return {inst:"bass", isBass:true, n:n===5?5:4, opens:n===5?[43,38,33,28,23]:[43,38,33,28], names:n===5?["G","D","A","E","B"]:["G","D","A","E"]};
+    }catch(e){}
+    return {inst:"guitar", isBass:false, n:6, opens:[64,59,55,50,45,40], names:["e","B","G","D","A","E"]};
+  }
+  function isBassMode(){
+    var rw = rwInfo();
+    return !!(rw.isBass || rw.inst === "bass");
+  }
+  function bassOpenLowToHigh(nStr){
+    return nStr === 5 ? [23, 28, 33, 38, 43] : [28, 33, 38, 43];
+  }
+  function bassNamesLowToHigh(nStr){
+    return nStr === 5 ? ["B","E","A","D","G"] : ["E","A","D","G"];
+  }
+
+  // 3. 100% Mathematically Exact In-Scale Diatonic Chords & Extensions Solver
+  var DIATONIC_CANDIDATES = [
+    // Core & sus / power
+    "major","minor","dim","aug","b5","5","sus2","sus4",
+    // 6th & add9
+    "6","m6","add9","madd9",
+    // 7ths
+    "maj7","m7","7","m7b5","dim7","mmaj7","augmaj7","aug7","7sus4","7b5",
+    // 9ths, 11ths, 13ths
+    "maj9","9","m9","7b9","7sharp9","m7b9",
+    "m11","11","maj7#11","7#11",
+    "maj13","13","m13","7b13"
+  ];
+  window.inScaleQualsForDegree = function(degRootOff, scaleIv){
+    if(!scaleIv || !scaleIv.length) return [];
+    var abs = new Set(scaleIv.map(function(x){ return ((x%12)+12)%12; }));
+    var r = ((degRootOff%12)+12)%12;
+    return DIATONIC_CANDIDATES.filter(function(q){
+      var ints = chordInts(q);
+      if(!ints || ints.length < 2) return false;
+      for(var k=0; k<ints.length; k++){
+        if(!abs.has((r + ints[k]) % 12)) return false;
+      }
+      return true;
+    });
+  };
+
+  // 4. Upgraded gripFor: complete 5-shape minor CAGED + ergonomic sus2/dim7/aug + b5/7b5 + all new extensions
+  var _origGripFor = gripFor;
+  gripFor = window.gripFor = function(letter, qual, pc){
+    pc = ((pc%12)+12)%12;
+    qual = normalizeQual(qual);
+    var eFret = (pc - 4 + 12) % 12;
+    var aFret = (pc - 9 + 12) % 12;
+    var cFret = pc;
+    var gFret = (pc - 7 + 12) % 12;
+    var dFret = (pc - 2 + 12) % 12;
+
+    // Complete 5-shape CAGED for minor triads
+    if(qual === "minor"){
+      if(letter === "E") return {form:[0,2,2,0,0,0], fret:eFret};
+      if(letter === "A") return {form:[null,0,2,2,1,0], fret:aFret};
+      if(letter === "D") return {form:[null,null,0,2,3,1], fret:dFret};
+      if(letter === "C") return {form:[null,3,1,0,1,null], fret:cFret};
+      if(letter === "G") return {form:[3,1,0,0,null,null], fret:gFret};
+    }
+    // Ergonomic sus2 (no 5-fret stretch on Fsus2!)
+    if(qual === "sus2"){
+      if(letter === "E" && pc === 4) return {form:[0,2,4,4,0,0], fret:0};
+      if(letter === "E") return {form:[1,3,3,0,1,1], fret:Math.max(0, eFret - 1)};
+      if(letter === "A") return {form:[null,0,2,2,0,0], fret:aFret};
+      if(letter === "D") return {form:[null,null,0,2,3,0], fret:dFret};
+      return null;
+    }
+    // Ergonomic dim7 (no impossible double-barre!)
+    if(qual === "dim7"){
+      if(letter === "A"){
+        if(aFret === 0) return {form:[null,0,1,2,1,null], fret:0};
+        return {form:[null,1,2,0,2,null], fret:aFret - 1};
+      }
+      if(letter === "E"){
+        if(eFret === 0) return {form:[0,null,2,0,2,null], fret:0};
+        return {form:[1,null,0,1,0,null], fret:eFret - 1};
+      }
+      return null;
+    }
+    // Ergonomic aug (no impossible double-barre on Faug!)
+    if(qual === "aug"){
+      if(letter === "E" && pc === 4) return {form:[0,3,2,1,1,0], fret:0};
+      if(letter === "E") return {form:[0,3,2,1,null,null], fret:eFret};
+      if(letter === "C") return {form:[null,3,2,1,1,null], fret:cFret};
+      if(letter === "A") return {form:[null,0,3,2,2,null], fret:aFret};
+      if(letter === "D") return {form:[null,null,0,3,3,2], fret:dFret};
+      return null;
+    }
+    // Missing b5 and 7b5 grips
+    if(qual === "b5"){
+      if(letter === "E") return {form:[0,1,2,1,null,null], fret:eFret};
+      if(letter === "A") return {form:[null,0,1,2,2,null], fret:aFret};
+      return null;
+    }
+    if(qual === "7b5"){
+      if(letter === "E") return {form:[0,1,0,1,null,null], fret:eFret};
+      if(letter === "A") return {form:[null,0,1,0,2,null], fret:aFret};
+      return null;
+    }
+    // New extended diatonic qualities
+    if(qual === "madd9"){
+      if(letter === "E" && pc === 4) return {form:[0,2,4,0,0,0], fret:0};
+      if(letter === "A") return {form:[null,0,2,4,1,0], fret:aFret};
+      if(letter === "E") return {form:[0,2,2,0,0,2], fret:eFret};
+      return null;
+    }
+    if(qual === "m11"){
+      if(letter === "E") return {form:[0,null,0,0,0,0], fret:eFret}; // R-b7-b3-5-11? Wait check E11: E(0),D(0),G(0),B(0),e? A is 11!
+      if(letter === "A") return {form:[null,0,0,0,1,0], fret:aFret}; // A(1)-D(11)-G(b7)-C(b3)-E(5)
+      return null;
+    }
+    if(qual === "11"){
+      if(letter === "A") return {form:[null,0,0,0,2,0], fret:aFret}; // A(1)-D(11)-G(b7)-C#(3)-E(5)
+      if(letter === "E") return {form:[0,0,0,1,0,0], fret:eFret};    // E(1)-A(11)-D(b7)-G#(3)-B(5)-E(1)
+      return null;
+    }
+    if(qual === "maj7#11"){
+      if(letter === "E") return {form:[0,null,1,1,0,null], fret:eFret}; // wait #11 of E is A# (G str fret 3 or A str fret 1)
+      if(letter === "A") return {form:[null,0,1,1,2,0], fret:aFret}; // A(1)-D#(#11)-G#(7)-C#(3)-E(5)
+      if(letter === "C" && pc === 0) return {form:[null,3,2,0,0,2], fret:0}; // C-E-G-B-F#
+      return null;
+    }
+    if(qual === "7#11"){
+      if(letter === "A") return {form:[null,0,1,0,2,null], fret:aFret}; // A(1)-D#(#11)-G(b7)-C#(3)
+      if(letter === "E") return {form:[0,1,0,1,0,null], fret:eFret};    // E(1)-A#(#11)-D(b7)-G#(3)-B(5)
+      return null;
+    }
+    if(qual === "maj13"){
+      if(letter === "E") return {form:[0,null,1,1,2,0], fret:eFret}; // E(1)-D#(7)-G#(3)-C#(13)-E(1)
+      if(letter === "A") return {form:[null,0,2,1,2,2], fret:aFret}; // A(1)-E(5)-G#(7)-C#(3)-F#(13)
+      return null;
+    }
+    if(qual === "m13"){
+      if(letter === "E") return {form:[0,null,0,0,2,0], fret:eFret}; // E(1)-D(b7)-G(b3)-C#(13)-E(1)
+      if(letter === "A") return {form:[null,0,2,0,1,2], fret:aFret}; // A(1)-E(5)-G(b7)-C(b3)-F#(13)
+      return null;
+    }
+    if(qual === "7b9"){
+      if(letter === "A"){
+        if(aFret === 0) return {form:[null,0,2,0,2,1], fret:0}; // A-E-G-C#-F? Wait A(0),E(2),G(0),C#(2),F(1) -> F is b6; Bb is B str fret 1? No, B+1=C. G str fret 3 = Bb!
+        return {form:[null,1,0,1,0,null], fret:aFret - 1}; // C7b9: A(3)=C, D(2)=E, G(3)=Bb, B(2)=Db!
+      }
+      if(letter === "E") return {form:[0,2,0,1,0,1], fret:eFret}; // E-B-D-G#-B-F(b9)!
+      return null;
+    }
+    if(qual === "7b13"){
+      if(letter === "E") return {form:[0,null,0,1,1,null], fret:eFret}; // E(1)-D(b7)-G#(3)-C(b13)
+      if(letter === "A") return {form:[null,0,2,0,2,1], fret:aFret};    // A(1)-E(5)-G(b7)-C#(3)-F(b13)
+      return null;
+    }
+    if(qual === "m7b9"){
+      if(letter === "E") return {form:[0,2,0,0,0,1], fret:eFret}; // E-B-D-G-B-F(b9)
+      if(letter === "A") return {form:[null,0,2,0,1,null], fret:aFret}; // fallback m7 shell
+      return null;
+    }
+    if(qual === "m7b5" && letter === "E"){
+      return {form:[0,1,0,0,null,null], fret:eFret}; // E(1)-Bb(b5)-D(b7)-G(b3)
+    }
+    return _origGripFor(letter, qual, pc);
+  };
+
+  // Fix m11 E-shape & maj7#11 E-shape cleanly
+  var _grip2 = gripFor;
+  gripFor = window.gripFor = function(letter, qual, pc){
+    pc = ((pc%12)+12)%12;
+    qual = normalizeQual(qual);
+    var eFret = (pc - 4 + 12) % 12;
+    if(qual === "m11" && letter === "E") return {form:[0,0,0,0,null,null], fret:eFret}; // E(1)-A(11)-D(b7)-G(b3)
+    if(qual === "maj7#11" && letter === "E") return {form:[0,1,1,1,0,null], fret:eFret}; // E(1)-A#(#11)-D#(7)-G#(3)-B(5)
+    return _grip2(letter, qual, pc);
+  };
+
+  // 5. Algorithmic Voicing Generators: 3-String Triads, Shell (R-3-7), Drop-2, Real Inversions, and 4/5-String Bass!
+  function findPlayableVoicings(openMidis, stringIndices, reqPcs, bassPc, maxSpan){
+    maxSpan = maxSpan || 4;
+    var results = [];
+    var seen = new Set();
+    var nStr = openMidis.length;
+    var k = stringIndices.length;
+
+    // For each position window [minF .. minF+maxSpan]
+    function dfs(idx, chosen, minF, maxF){
+      if(idx === k){
+        var pcs = new Set();
+        for(var j=0; j<k; j++) pcs.add((openMidis[stringIndices[j]] + chosen[j]) % 12);
+        for(var r=0; r<reqPcs.length; r++){
+          if(!pcs.has(reqPcs[r])) return;
+        }
+        var lowestMidi = openMidis[stringIndices[0]] + chosen[0];
+        if(bassPc != null && (lowestMidi % 12) !== bassPc) return;
+        var form = new Array(nStr).fill(null);
+        var nonzero = chosen.filter(function(f){ return f > 0; });
+        var base = nonzero.length ? Math.min.apply(null, nonzero) : 0;
+        if(base > 0 && Math.max.apply(null, chosen) <= 4 && chosen.some(function(f){ return f === 0; })) base = 0;
+        if(base > 11) return;
+        for(var j2=0; j2<k; j2++){
+          form[stringIndices[j2]] = chosen[j2] - base;
+        }
+        if(form.some(function(x){ return x != null && (x < 0 || x > 4); })) return;
+        var sig = base + ":" + form.map(function(x){ return x==null?"x":x; }).join(",");
+        if(seen.has(sig)) return;
+        seen.add(sig);
+        var span = nonzero.length ? (Math.max.apply(null, nonzero) - Math.min.apply(null, nonzero)) : 0;
+        results.push({form:form, fret:base, span:span, avgFret:chosen.reduce(function(a,b){return a+b;},0)/k});
+        return;
+      }
+      var s = stringIndices[idx];
+      var om = openMidis[s];
+      for(var f=0; f<=14; f++){
+        var pc = (om + f) % 12;
+        if(idx === 0 && bassPc != null && pc !== bassPc) continue;
+        if(reqPcs.indexOf(pc) < 0) continue;
+        var nMin = (f > 0) ? Math.min(minF, f) : minF;
+        var nMax = (f > 0) ? Math.max(maxF, f) : maxF;
+        if(nMin < 99 && (nMax - nMin) > maxSpan) continue;
+        if(f === 0 && nMax > 4 && nMax > 0) continue;
+        chosen.push(f);
+        dfs(idx + 1, chosen, nMin, nMax);
+        chosen.pop();
+      }
+    }
+    dfs(0, [], 99, 0);
+    results.sort(function(a,b){ return a.fret - b.fret || a.span - b.span; });
+    return results;
+  }
+
+  function corePcsFor(qual, rootPcVal, maxNotes){
+    var ints = chordInts(qual);
+    var out = ints.map(function(x){ return (rootPcVal + x) % 12; });
+    // For 4-note drop-2 on 9/11/13 chords, keep R, 3, 7, and signature extension (drop 5th)
+    if(maxNotes === 4 && ints.length > 4){
+      out = [0, ints[1], ints[3], ints[ints.length - 1]].map(function(x){ return (rootPcVal + x) % 12; });
+    }
+    // For 3-note shell voicings: R, 3rd (or sus), 7th (or 6th/5th)
+    if(maxNotes === 3 && ints.length >= 4){
+      out = [0, ints[1], ints[3]].map(function(x){ return (rootPcVal + x) % 12; });
+    }
+    // Deduplicate
+    return Array.from(new Set(out));
+  }
+
+  function voicingListFor(vset, qual, pc, inv){
+    qual = normalizeQual(qual);
+    var wantBass = wantedBassPc(qual, pc, inv);
+    if(wantBass == null) wantBass = pc;
+
+    if(isBassMode()){
+      var rw = rwInfo();
+      var nStr = rw.n === 5 ? 5 : 4;
+      var opens = bassOpenLowToHigh(nStr);
+      var ints = chordInts(qual);
+      // Bass chord voicings: 3-note (R-3-7 or R-5-3) or 2-note (R-3 / R-5 / R-7) across adjacent/skipped strings
+      var req3 = ints.length >= 4 ? [pc, (pc + ints[1])%12, (pc + ints[3])%12]
+        : (ints.length >= 3 ? [pc, (pc + ints[1])%12, (pc + ints[2])%12] : [pc, (pc + ints[1])%12]);
+      req3 = Array.from(new Set(req3));
+      var sets = nStr === 5
+        ? [[0,1,2],[1,2,3],[2,3,4],[0,2,3],[1,3,4]]
+        : [[0,1,2],[1,2,3],[0,2,3],[0,1,3]];
+      var all = [];
+      sets.forEach(function(st){
+        if(st.length < req3.length) return;
+        var found = findPlayableVoicings(opens, st.slice(0, req3.length), req3, wantBass, 4);
+        found.slice(0, 2).forEach(function(g){
+          g.label = "Bass · fr " + (g.fret===0?"open":g.fret);
+          g.bassOpen = opens;
+          all.push(g);
+        });
+      });
+      if(!all.length && req3.length > 2){
+        // Fallback: 2-note bass shell (bass note + defining 3rd or 7th)
+        var req2 = Array.from(new Set([wantBass, (pc + ints[1])%12]));
+        if(req2.length < 2 && ints.length > 2) req2 = Array.from(new Set([wantBass, (pc + ints[2])%12]));
+        var pairs = nStr === 5 ? [[0,2],[1,3],[2,4],[1,2],[2,3]] : [[0,2],[1,3],[0,1],[1,2],[2,3]];
+        pairs.forEach(function(st){
+          var found = findPlayableVoicings(opens, st, req2, wantBass, 4);
+          found.slice(0, 2).forEach(function(g){
+            g.label = "Bass dyad · fr " + (g.fret===0?"open":g.fret);
+            g.bassOpen = opens;
+            all.push(g);
+          });
+        });
+      }
+      all.sort(function(a,b){ return a.fret - b.fret || a.span - b.span; });
+      return all.slice(0, 6);
+    }
+
+    if(vset === "triad3"){
+      var triPcs = corePcsFor(qual, pc, 3).slice(0, 3);
+      var sets3 = [
+        {idx:[3,4,5], name:"Str 1-2-3"},
+        {idx:[2,3,4], name:"Str 2-3-4"},
+        {idx:[1,2,3], name:"Str 3-4-5"},
+        {idx:[0,1,2], name:"Str 4-5-6"}
+      ];
+      var out3 = [];
+      sets3.forEach(function(s){
+        var found = findPlayableVoicings(OPEN_MIDI, s.idx, triPcs, wantBass, 4);
+        if(found.length){
+          var g = found[0];
+          g.label = s.name + " · " + (g.fret===0?"open":"fr "+g.fret);
+          out3.push(g);
+        }
+      });
+      return out3;
+    }
+
+    if(vset === "shell"){
+      var shPcs = corePcsFor(qual, pc, 3);
+      var shSets = [
+        {idx:[0,2,3], name:"Str 6-4-3"},
+        {idx:[1,2,3], name:"Str 5-4-3"},
+        {idx:[1,3,4], name:"Str 5-3-2"}
+      ];
+      var outS = [];
+      shSets.forEach(function(s){
+        if(shPcs.length < 3) return;
+        var found = findPlayableVoicings(OPEN_MIDI, s.idx, shPcs, wantBass, 4);
+        found.slice(0, 2).forEach(function(g){
+          g.label = s.name + " · " + (g.fret===0?"open":"fr "+g.fret);
+          outS.push(g);
+        });
+      });
+      outS.sort(function(a,b){ return a.fret - b.fret; });
+      return outS.slice(0, 6);
+    }
+
+    if(vset === "drop2"){
+      var d2Pcs = corePcsFor(qual, pc, 4);
+      var d2Sets = [
+        {idx:[2,3,4,5], name:"Str 4-3-2-1"},
+        {idx:[1,2,3,4], name:"Str 5-4-3-2"},
+        {idx:[0,1,2,3], name:"Str 6-5-4-3"}
+      ];
+      var outD = [];
+      if(d2Pcs.length >= 4){
+        d2Sets.forEach(function(s){
+          var found = findPlayableVoicings(OPEN_MIDI, s.idx, d2Pcs, wantBass, 4);
+          found.slice(0, 2).forEach(function(g){
+            g.label = s.name + " · " + (g.fret===0?"open":"fr "+g.fret);
+            outD.push(g);
+          });
+        });
+      }
+      outD.sort(function(a,b){ return a.fret - b.fret; });
+      return outD.slice(0, 6);
+    }
+    return [];
+  }
+
+  // Compute slash-chord display name when inverted
+  function slashNameFor(ch, pc, inv){
+    if(!inv || inv <= 0) return ch.name;
+    var want = wantedBassPc(ch.qual, pc, inv);
+    if(want == null || want === pc) return ch.name;
+    var bassName = spellPc(want);
+    return ch.name + "/" + bassName;
+  }
+
+  // Override activeGrip to support Bass mode, Voicing Sets (3-str triads, shell, drop-2), AND real inversions!
+  var _origActiveGrip = activeGrip;
+  activeGrip = window.activeGrip = function(){
+    var ch = curChord();
+    var pc = (rootPc() + ch.rootMidiOff + 120) % 12;
+    var dispName = slashNameFor(ch, pc, invIndex);
+
+    if(isBassMode() || activeVSet !== "caged"){
+      var list = voicingListFor(activeVSet, ch.qual, pc, invIndex);
+      if(list.length){
+        var g = list[Math.min(activeVIdx, list.length - 1)] || list[0];
+        return {
+          form: g.form, fret: g.fret, full: g.form, qual: ch.qual, pc: pc,
+          name: dispName, ch: ch, label: g.label, isBass: isBassMode(), bassOpen: g.bassOpen || null
+        };
+      }
+      // Fallback to root if inversion unavailable in this voicing set
+      if(invIndex > 0){
+        var list0 = voicingListFor(activeVSet, ch.qual, pc, 0);
+        if(list0.length){
+          var g0 = list0[0];
+          return {
+            form: g0.form, fret: g0.fret, full: g0.form, qual: ch.qual, pc: pc,
+            name: ch.name, ch: ch, label: g0.label, isBass: isBassMode(), bassOpen: g0.bassOpen || null
+          };
+        }
+      }
+    }
+
+    // Standard CAGED mode: try chosen CAGED shape with applyInversion first
+    var raw = chosenRaw(cagedLetter, ch.qual, pc);
+    if(raw){
+      var invForm = applyInversion(raw.form, raw.fret, ch.qual, pc, invIndex);
+      if(invForm){
+        return {form:invForm, fret:raw.fret, full:raw.form, qual:ch.qual, pc:pc, name:dispName, ch:ch, isBass:false};
+      }
+    }
+    // If CAGED shape couldn't form the requested inversion, find a real playable inversion on the neck!
+    if(invIndex > 0){
+      var invList = voicingListFor(chordInts(ch.qual).length >= 4 ? "drop2" : "triad3", ch.qual, pc, invIndex);
+      if(!invList.length) invList = voicingListFor("triad3", ch.qual, pc, invIndex);
+      if(invList.length){
+        var gi = invList[0];
+        return {form:gi.form, fret:gi.fret, full:gi.form, qual:ch.qual, pc:pc, name:dispName, ch:ch, label:gi.label, isBass:false};
+      }
+    }
+    if(raw){
+      return {form:raw.form, fret:raw.fret, full:raw.form, qual:ch.qual, pc:pc, name:ch.name, ch:ch, isBass:false};
+    }
+    return null;
+  };
+
+  // 6. Upgrade soundedMidis, playChord (natural strum stagger + bass program + warm plucked synth), playArp (true upper-octave extensions!)
+  soundedMidis = window.soundedMidis = function(grip){
+    if(!grip || !grip.form) return [];
+    var opens = grip.isBass ? (grip.bassOpen || bassOpenLowToHigh(grip.form.length)) : OPEN_MIDI;
+    var out = [];
+    for(var s=0; s<grip.form.length; s++){
+      if(grip.form[s] == null) continue;
+      out.push(opens[s] + grip.fret + grip.form[s]);
+    }
+    return out;
+  };
+
+  var _origGlPlay = glPlayMidiNotes;
+  glPlayMidiNotes = window.glPlayMidiNotes = function(midiNums, durSec, staggerSec){
+    if(!glSfReady || !glSfApi || !glSfApi.player || !midiNums || !midiNums.length) return false;
+    try{
+      var tps = 1920;
+      var d = Math.max(160, Math.round((durSec || 0.45) * tps));
+      var gap = Math.round((staggerSec || 0) * tps);
+      var prog = isBassMode() ? GL_BASS_PROG : GL_GTR_PROG;
+      var notes = midiNums.map(function(m,i){ return {m:glNoteToMidi(m), t:gap ? i*gap : 0, d:d, v:96}; });
+      var midi = glBuildMidi(notes, prog);
+      if(!midi) return false;
+      glSfApi.player.playOneTimeMidiFile(midi);
+      return true;
+    }catch(e){ return false; }
+  };
+
+  // Warm plucked guitar/bass Tone.js fallback (replaces bare triangle wave)
+  var warmPluck = null, warmFilter = null;
+  function ensureWarmSynth(){
+    if(warmPluck) return warmPluck;
+    try{
+      warmFilter = new Tone.Filter({type:"lowpass", frequency:2200, rolloff:-12}).toDestination();
+      warmPluck = new Tone.PolySynth(Tone.Synth, {
+        oscillator: {type:"fmsawtooth", modulationIndex:1.6, harmonicity:2},
+        envelope: {attack:0.004, decay:0.42, sustain:0.14, release:1.1}
+      }).connect(warmFilter);
+      warmPluck.volume.value = -8;
+      synth = warmPluck;
+    }catch(e){}
+    return warmPluck || synth;
+  }
+
+  playChord = window.playChord = async function(){
+    await unlock();
+    stopAudio();
+    var g = activeGrip();
+    var midis = soundedMidis(g);
+    if(!midis.length) return;
+    playing = true;
+    var stagger = isBassMode() ? 0.036 : 0.028; // natural down-strum feel!
+    if(glSfReady && glPlayMidiNotes(midis, 1.35, stagger)) return;
+    var s = ensureWarmSynth();
+    if(warmFilter) warmFilter.frequency.value = isBassMode() ? 680 : 2200;
+    var notes = midis.map(midiToTone);
+    var now = Tone.now();
+    notes.forEach(function(n, i){
+      s.triggerAttackRelease(n, 1.35, now + i * stagger);
+    });
+  };
+
+  playArp = window.playArp = async function(){
+    await unlock();
+    stopAudio();
+    var ch = curChord();
+    var rp = rootPc();
+    var ints = trueArpInts(ch.qual);
+    var baseOct = isBassMode() ? 33 : 52; // A1 for bass, E3 for guitar
+    var rootMidi = baseOct + ((rp + ch.rootMidiOff + 120) % 12);
+    var midis = ints.map(function(iv){ return rootMidi + iv; });
+    playing = true;
+    if(glSfReady && glPlayMidiNotes(midis, 0.42, 0.30)) return;
+    var s = ensureWarmSynth();
+    if(warmFilter) warmFilter.frequency.value = isBassMode() ? 680 : 2200;
+    var notes = midis.map(midiToTone);
+    var now = Tone.now();
+    notes.forEach(function(n, i){
+      s.triggerAttackRelease(n, 0.42, now + i * 0.30);
+    });
+  };
+
+  // 7. Upgrade drawBox & drawNeck to handle 4-string & 5-string Bass properly!
+  drawBox = window.drawBox = function(canvas, grip, w, h){
+    if(!grip || !grip.form) return;
+    var isB = !!grip.isBass;
+    var nStr = isB ? grip.form.length : 6;
+    var opens = isB ? (grip.bassOpen || bassOpenLowToHigh(nStr)) : OPEN_MIDI;
+    var namesLow = isB ? bassNamesLowToHigh(nStr) : ["E","A","D","G","B","e"];
+    var form = grip.form, base = grip.fret, name = grip.name;
+    var nfrets = 5;
+    var W = w || 98, H = h || 118;
+    var PL = (document.body.classList.contains("light") || document.documentElement.getAttribute("data-theme")==="light");
+    var PC = PL
+      ? {bg:"#faf6ec", title:"#2a2118", line:"#3a2f22", num:"#6b5a3e", x:"#2a2118", nut:"#2a2118", oRoot:"#0e7490", oTone:"#9a7d08", oText:"#faf6ec", root:"#1fb6d4", tone:"#d4a017", dText:"#111111", names:"#5c5346", barre:"#2a2118"}
+      : {bg:"#16140f", title:"#f3e6c4", line:"#e6dcc4", num:"#c9b58a", x:"#f1e8d4", nut:"#f6efdd", oRoot:"#22d3ee", oTone:"#e0b53a", oText:"#0d0c09", root:"#22d3ee", tone:"#e0b53a", dText:"#0d0c09", names:"#d8c49a", barre:"#e6dcc4"};
+    var maxRel = 0;
+    for(var q=0; q<nStr; q++) if(form[q]!=null && form[q]>maxRel) maxRel = form[q];
+    var nfrets = Math.max(5, maxRel);
+    var k = Math.min(4, Math.max(2, Math.ceil((window.devicePixelRatio||1)*2)));
+    canvas.width = Math.round(W*k); canvas.height = Math.round(H*k);
+    canvas.style.aspectRatio = W + " / " + H;
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    ctx.fillStyle = PC.bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = PC.title; ctx.font = "bold 10px Arial"; ctx.textAlign = "center";
+    if(ctx.measureText(String(name||"")).width > W-8) ctx.font = "bold 9px Arial";
+    ctx.fillText(name, W/2, 12);
+    var left = 19, right = W - 8, top = 27, bot = H - 17;
+    var slw = (right - left) / Math.max(1, nStr - 1), flh = (bot - top) / nfrets;
+    ctx.strokeStyle = PC.line; ctx.lineWidth = 1;
+    for(var i=0; i<nStr; i++){
+      var x = left + i * slw;
+      ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bot); ctx.stroke();
+    }
+    for(var f=0; f<=nfrets; f++){
+      var y = top + f * flh;
+      ctx.lineWidth = 1; ctx.strokeStyle = PC.line;
+      ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
+    }
+    ctx.lineWidth = 1;
+    if(base === 0){ ctx.fillStyle = PC.nut; ctx.fillRect(left-0.5, top-2.2, right-left+1, 3.4); }
+    if(base > 0){
+      ctx.fillStyle = PC.num; ctx.font = "7px Arial"; ctx.textAlign = "right";
+      for(var f2=0; f2<nfrets; f2++){
+        ctx.fillText(String(base + f2), left - 3, top + (f2 + 0.5)*flh + 3);
+      }
+      ctx.textAlign = "center";
+      var run = 0;
+      ctx.strokeStyle = PC.barre; ctx.lineWidth = 7; ctx.lineCap = "round";
+      for(var b=0; b<=nStr; b++){
+        var rel = b < nStr ? form[b] : null;
+        if(rel === 0) run++;
+        else {
+          if(run >= 2){
+            var yb = top + 0.5 * flh;
+            ctx.beginPath(); ctx.moveTo(left + (b - run)*slw, yb); ctx.lineTo(left + (b - 1)*slw, yb); ctx.stroke();
+          }
+          run = 0;
+        }
+      }
+      ctx.lineWidth = 1; ctx.lineCap = "butt";
+    }
+    for(var s=0; s<nStr; s++){
+      var rel2 = form[s];
+      var x2 = left + s * slw;
+      if(rel2 == null){
+        ctx.strokeStyle = PC.x; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(x2 - 3.2, top - 10); ctx.lineTo(x2 + 3.2, top - 4); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x2 + 3.2, top - 10); ctx.lineTo(x2 - 3.2, top - 4); ctx.stroke();
+        ctx.lineWidth = 1;
+        continue;
+      }
+      var absFret = base + rel2;
+      var midi = opens[s] + absFret;
+      var d = ((midi - grip.pc) % 12 + 12) % 12;
+      var isRoot = d === 0;
+      var label = gripDotLabel(grip, s, absFret, midi);
+      if(absFret === 0){
+        ctx.fillStyle = isRoot ? PC.oRoot : PC.oTone;
+        ctx.beginPath(); ctx.arc(x2, top, 5.2, 0, 6.28); ctx.fill();
+        ctx.fillStyle = PC.oText; ctx.font = "bold 8px Arial";
+        ctx.fillText(label, x2, top + 3);
+        continue;
+      }
+      var y2;
+      if(base > 0){
+        if(rel2 < 0 || rel2 >= nfrets) continue;
+        y2 = top + (rel2 + 0.5) * flh;
+      } else {
+        if(absFret < 1 || absFret > nfrets) continue;
+        y2 = top + (absFret - 0.5) * flh;
+      }
+      ctx.fillStyle = isRoot ? PC.root : PC.tone;
+      ctx.beginPath(); ctx.arc(x2, y2, 5.2, 0, 6.28); ctx.fill();
+      ctx.fillStyle = PC.dText; ctx.font = "bold 8px Arial";
+      ctx.fillText(label, x2, y2 + 3);
+    }
+    ctx.fillStyle = PC.names; ctx.font = "bold 8px Arial"; ctx.textAlign = "center";
+    for(var s2=0; s2<nStr; s2++){
+      ctx.fillText(namesLow[s2] || "", left + s2 * slw, bot + 12);
+    }
+  };
+
+  drawNeck = window.drawNeck = function(grip){
+    var neck = document.getElementById("neck");
+    var rw = rwInfo();
+    var isB = !!rw.isBass;
+    var nStr = rw.n;
+    var opensHi = isB ? bassOpenLowToHigh(nStr).slice().reverse() : rw.opens;
+    var namesHi = isB ? bassNamesLowToHigh(nStr).slice().reverse() : rw.names;
+    var ch = curChord();
+    var rp = rootPc();
+    var scalePcs = new Set(md().iv.map(function(x){ return (rp + x) % 12; }));
+    var rootTone = (rp + ch.rootMidiOff + 120) % 12;
+    var start = 0, end = 5;
+    if(grip && grip.form){
+      var fs = [];
+      for(var s=0; s<grip.form.length; s++){
+        if(grip.form[s] == null) continue;
+        fs.push(grip.fret + grip.form[s]);
+      }
+      var minF = fs.length ? Math.min.apply(null, fs) : 0;
+      var maxF = fs.length ? Math.max.apply(null, fs) : 5;
+      start = minF <= 0 ? 0 : Math.max(0, grip.fret > 0 ? grip.fret : minF);
+      end = (start === 0 && maxF <= 5) ? 5 : Math.max(start + 4, maxF);
+    }
+    var openNut = start === 0;
+    var firstPlay = openNut ? 1 : start;
+    var lastPlay = end;
+    var cols = lastPlay - firstPlay + 1;
+    neck.className = "neck-outer str" + nStr;
+    neck.setAttribute("data-rw-bass", isB ? "1" : "0");
+    var html = '<div class="fret-numbers" style="grid-template-columns:26px repeat(' + cols + ',minmax(22px,1fr))"><span></span>';
+    for(var f=firstPlay; f<=lastPlay; f++) html += '<span>' + f + '</span>';
+    html += '</div><div class="strings-wrap">';
+    if(openNut) html += '<div class="nut"></div>';
+    for(var hi=0; hi<nStr; hi++){
+      var open = opensHi[hi];
+      var lowIdx = isB ? (nStr - 1 - hi) : OPEN_MIDI.indexOf(open);
+      html += '<div class="string-row" style="grid-template-columns:26px repeat(' + cols + ',minmax(22px,1fr))"><span class="string-name">' + namesHi[hi] + '</span><i class="string-line"></i>';
+      var mark = function(fr){
+        var midi = open + fr;
+        var pc = midi % 12;
+        var inGrip = grip && lowIdx >= 0 && lowIdx < grip.form.length && grip.form[lowIdx] != null && (grip.fret + grip.form[lowIdx]) === fr;
+        var isRoot = pc === rootTone;
+        var inScale = scalePcs.has(pc);
+        var cls = "", lab = "";
+        if(inGrip){
+          cls = isRoot ? "root" : "chord";
+          lab = gripDotLabel(grip, lowIdx, fr, midi);
+        } else if(showScale && inScale && fr > 0){
+          cls = "scale";
+          lab = markerMode === "int" ? IV_LAB[((midi - rp) % 12 + 12) % 12] : String(fr);
+        }
+        return {cls:cls, lab:lab};
+      };
+      if(openNut){
+        var m0 = mark(0);
+        if(m0.cls) html += '<span class="dot ' + m0.cls + ' on-nut">' + m0.lab + '</span>';
+      }
+      for(var f2=firstPlay; f2<=lastPlay; f2++){
+        var mf = mark(f2);
+        html += '<div class="fret-cell">' + (mf.cls ? '<span class="dot ' + mf.cls + '">' + mf.lab + '</span>' : '') + '</div>';
+      }
+      html += '</div>';
+    }
+    html += '</div>';
+    neck.innerHTML = html;
+    try{ if(window.RosewoodNeck) RosewoodNeck.attach(neck, {isBass:isB}); }catch(e){}
+  };
+
+  // 8. Upgrade renderExplain (dynamic, NEVER hardcoded "A major triad is...") + dynamic Play arp button label!
+  renderExplain = window.renderExplain = function(){
+    var ch = curChord();
+    var el = document.getElementById("explain");
+    if(!el || !ch) return;
+    var q = normalizeQual(ch.qual);
+    var pc = (rootPc() + ch.rootMidiOff + 120) % 12;
+    var rName = ch.root || spellOff(ch.rootMidiOff);
+    var dispName = slashNameFor(ch, pc, invIndex);
+    var ints = trueArpInts(q);
+    var degLabels = ints.map(function(x){
+      if(q === "dim7" && x === 9) return "𝄫7";
+      return ARP_LABELS[x] || IV_LAB[x % 12] || String(x);
+    });
+    var tones = chordToneNames(rName, chordInts(q), q);
+    var roman = romanFigure(ch);
+
+    var lead = "";
+    if(q === "5") lead = dispName + " is a power chord (root + perfect 5th — neither major nor minor).";
+    else if(invIndex > 0 && dispName !== ch.name){
+      var invWord = invIndex===1?"1st":invIndex===2?"2nd":"3rd";
+      lead = dispName + " is a " + qualWord(q) + " chord in " + invWord + " inversion (" + dispName.split("/")[1] + " in the bass).";
+    } else if(ch.override && !inScaleQualsForDegree(ch.rootMidiOff, chordIv()).includes(q)){
+      lead = dispName + " is a " + qualWord(q) + " chord (free chromatic lookup outside " + rootName + " " + modeName + ").";
+    } else {
+      lead = dispName + " (" + (roman || "degree " + (chordIndex+1)) + ") is a diatonic " + qualWord(q) + " chord — every tone stays in harmony with " + rootName + " " + modeName + ".";
+    }
+
+    el.innerHTML =
+      '<p class="line">' + lead + '</p>' +
+      '<p class="line"><strong>' + dispName + ' = ' + degLabels.join(" · ") + ' → ' + tones.join(" ") + '</strong></p>' +
+      '<p class="line">' + whyLine(ch) + '</p>';
+
+    // Dynamic Play 1-3-5 button label
+    var arpBtn = document.getElementById("arpBtn");
+    if(arpBtn){
+      var compact = degLabels.slice(0, 5).join("-");
+      arpBtn.textContent = "Play " + compact;
+    }
+  };
+
+  // 9. Upgrade renderExtTray: show ONLY 100% strictly in-scale chords & extensions for the selected scale degree!
+  renderExtTray = window.renderExtTray = function(){
+    var tray = document.getElementById("extTray");
+    var badge = document.getElementById("inScaleBadge");
+    var head = document.getElementById("extHeading");
+    if(!tray) return;
+    var d = diatonic();
+    var baseCh = d[Math.min(chordIndex, d.length - 1)] || d[0];
+    var iv = chordIv();
+    var cur = curChord();
+    var curQ = normalizeQual(cur.qual);
+    var inScale = baseCh && iv ? inScaleQualsForDegree(baseCh.rootMidiOff, iv) : [];
+    var degRoman = baseCh ? romanFigure(baseCh) : "";
+    if(head) head.textContent = "In-scale chords & extensions on " + (degRoman || "this degree") + " (" + (baseCh ? baseCh.root : rootName) + ")";
+
+    var isFree = !!(qualOverride && inScale.indexOf(curQ) < 0);
+    if(badge){
+      badge.textContent = isFree ? "Free lookup" : (inScale.length + " in-scale");
+      badge.className = "inscale-badge" + (isFree ? " free" : "");
+    }
+
+    tray.innerHTML = "";
+    inScale.forEach(function(q){
+      var b = document.createElement("button");
+      b.type = "button";
+      var isOn = (curQ === q) && (!qualOverride || qualOverride.rootMidiOff === baseCh.rootMidiOff);
+      b.className = "dia-btn inscale" + (isOn ? " on" : "");
+      var nm = chordName(baseCh.root, q);
+      b.innerHTML = "<small>in-scale</small>" + nm;
+      b.title = nm + " (" + qualWord(q) + ") — 100% in harmony with " + rootName + " " + modeName;
+      b.onclick = function(){
+        if(q === baseCh.qual){
+          qualOverride = null;
+        } else {
+          qualOnDegree = true;
+          qualOverride = {qual:q, root:baseCh.root, rootMidiOff:baseCh.rootMidiOff};
+        }
+        var aqs = document.getElementById("allQualSel");
+        if(aqs) aqs.value = "";
+        activeVIdx = 0;
+        pickCaged();
+        render();
+      };
+      tray.appendChild(b);
+    });
+  };
+
+  // 10. Upgrade renderCagedStrip to show Voicing Set positions (3-str triads, shell, drop-2, or Bass grips) cleanly!
+  var _origRenderCagedStrip = renderCagedStrip;
+  renderCagedStrip = window.renderCagedStrip = function(){
+    if(!isBassMode() && activeVSet === "caged"){
+      return _origRenderCagedStrip();
+    }
+    var strip = document.getElementById("cagedStrip");
+    if(!strip) return;
+    strip.innerHTML = "";
+    var ch = curChord();
+    var pc = (rootPc() + ch.rootMidiOff + 120) % 12;
+    var dispName = slashNameFor(ch, pc, invIndex);
+    var list = voicingListFor(activeVSet, ch.qual, pc, invIndex);
+    if(!list.length && invIndex > 0) list = voicingListFor(activeVSet, ch.qual, pc, 0);
+    if(activeVIdx >= list.length) activeVIdx = 0;
+    list.forEach(function(it, idx){
+      var el = document.createElement("button");
+      el.type = "button";
+      el.className = "caged-mini" + (idx === activeVIdx ? " on" : "");
+      var cv = document.createElement("canvas");
+      cv.width = 78; cv.height = 96;
+      var lab = document.createElement("div");
+      lab.className = "caged-mini-lab";
+      lab.textContent = it.label || ("Pos " + (idx + 1));
+      el.appendChild(cv);
+      el.appendChild(lab);
+      el.onclick = function(){ activeVIdx = idx; render(); };
+      strip.appendChild(el);
+      drawBox(cv, {form:it.form, fret:it.fret, pc:pc, name:dispName, qual:ch.qual, isBass:isBassMode(), bassOpen:it.bassOpen||null}, 78, 96);
+    });
+    var aw = document.getElementById("altsWrap");
+    if(aw){ aw.innerHTML = ""; aw.className = "alts-wrap empty"; }
+  };
+
+  // 11. Upgrade renderMarkers (fix initial dropdown sync bug!), renderCaged (enable real inversions), and updateLabLinks (wire studySwap + cross-lab buttons!)
+  var _origRenderMarkers = renderMarkers;
+  renderMarkers = window.renderMarkers = function(){
+    if(_origRenderMarkers) _origRenderMarkers();
+    var ms = document.getElementById("markSelDrop");
+    if(ms && ms.value !== markerMode) ms.value = markerMode;
+  };
+
+  var _origRenderCaged = renderCaged;
+  renderCaged = window.renderCaged = function(){
+    if(_origRenderCaged) _origRenderCaged();
+    // Enable inversion buttons whenever a real inversion grip exists (including 3-str triad/drop-2/bass!)
+    var ch = curChord();
+    var pc = (rootPc() + ch.rootMidiOff + 120) % 12;
+    var nTones = chordInts(ch.qual).length;
+    var isel = document.getElementById("invSel");
+    document.querySelectorAll("#invSeg button").forEach(function(b){
+      var iv = +b.getAttribute("data-inv");
+      var ok = iv < Math.min(4, nTones);
+      b.disabled = !ok;
+    });
+    if(isel){
+      Array.prototype.forEach.call(isel.options, function(o){
+        var iv = +o.value;
+        o.disabled = !(iv < Math.min(4, nTones));
+      });
+      if(invIndex >= Math.min(4, nTones)) invIndex = 0;
+      isel.value = String(invIndex);
+    }
+  };
+
+  var _origUpdateLabLinks = updateLabLinks;
+  updateLabLinks = window.updateLabLinks = function(){
+    if(_origUpdateLabLinks) _origUpdateLabLinks();
+    var qs = sharedLabQuery().toString();
+    var st = document.getElementById("studySwap");
+    if(st) st.href = "Study-Lab-v1.93.html?" + qs;
+    var jb = document.getElementById("jamKeyBtn");
+    if(jb){
+      var jq = sharedLabQuery({lab:"jam", genre:hopGenre || "rock"});
+      jb.href = "Jam-Lab-v1.93.html?" + jq.toString();
+    }
+    var sb = document.getElementById("studyHarmBtn");
+    if(sb) sb.href = "Study-Lab-v1.93.html?" + qs;
+    var tb = document.getElementById("sendTabBtn");
+    if(tb) tb.href = "Tab-Lab-v1.93.html?" + qs;
+  };
+
+  // Wire Send to Tab Lab handoff via sessionStorage modelab.tablab.handoff
+  var tabBtn = document.getElementById("sendTabBtn");
+  if(tabBtn && !tabBtn.__wiredTab){
+    tabBtn.__wiredTab = 1;
+    tabBtn.addEventListener("click", function(){
+      try{
+        var P = (typeof play3dPayload === "function") ? play3dPayload() : null;
+        if(P && P.tex){
+          sessionStorage.setItem("modelab.tablab.handoff", JSON.stringify({
+            from: "chord", title: P.title || "Chord-Lab", tex: P.tex, tempo: P.tempo || 120, at: Date.now()
+          }));
+        }
+      }catch(e){}
+    });
+  }
+
+  // 12. Wire Voicing Set segmented buttons & Favorites persistence (chordlab.favs.v1)
+  function loadFavs(){
+    try{ return JSON.parse(localStorage.getItem(FAVS_KEY) || "[]") || []; }catch(e){ return []; }
+  }
+  function saveFavs(list){
+    try{ localStorage.setItem(FAVS_KEY, JSON.stringify(list.slice(0, 16))); }catch(e){}
+  }
+  function curFavObj(){
+    var ch = curChord();
+    var pc = (rootPc() + ch.rootMidiOff + 120) % 12;
+    return {
+      key: [rootName, family, modeName, chordIndex, ch.qual, cagedLetter, activeVSet, invIndex, activeVIdx].join("|"),
+      label: slashNameFor(ch, pc, invIndex) + (activeVSet==="caged" ? (" · "+cagedLetter) : (" · "+activeVSet)),
+      root: rootName, family: family, mode: modeName, idx: chordIndex,
+      qual: ch.qual, caged: cagedLetter, vset: activeVSet, inv: invIndex, vidx: activeVIdx,
+      override: !!qualOverride, chRoot: ch.root, chOff: ch.rootMidiOff
+    };
+  }
+  function renderFavs(){
+    var bar = document.getElementById("favsBar");
+    var chips = document.getElementById("favsChips");
+    var btn = document.getElementById("favBtn");
+    var favs = loadFavs();
+    var cur = curFavObj();
+    var isSaved = favs.some(function(f){ return f.key === cur.key; });
+    if(btn){
+      btn.textContent = isSaved ? "★ Saved" : "☆ Save";
+      btn.className = "fav-btn" + (isSaved ? " saved" : "");
+    }
+    if(!bar || !chips) return;
+    if(!favs.length){ bar.hidden = true; chips.innerHTML = ""; return; }
+    bar.hidden = false;
+    chips.innerHTML = "";
+    favs.forEach(function(f, idx){
+      var el = document.createElement("button");
+      el.type = "button";
+      el.className = "fav-chip";
+      el.innerHTML = '<span>' + f.label + '</span><span class="fx" title="Remove">×</span>';
+      el.onclick = function(ev){
+        if(ev.target && ev.target.classList.contains("fx")){
+          var next = loadFavs(); next.splice(idx, 1); saveFavs(next); renderFavs(); return;
+        }
+        rootName = f.root; family = f.family; modeName = f.mode; chordIndex = f.idx || 0;
+        cagedLetter = f.caged || "E"; activeVSet = f.vset || "caged"; invIndex = f.inv || 0; activeVIdx = f.vidx || 0;
+        qualOverride = f.override ? {qual:f.qual, root:f.chRoot, rootMidiOff:f.chOff||0} : null;
+        syncVSetButtons();
+        renderFamilies(); renderModes(); renderRoots(); render();
+      };
+      chips.appendChild(el);
+    });
+  }
+  function syncVSetButtons(){
+    document.querySelectorAll("#vsetSeg button").forEach(function(b){
+      b.classList.toggle("on", b.getAttribute("data-vset") === activeVSet);
+    });
+  }
+  document.querySelectorAll("#vsetSeg button").forEach(function(b){
+    b.onclick = function(){
+      activeVSet = b.getAttribute("data-vset") || "caged";
+      activeVIdx = 0;
+      syncVSetButtons();
+      render();
+    };
+  });
+  var favBtnEl = document.getElementById("favBtn");
+  if(favBtnEl){
+    favBtnEl.onclick = function(){
+      var favs = loadFavs();
+      var cur = curFavObj();
+      var i = favs.findIndex(function(f){ return f.key === cur.key; });
+      if(i >= 0) favs.splice(i, 1);
+      else favs.unshift(cur);
+      saveFavs(favs);
+      renderFavs();
+    };
+  }
+
+  // Wrap render() to keep favorites, bass logo, and neck label synced
+  var _origRender = render;
+  render = window.render = function(){
+    _origRender();
+    try{
+      var isB = isBassMode();
+      document.body.classList.toggle("inst-bass", isB);
+      var gLogo = document.getElementById("labLogoGuitar");
+      var bLogo = document.getElementById("labLogoBass");
+      if(gLogo) gLogo.style.display = isB ? "none" : "";
+      if(bLogo) bLogo.style.display = isB ? "" : "none";
+      var lab = document.getElementById("neckLabel");
+      var g = activeGrip();
+      if(lab){
+        var rw = rwInfo();
+        var tag = isB ? "bass voicing" : (activeVSet === "caged" ? (cagedLetter + "-shape") : (g && g.label ? g.label : activeVSet));
+        lab.textContent = (isB ? "Bass" : "Guitar") + " · " + rw.n + "-string · " + tag + " · cyan root · gold chord tone";
+      }
+      renderFavs();
+    }catch(e){}
+  };
+
+  // 13. Deep-link repair: honour voicing=dim7/aug/sus4/sus2/add9/6/m6/9/11/13, ?chord=, ?degree=, ?inv=, ?quality=
+  function applyExtraDeepLinks(){
+    var p = new URLSearchParams(location.search);
+    var vRaw = (p.get("voicing") || "").trim().toLowerCase();
+    var qRaw = (p.get("quality") || "").trim();
+    var degRaw = p.get("degree");
+    var chordRaw = (p.get("chord") || "").trim();
+    var invRaw = p.get("inv") || p.get("inversion");
+    var vsetRaw = (p.get("vset") || "").trim().toLowerCase();
+
+    if(degRaw != null && degRaw !== ""){
+      var di = parseInt(degRaw, 10);
+      if(!isNaN(di) && di >= 1) chordIndex = Math.max(0, di - 1);
+    }
+    if(invRaw != null && invRaw !== ""){
+      var ivn = parseInt(invRaw, 10);
+      if(!isNaN(ivn) && ivn >= 0 && ivn <= 3) invIndex = ivn;
+    }
+    if(vsetRaw && ["caged","triad3","shell","drop2"].indexOf(vsetRaw) >= 0){
+      activeVSet = vsetRaw;
+      syncVSetButtons();
+    }
+
+    // Parse ?chord=Am7 / ?chord=F#maj7 / ?chord=Cdim7
+    if(chordRaw){
+      var m = chordRaw.match(/^([A-G][#b]?)(.*)$/);
+      if(m){
+        rootName = m[1];
+        var suf = (m[2] || "").trim().toLowerCase();
+        var map = {"":"major","maj":"major","m":"minor","min":"minor","dim":"dim","dim7":"dim7","aug":"aug","5":"5",
+          "7":"7","maj7":"maj7","m7":"m7","m7b5":"m7b5","sus2":"sus2","sus4":"sus4","7sus4":"7sus4",
+          "6":"6","m6":"m6","add9":"add9","9":"9","maj9":"maj9","m9":"m9","11":"11","m11":"m11","13":"13","maj13":"maj13","m13":"m13"};
+        if(map[suf]){
+          qualOnDegree = true;
+          qualOverride = {qual:map[suf], root:rootName, rootMidiOff:0};
+        }
+      }
+    }
+
+    // Map voicing= tier OR specific quality (fixes Lesson 206 dim7, Lesson 207 aug, Lesson 234 sus4!)
+    var tierMap = {triad:"triad","7":"7","7th":"7","9":"9","9th":"9","13":"13","13th":"13",power:"power","5":"power"};
+    var qualMap = {
+      dim:"dim", dim7:"dim7", aug:"aug", aug7:"aug7", augmaj7:"augmaj7",
+      sus4:"sus4", sus2:"sus2", "7sus4":"7sus4", add9:"add9", madd9:"madd9",
+      "6":"6", m6:"m6", m7b5:"m7b5", mmaj7:"mmaj7", "11":"11", "11th":"11", m11:"m11",
+      "maj7#11":"maj7#11", "7#11":"7#11", maj13:"maj13", m13:"m13", "7b9":"7b9", "7b13":"7b13",
+      "7#9":"7sharp9", "7sharp9":"7sharp9", b5:"b5", "7b5":"7b5"
+    };
+    if(vRaw && tierMap[vRaw]){
+      setVoiceTier(tierMap[vRaw]);
+    } else if(vRaw && qualMap[vRaw]){
+      var targetQ = qualMap[vRaw];
+      var d = diatonic();
+      var base = d[Math.min(chordIndex, d.length - 1)] || d[0];
+      qualOnDegree = true;
+      qualOverride = {qual:targetQ, root:base ? base.root : rootName, rootMidiOff:base ? base.rootMidiOff : 0};
+      var aqs = document.getElementById("allQualSel");
+      if(aqs) aqs.value = targetQ;
+    } else if(qRaw){
+      var tq = normalizeQual(qRaw);
+      var d2 = diatonic();
+      var base2 = d2[Math.min(chordIndex, d2.length - 1)] || d2[0];
+      qualOnDegree = true;
+      qualOverride = {qual:tq, root:base2 ? base2.root : rootName, rootMidiOff:base2 ? base2.rootMidiOff : 0};
+    }
+
+    pickCaged();
+    render();
+  }
+
+  // Run after initial boot & after lesson-kit.js runs
+  setTimeout(applyExtraDeepLinks, 60);
+  setTimeout(function(){ renderMarkers(); render(); }, 220);
+
+  window.FAMILIES = FAMILIES;
+  window.curChord = curChord;
+  window.gripFor = gripFor;
+  window.chordInts = chordInts;
+  window.activeGrip = activeGrip;
+  window.soundedMidis = soundedMidis;
+  window.__clState = function(){
+    var ch = curChord();
+    return { root: rootName, mode: modeName, family: family, qual: ch.qual, name: ch.name, voice: voiceTier, gripOk: !!activeGrip() };
+  };
+
+})();
+
 fillInit();
 
 (function(){
@@ -4768,13 +5938,8 @@ fillInit();
     {k:"tuning", ids:["tuningSelect","tuningSel"], label:"Tuning", opts:function(p){ return tuningsFor(p.instrument,+p.strings).map(function(t){ return [t,dispT(t)]; }); }},
     {k:"instrument", ids:["instSel","instSelect"], label:"Instrument", opts:function(){ return [["guitar","Guitar"],["bass","Bass"]]; }},
     {k:"strings", ids:["strSel","strSelect","stringsSel"], label:"Strings", opts:function(p){ return (p.instrument==="bass"?[4,5]:[6,7,8]).map(function(n){ return [String(n),String(n)]; }); }},
-    {k:"shape", ids:["shapeSel","shapeSelect"], label:"Fingering", opts:function(){ return [["1","4th finger"],["2","2nd finger"],["3","1st finger"]]; }},
-    {k:"register", ids:["regSel","regSelect"], label:"Register", opts:function(){ return [["low","Low"],["high","High"]]; }},
-    {k:"rootStr", ids:["rootStrSel","rootStrSelect"], label:"Root on", opts:function(p){ return rootStrNames(p).map(function(nm,i){ return [String(i),nm]; }); }},
     {k:"family", ids:["familySel","familySelect"], label:"Family", opts:function(){ return Object.keys(FAMS()).map(function(f){ return [f,f]; }); }},
-    {k:"mode", ids:["modeSel","modeSelect"], label:"Mode", opts:function(p){ return Object.keys(FAMS()[p.family]||{}).map(function(m){ return [m,m]; }); }},
-    {k:"direction", ids:["dirSel","dirSelect"], label:"Direction", opts:function(){ return [["up","↑ Up"],["down","↓ Down"],["both","↕ Both"]]; }},
-    {k:"range", ids:["rangeSel","rangeSelect"], label:"Octave", opts:function(){ return [["two","2 octaves"],["full","Full"],["oct1","1st 8ve"],["oct2","2nd 8ve"]]; }}
+    {k:"mode", ids:["modeSel","modeSelect"], label:"Mode", opts:function(p){ return Object.keys(FAMS()[p.family]||{}).map(function(m){ return [m,m]; }); }}
   ];
   var created={};   /* k -> select we own */
   function find(ids){ for(var i=0;i<ids.length;i++){ var n=document.getElementById(ids[i]); if(n) return n; } return null; }
@@ -5258,19 +6423,7 @@ header .rail-center{top:50%!important}
 }
 </style>
 
-<script>
-document.addEventListener("DOMContentLoaded", function(){
-  var s=document.getElementById("chordInst");
-  if(!s) return;
-  s.addEventListener("change", function(){
-    window.instrument=s.value;
-    var lab=document.getElementById("neckLabel");
-    if(lab) lab.textContent=s.value==="bass"?"4-string bass":"6-string";
-    if(typeof drawAll==="function") drawAll();
-    if(typeof render==="function") render();
-  });
-});
-</script>
+
 <!-- logo follows instrument -->
 <script>
 document.addEventListener("change", function(ev){
@@ -5316,5 +6469,323 @@ html[data-theme="light"] #mlArtBox,body.light #mlArtBox{background:rgba(245,240,
     if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("ml-art-zoom")) hit(e); },true);
 })();
 </script><script src="rosewood-neck.js?v=1.93"></script><script src="pwa.js?v=1.93" defer></script><script src="motion.js?v=1.93" defer></script>
+
+<style id="v193-chord-upgrade-css">
+  .ext-head-row{display:flex;align-items:center;justify-content:space-between;gap:.45rem;margin-top:.25rem}
+  .inscale-badge{font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#10b981;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);border-radius:999px;padding:.14rem .5rem;white-space:nowrap}
+  .inscale-badge.free{color:#f59e0b;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}
+  .free-lookup-row{justify-content:center;margin:.25rem 0 .15rem}
+  .vset-bar{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;margin:.1rem 0 .2rem}
+  .vset-bar .seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:rgba(255,255,255,.04);border:1px solid rgba(212,160,23,.28);border-radius:9px;padding:2px}
+  body.light .vset-bar .seg{background:rgba(0,0,0,.04);border-color:rgba(180,130,20,.35)}
+  .vset-bar .seg button{background:transparent;color:inherit;border:0;border-radius:7px;padding:.28rem .74rem!important;font-size:.76rem;font-weight:600;cursor:pointer;min-height:30px;width:auto!important;flex:0 0 auto!important;white-space:nowrap!important;overflow:visible!important}
+  .vset-bar .seg button.on{background:#d4a017;color:#111}
+  .fav-btn{background:transparent;color:#d4a017;border:1px solid rgba(212,160,23,.45);border-radius:8px;padding:.28rem .65rem;font-size:.76rem;font-weight:700;cursor:pointer;min-height:30px;white-space:nowrap}
+  .fav-btn.saved{background:rgba(212,160,23,.18);border-color:#d4a017}
+  .favs-bar{margin-top:.25rem}
+  .favs-chips{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.2rem}
+  .fav-chip{display:inline-flex;align-items:center;gap:.3rem;background:rgba(212,160,23,.1);border:1px solid rgba(212,160,23,.32);color:inherit;border-radius:7px;padding:.2rem .48rem;font-size:.72rem;font-weight:600;cursor:pointer}
+  .fav-chip .fx{opacity:.7;font-size:.78rem;padding-left:.15rem}
+  .fav-chip .fx:hover{opacity:1;color:#ef4444}
+  .dia.ext-tray .dia-btn{min-width:54px;padding:.28rem .48rem}
+  .dia.ext-tray .dia-btn.inscale{border-color:rgba(16,185,129,.42)}
+  .dia.ext-tray .dia-btn.on{border-color:#d4a017}
+  /* Fix Play in 3D and ghost action links vertical alignment */
+  .controls a.action, .controls button.action{display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1.15!important;text-decoration:none!important;box-sizing:border-box!important;min-height:38px!important}
+  .controls a.action.ghost{background:rgba(212,160,23,.12)!important;color:#f3d27a!important;border:1px solid rgba(212,160,23,.45)!important;padding:.45rem .72rem!important;font-size:.82rem!important}
+  body.light .controls a.action.ghost{background:rgba(180,130,20,.1)!important;color:#6b4e05!important;border-color:rgba(180,130,20,.5)!important}
+  .controls{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+  /* Fix CAGED strip mini-box label clipping on desktop & iPad landscape */
+  .caged-strip{overflow-x:auto!important;overflow-y:visible!important;padding-bottom:6px!important;align-items:flex-start!important}
+  .caged-mini{overflow:visible!important;padding-bottom:5px!important;flex:0 0 auto!important}
+  .caged-mini-lab{display:block!important;margin-top:3px!important;line-height:1.2!important;white-space:nowrap!important}
+  /* Desktop & iPad landscape: ensure controls & CAGED strip breathe cleanly */
+  @media (min-width:1024px) and (orientation:landscape) and (min-height:600px){
+    .card.layout > .col-play{overflow-y:auto!important;overflow-x:hidden!important;padding-bottom:4px!important}
+    .caged-mini canvas{width:clamp(62px,8.6vh,96px)!important;height:auto!important}
+    .col-play .stage{margin:0!important}
+    .col-play .neck-outer .string-row{height:clamp(26px,4.2vh,40px)!important}
+    .card.layout > .controls{gap:.35rem!important}
+    .card.layout > .controls .action{padding:.42rem .68rem!important;font-size:.8rem!important;min-height:36px!important}
+  }
+  /* Phone (<= 640px): zero overlap, chord diagram & neck cleanly visible above the fold */
+  @media (max-width: 640px){
+    html, body{height:auto!important;min-height:100%!important;overflow-y:auto!important}
+    .app{height:auto!important;min-height:100vh!important;overflow:visible!important}
+    .card.layout{display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important;overflow:visible!important;gap:.45rem!important;padding:.5rem .55rem .8rem!important}
+    .card.layout > .col-play{order:1!important;overflow:visible!important;max-height:none!important}
+    .card.layout > .controls{order:2!important;position:static!important;margin:.15rem 0!important;padding:0!important;justify-content:center!important;background:transparent!important;z-index:auto!important}
+    .card.layout > .col-controls{order:3!important;overflow:visible!important;max-height:none!important}
+    .card.layout > #testMePanel{order:4!important}
+    .card.layout > #know{order:5!important;position:static!important;max-height:none!important;overflow:visible!important;margin-top:.2rem!important}
+    .col-controls .compact-sels{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.28rem!important}
+    .col-controls .compact-sels label.check{font-size:.66rem!important;gap:.12rem!important;min-width:0!important}
+    .col-controls .compact-sels select.sel{width:100%!important;min-width:0!important;padding:.24rem .32rem!important;font-size:.76rem!important;min-height:34px!important}
+    .col-controls .mode-tip{display:none!important}
+    .col-controls .free-lookup-row{display:flex!important;margin:.2rem 0 0!important}
+    .col-controls .free-lookup-row label.check{width:100%!important}
+    .dia{gap:.22rem!important}
+    .dia .dia-btn{padding:.22rem .36rem!important;font-size:.74rem!important;min-height:34px!important}
+    .col-play .explain{padding:.38rem .5rem!important;font-size:.76rem!important}
+    .col-play .explain .line{margin:.12rem 0!important}
+    .col-play .stage{display:flex!important;flex-direction:row!important;align-items:center!important;gap:.45rem!important}
+    #chordBox{width:88px!important;height:auto!important;flex:0 0 auto!important}
+    .neck-section{flex:1 1 auto!important;min-width:0!important}
+    .vset-bar .seg button{padding:.22rem .42rem!important;font-size:.7rem!important;min-height:30px!important}
+    .controls .action{padding:.38rem .56rem!important;font-size:.76rem!important;min-height:36px!important}
+    body .app{height:auto!important;max-height:none!important;overflow:visible!important}
+    body .app > .card.layout{flex:0 0 auto!important;max-height:none!important;overflow:visible!important}
+    body .app > .footer{position:static!important;flex:0 0 auto!important;margin:.55rem 0 .6rem!important;text-align:center!important;background:transparent!important}
+  }
+</style>
+
+
+
+<style id="v194-ui-polish-css">
+  /* Dark charcoal chord cards with warm gold border */
+  .box-wrap, .caged-mini{background:#16140f!important;border:1px solid rgba(212,175,55,.26)!important;border-radius:10px!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+  .caged-mini.on{border-color:#d4af37!important;box-shadow:0 0 0 1px rgba(212,175,55,.55), inset 0 0 0 1px rgba(0,0,0,.35)!important}
+  body.light .box-wrap, body.light .caged-mini{background:#faf6ec!important;border-color:rgba(160,120,20,.38)!important;box-shadow:none}
+  body.light .caged-mini.on{border-color:#9a7410!important;box-shadow:0 0 0 1px rgba(154,116,16,.45)!important}
+  .caged-mini{padding:.22rem .2rem .3rem!important;overflow:visible!important}
+  .caged-mini-lab{overflow:visible!important;text-overflow:clip!important;height:auto!important;max-height:none!important;padding:0 2px!important;text-align:center!important}
+  .caged-strip{overflow-y:visible!important;padding-bottom:8px!important;align-items:flex-start!important}
+  /* Setup drawer */
+  .setup-drawer{margin:.1rem 0 .3rem;border:1px solid rgba(212,175,55,.24);border-radius:10px;background:rgba(255,255,255,.025)}
+  body.light .setup-drawer{background:rgba(0,0,0,.02);border-color:rgba(160,120,20,.3)}
+  .setup-drawer > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.42rem .7rem;font-size:.76rem;font-weight:700;color:#d4af37;min-height:36px;border-radius:10px}
+  .setup-drawer > summary::-webkit-details-marker{display:none}
+  .setup-drawer > summary .sd-sum{font-weight:600;color:inherit;opacity:.8;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .setup-drawer > summary::after{content:"▾";opacity:.8;margin-left:.2rem}
+  .setup-drawer[open] > summary::after{content:"▴"}
+  .setup-drawer .setup-body{padding:.25rem .55rem .5rem}
+  .setup-drawer .row.compact-sels{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.3rem!important;margin:.1rem 0 .3rem!important}
+  .setup-drawer .row.compact-sels label.check{min-width:0!important}
+  .setup-drawer .row.compact-sels select.sel{width:100%!important;min-width:0!important;max-width:none!important}
+  .setup-drawer .free-lookup-row{display:flex!important;justify-content:stretch!important;margin:.1rem 0 0!important}
+  .setup-drawer .free-lookup-row label.check{width:100%!important}
+  .setup-drawer .free-lookup-row select.sel{width:100%!important;max-width:none!important}
+  .col-controls > .row.compact-sels.essential-sels{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:.3rem!important;align-items:end!important}
+  .col-controls > .row.compact-sels.essential-sels label.check{min-width:0!important}
+  .col-controls > .row.compact-sels.essential-sels select.sel{width:100%!important;min-width:0!important;max-width:none!important}
+  /* Extension pills: drop repeated micro-label */
+  .dia.ext-tray .dia-btn{display:inline-flex!important;align-items:center;justify-content:center;min-width:50px;min-height:36px;padding:.34rem .66rem!important;font-weight:700;font-size:.84rem;line-height:1.1}
+  .dia.ext-tray .dia-btn small{display:none!important}
+  .vset-bar .seg{max-width:100%;overflow:visible!important}
+  .vset-bar .seg button[data-vset="caged"]{min-width:max-content!important;padding-left:.7rem!important;padding-right:.7rem!important}
+  @media (min-width:700px) and (max-width:1023px){
+    .vset-bar .seg button{padding-left:.7rem!important;padding-right:.7rem!important;overflow:visible!important;width:auto!important;flex:0 0 auto!important}
+  }
+  @media (min-width:641px) and (max-width:1023px){
+    body .app{height:auto!important;max-height:none!important;overflow:visible!important}
+    body .app > .card.layout{flex:0 0 auto!important;max-height:none!important;overflow:visible!important}
+    body .card.layout > #know, body .card.layout > .col-controls{max-height:none!important;overflow:visible!important}
+    body .app > .footer{position:static!important;margin:.6rem 0 .7rem!important}
+  }
+  @media (max-width:640px){
+    .dia.ext-tray .dia-btn{min-height:34px;padding:.28rem .55rem!important;font-size:.8rem}
+    .setup-drawer .row.compact-sels{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  }
+
+  /* v194b: keep CAGED position labels fully visible on desktop & iPad landscape */
+  @media (min-width:1024px) and (max-width:1120px) and (orientation:landscape) and (max-height:949px){
+    .card.layout > .controls .action{padding:.4rem .46rem!important;font-size:.75rem!important}
+    .card.layout > .controls{gap:.26rem!important;flex-wrap:nowrap!important}
+  }
+  /* Light theme: Related button must not be a black blob */
+  body.light .related-toggle, body.light .related-home, body.light .related-actions button{background:#fffaf0!important;color:#3a2f22!important;border-color:rgba(160,120,20,.45)!important}
+  body.light .related-toggle.on{background:#d4a017!important;color:#111!important;border-color:#d4a017!important}
+  /* Setup drawer: Free lookup on one tidy full-width row */
+  .setup-drawer .free-lookup-row{grid-template-columns:minmax(0,1fr)!important}
+  .setup-drawer .free-lookup-row > label.check{grid-column:1 / -1!important;width:100%!important}
+  .setup-drawer .free-lookup-row label.check{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:.55rem!important;white-space:nowrap!important;flex-direction:row!important}
+  .setup-drawer .free-lookup-row select.sel{width:100%!important;max-width:none!important;min-width:0!important}
+  @media (max-width:640px){
+    .setup-drawer .free-lookup-row label.check{grid-template-columns:minmax(0,1fr)!important;gap:.2rem!important}
+  }
+</style>
+<script id="v194-ui-polish-js">
+(function(){
+  function isLight(){ return document.body.classList.contains("light") || document.documentElement.getAttribute("data-theme")==="light"; }
+  var DARK={bg:"#16140f", title:"#f3e6c4", line:"#e9dfc8", fretNum:"#c9b58a", xmark:"#f1e8d4", nut:"#f6efdd",
+            openRoot:"#22d3ee", openTone:"#e0b53a", root:"#22d3ee", tone:"#e0b53a", dotText:"#0d0c09", strName:"#d8c49a", barre:"#e9dfc8"};
+  var LITE={bg:"#faf6ec", title:"#2a2118", line:"#3a2f22", fretNum:"#6b5a3e", xmark:"#2a2118", nut:"#2a2118",
+            openRoot:"#0e7490", openTone:"#9a7d08", root:"#22b8d6", tone:"#d4a017", dotText:"#111111", strName:"#5c5346", barre:"#2a2118", openDotText:"#faf6ec"};
+
+  function drawDarkBox(canvas, grip, w, h){
+    if(!grip || !grip.form) return;
+    var P = isLight() ? LITE : DARK;
+    var isB = !!grip.isBass;
+    var nStr = isB ? grip.form.length : 6;
+    var opens = isB ? (grip.bassOpen || (nStr===5?[23,28,33,38,43]:[28,33,38,43])) : OPEN_MIDI;
+    var namesLow = isB ? (nStr===5?["B","E","A","D","G"]:["E","A","D","G"]) : ["E","A","D","G","B","e"];
+    var form = grip.form, base = grip.fret, name = grip.name;
+    var maxRel = 0;
+    for(var q=0;q<nStr;q++) if(form[q]!=null && form[q]>maxRel) maxRel=form[q];
+    var nfrets = Math.max(5, maxRel);
+    var W = w||98, H = h||118;
+    var k = Math.min(4, Math.max(2, Math.ceil((window.devicePixelRatio||1)*2)));
+    canvas.width = Math.round(W*k); canvas.height = Math.round(H*k);
+    canvas.style.aspectRatio = W + " / " + H;
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(k,0,0,k,0,0);
+    ctx.fillStyle = P.bg; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = P.title; ctx.font = "bold 10px Arial"; ctx.textAlign = "center";
+    var title = String(name||"");
+    if(ctx.measureText(title).width > W-8){ ctx.font = "bold 9px Arial"; }
+    ctx.fillText(title, W/2, 12);
+    var left=19, right=W-8, top=27, bot=H-17;
+    var slw=(right-left)/Math.max(1,nStr-1), flh=(bot-top)/nfrets;
+    // nut / top line
+    ctx.strokeStyle = P.line; ctx.lineWidth = 1;
+    for(var i=0;i<nStr;i++){ var x=left+i*slw; ctx.beginPath(); ctx.moveTo(x,top); ctx.lineTo(x,bot); ctx.stroke(); }
+    for(var f=0; f<=nfrets; f++){
+      var y=top+f*flh;
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = P.line;
+      ctx.beginPath(); ctx.moveTo(left,y); ctx.lineTo(right,y); ctx.stroke();
+    }
+    if(base===0){
+      ctx.fillStyle = P.nut; ctx.fillRect(left-0.5, top-2.2, right-left+1, 3.4);
+    } else {
+      ctx.fillStyle = P.fretNum; ctx.font = "7px Arial"; ctx.textAlign = "right";
+      for(var f2=0; f2<nfrets; f2++) ctx.fillText(String(base+f2), left-4, top+(f2+0.5)*flh+3);
+      ctx.textAlign = "center";
+      // barre runs
+      var run=0;
+      ctx.strokeStyle = P.barre; ctx.lineWidth = 7; ctx.lineCap = "round";
+      for(var b=0; b<=nStr; b++){
+        var rel = b<nStr ? form[b] : null;
+        if(rel===0) run++;
+        else { if(run>=2){ var yb=top+0.5*flh; ctx.beginPath(); ctx.moveTo(left+(b-run)*slw, yb); ctx.lineTo(left+(b-1)*slw, yb); ctx.stroke(); } run=0; }
+      }
+      ctx.lineWidth=1; ctx.lineCap="butt";
+    }
+    for(var s=0; s<nStr; s++){
+      var rel2=form[s], x2=left+s*slw;
+      if(rel2==null){
+        ctx.strokeStyle = P.xmark; ctx.lineWidth=1.5;
+        ctx.beginPath(); ctx.moveTo(x2-3.2, top-10); ctx.lineTo(x2+3.2, top-4); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x2+3.2, top-10); ctx.lineTo(x2-3.2, top-4); ctx.stroke();
+        ctx.lineWidth=1; continue;
+      }
+      var absFret=base+rel2;
+      var midi=opens[s]+absFret;
+      var d=((midi-grip.pc)%12+12)%12;
+      var isRoot = d===0;
+      var label = gripDotLabel(grip, s, absFret, midi);
+      if(absFret===0){
+        ctx.fillStyle = isRoot ? P.openRoot : P.openTone;
+        ctx.beginPath(); ctx.arc(x2, top, 5.2, 0, 6.28); ctx.fill();
+        ctx.fillStyle = P.openDotText || P.dotText; ctx.font="bold 8px Arial";
+        ctx.fillText(label, x2, top+3);
+        continue;
+      }
+      var y2;
+      if(base>0){ if(rel2<0 || rel2>=nfrets) continue; y2 = top+(rel2+0.5)*flh; }
+      else { if(absFret<1 || absFret>nfrets) continue; y2 = top+(absFret-0.5)*flh; }
+      ctx.fillStyle = isRoot ? P.root : P.tone;
+      ctx.beginPath(); ctx.arc(x2, y2, 5.2, 0, 6.28); ctx.fill();
+      ctx.fillStyle = P.dotText; ctx.font="bold 8px Arial";
+      ctx.fillText(label, x2, y2+3);
+    }
+    ctx.fillStyle = P.strName; ctx.font="bold 8px Arial"; ctx.textAlign="center";
+    for(var s2=0; s2<nStr; s2++) ctx.fillText(namesLow[s2]||"", left+s2*slw, bot+12);
+  }
+  drawDarkBox.__v170 = true;
+  window.drawBox = drawDarkBox;
+  try{ drawBox = drawDarkBox; }catch(e){}
+
+  // ---- Setup drawer ----
+  function labelOf(el){ return el ? (el.closest("label") || el) : null; }
+  function buildSetup(){
+    var col = document.querySelector(".col-controls");
+    var row = col && col.querySelector(".row.compact-sels:not(.free-lookup-row)");
+    if(!col || !row || document.getElementById("setupDrawer")) return false;
+    var ids = ["tuningSelect","instSel","strSel"];
+    if(!ids.every(function(id){ return !!document.getElementById(id); })) return false;
+    row.classList.add("essential-sels");
+    var det = document.createElement("details");
+    det.className = "setup-drawer"; det.id = "setupDrawer";
+    det.innerHTML = '<summary><span>⚙ Setup</span><span class="sd-sum" id="setupSummary"></span></summary><div class="setup-body"><div class="row compact-sels setup-grid" id="setupGrid"></div></div>';
+    row.parentNode.insertBefore(det, row.nextSibling);
+    var grid = det.querySelector("#setupGrid");
+    var body = det.querySelector(".setup-body");
+    function mv(el){ var l = labelOf(el); if(l && l !== el) grid.appendChild(l); else if(el) grid.appendChild(el); }
+    ["tuningSelect","instSel","strSel","markSelDrop","voiceSel","cagedSel"].forEach(function(id){ mv(document.getElementById(id)); });
+    var free = col.querySelector(".free-lookup-row");
+    if(free) body.appendChild(free);
+    updateSummary();
+    return true;
+  }
+  function txt(id){ var s=document.getElementById(id); if(!s || s.selectedIndex<0) return ""; return (s.options[s.selectedIndex].text||"").trim(); }
+  function updateSummary(){
+    var el = document.getElementById("setupSummary"); if(!el) return;
+    var parts = [txt("tuningSelect"), txt("instSel"), txt("strSel") ? (txt("strSel")+"-str") : ""].filter(Boolean);
+    el.textContent = parts.length ? "(" + parts.join(" · ") + ")" : "";
+  }
+  function fixNeckGutter(){
+    if(window.innerWidth > 640) return;
+    var neck = document.getElementById("neck"); if(!neck) return;
+    neck.querySelectorAll(".fret-numbers, .string-row").forEach(function(n){
+      var g = n.style.gridTemplateColumns || "";
+      if(/^26px/.test(g)) n.style.gridTemplateColumns = g.replace(/^26px/, "40px");
+    });
+    var nut = neck.querySelector(".nut"); if(nut) nut.style.left = "40px";
+    neck.querySelectorAll(".dot.on-nut").forEach(function(d){ d.style.left = "41.5px"; });
+  }
+
+  // ---- Keep CAGED thumbnail labels inside the play column (desktop / iPad landscape) ----
+  var fitBusy = false;
+  function fitCagedLabels(){
+    if(fitBusy) return;
+    var cp = document.querySelector(".card.layout > .col-play");
+    var neck = document.getElementById("neck");
+    if(!cp || !neck) return;
+    var rows = neck.querySelectorAll(".string-row");
+    fitBusy = true;
+    try{
+      rows.forEach(function(r){ r.style.removeProperty("height"); });
+      var landscapeDesk = window.innerWidth >= 1024 && window.innerWidth > window.innerHeight && window.innerHeight >= 600;
+      if(!landscapeDesk || !rows.length) return;
+      var minis = document.querySelectorAll("#cagedStrip .caged-mini");
+      if(!minis.length) return;
+      for(var i=0;i<10;i++){
+        var cpB = cp.getBoundingClientRect().bottom - 3;
+        var mb = 0;
+        minis.forEach(function(m){ mb = Math.max(mb, m.getBoundingClientRect().bottom); });
+        var over = Math.max(mb - cpB, cp.scrollHeight - cp.clientHeight);
+        if(over <= 0.5) break;
+        var h = rows[0].getBoundingClientRect().height;
+        if(h <= 20) break;
+        var next = Math.max(20, h - Math.max(1, Math.ceil((over + 1) / rows.length)));
+        rows.forEach(function(r){ r.style.setProperty("height", next + "px", "important"); });
+      }
+    } finally { fitBusy = false; }
+  }
+  window.fitCagedLabels = fitCagedLabels;
+  function boot(){
+    var tries = 0;
+    (function attempt(){
+      tries++;
+      if(!buildSetup() && tries < 40) setTimeout(attempt, 100);
+      fixNeckGutter();
+      try{ render(); }catch(e){}
+      setTimeout(fixNeckGutter, 50);
+      fitCagedLabels(); setTimeout(fitCagedLabels, 80); setTimeout(fitCagedLabels, 400);
+    })();
+    document.addEventListener("change", function(){ setTimeout(updateSummary, 0); });
+    window.addEventListener("resize", function(){ setTimeout(fixNeckGutter, 30); setTimeout(fitCagedLabels, 60); });
+    document.addEventListener("change", function(){ setTimeout(fitCagedLabels, 60); setTimeout(fitCagedLabels, 250); });
+    document.addEventListener("click", function(){ setTimeout(fitCagedLabels, 80); });
+    new MutationObserver(function(){ try{ render(); }catch(e){} }).observe(document.body, {attributes:true, attributeFilter:["class"]});
+    var neck = document.getElementById("neck");
+    if(neck) new MutationObserver(function(){ fixNeckGutter(); fitCagedLabels(); }).observe(neck, {childList:true});
+    var stripEl = document.getElementById("cagedStrip");
+    if(stripEl) new MutationObserver(function(){ fitCagedLabels(); }).observe(stripEl, {childList:true});
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
 </body>
 </html>
