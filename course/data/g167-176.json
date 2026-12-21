@@ -468,11 +468,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Songwriting 3: colour chords and a modal vamp",
-        "say": "Tap Open the tuner below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=mode&mlfocus=tunerBtn",
-        "lab": "mode",
-        "btn": "Open the tuner",
-        "cue": "Press Play Scale in Mode Lab and follow along, then tap Done → Next."
+        "say": "Colour chords — like m9, m11, add9, and 6/9 — turn a simple two-chord modal vamp into an unforgettable song! Press Open Chord Lab below to open Dm9 in D Dorian, tap around the green IN-SCALE extensions strip on degrees i and IV to audition fresh voicings, and tap Done → Next to return.",
+        "href": "./?lab=chord&root=D&family=Major&mode=Dorian&dia=i&voicing=9th&vset=caged",
+        "lab": "chord",
+        "btn": "Open Chord Lab: D Dorian colour chords (Dm9)",
+        "cue": "Explore Dm9 and the green IN-SCALE extensions strip on i and IV in D Dorian, then tap Done → Next.",
+        "tips": [
+          "Every pill in the green IN-SCALE strip stays 100% faithful to D Dorian — experiment freely!",
+          "Pick two contrasting voicings (one mellow, one bright) to anchor your vamp."
+        ]
       },
       {
         "k": "play",

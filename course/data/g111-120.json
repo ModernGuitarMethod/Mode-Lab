@@ -147,11 +147,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Movable 7th barre chords: E and A shapes",
-        "say": "Tap Open Chord Lab: Movable 7th barre chords below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=A&voicing=7th",
+        "say": "Movable 7th barres let you play maj7, m7, and dominant 7th chords in any key without hunting for open strings. Press Open Chord Lab below to see the E-shape A7 barre at fret 5, then tap the A-shape card to compare the string-5 root grip. Tap Done → Next on the bottom bar once both shapes feel comfortable.",
+        "href": "./?lab=chord&root=A&family=Major&mode=Mixolydian&dia=I&voicing=7th&vset=caged&caged=E",
         "lab": "chord",
-        "btn": "Open Chord Lab: Movable 7th barre chords",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: Movable 7th barres (E & A)",
+        "cue": "Compare the E-shape and A-shape A7 barre grips in Full / CAGED view, then tap Done → Next.",
+        "tips": [
+          "Notice how lifting just one finger turns an E-shape major barre into an E-shape dominant 7th barre.",
+          "Try switching the Mode selector to Ionian (Amaj7) and Aeolian (Am7) to compare all three 7th families."
+        ]
       },
       {
         "k": "play",

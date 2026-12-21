@@ -19,11 +19,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Major 7th chords: warm, dreamy colour",
-        "say": "Tap Open Chord Lab: Major 7th chords below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=C&voicing=7th&mode=Ionian",
+        "say": "Major 7th chords add the natural 7th for a warm, dreamy, modern indie and neo-soul sheen. Press Open Chord Lab below to open Cmaj7 on degree I of C Major — just lifting your index finger off C major reveals that gorgeous open B string! Tap degree IV (Fmaj7) to hear the second diatonic maj7 chord in the key, then tap Done → Next to return.",
+        "href": "./?lab=chord&root=C&family=Major&mode=Ionian&dia=I&voicing=7th&vset=caged&caged=C",
         "lab": "chord",
-        "btn": "Open Chord Lab: Major 7th chords",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: Major 7th (Cmaj7)",
+        "cue": "Compare Cmaj7 (I) and Fmaj7 (IV) in the degree bar, then tap Done → Next.",
+        "tips": [
+          "In any major key, degrees I and IV both give you lush major 7th chords.",
+          "Peek at the green IN-SCALE extensions strip below the diagram to see maj9 and 6/9 colours too."
+        ]
       },
       {
         "k": "play",
@@ -83,11 +87,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Minor 7th chords: smooth soul and indie voicings",
-        "say": "Tap Open Chord Lab: Minor 7th chords below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=A&voicing=7th&mode=Aeolian",
+        "say": "Minor 7th chords smooth out standard minor triads for soul, funk, R&B, and indie grooves. Press Open Chord Lab below to open Am7 in A minor — lifting just one finger from Am opens the G string (the ♭7). Tap degrees iv (Dm7) and v (Em7) to see all three minor 7ths in the key, then tap Done → Next to come back.",
+        "href": "./?lab=chord&root=A&family=Major&mode=Aeolian&dia=i&voicing=7th&vset=caged&caged=A",
         "lab": "chord",
-        "btn": "Open Chord Lab: Minor 7th chords",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: Minor 7th (Am7)",
+        "cue": "Inspect Am7 (i), then tap iv (Dm7) and v (Em7) in the degree bar. Tap Done → Next to return.",
+        "tips": [
+          "Am7 uses only two fingers in open position and rings effortlessly.",
+          "Listen for how relaxed and silky m7 sounds compared to a plain minor triad."
+        ]
       },
       {
         "k": "play",
@@ -398,11 +406,14 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Ear training: major, minor, or dominant 7?",
-        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return. You can also tap Open Chord Lab to hear A7 up close and switch modes to compare major, minor, and dominant 7 side by side.",
         "href": "./?lab=study&subject=theory",
         "lab": "study",
         "btn": "Open Study Lab",
-        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+        "cue": "Work through this short Study Lab topic, then tap Done → Next.",
+        "altHref": "./?lab=chord&root=A&family=Major&mode=Mixolydian&dia=I&voicing=7th&vset=caged",
+        "altBtn": "Open Chord Lab: Compare Major, Minor & Dom 7",
+        "altCue": "Listen to A7 in Chord Lab and compare major, minor, and dominant 7 colours, then tap Done → Next."
       },
       {
         "k": "play",

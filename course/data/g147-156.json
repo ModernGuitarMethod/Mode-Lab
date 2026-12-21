@@ -321,11 +321,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Diatonic 7th chords and harmonic function",
-        "say": "Tap Open Chord Lab: Diatonic 7th chords and harmonic below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=C&voicing=7th&mode=Ionian",
+        "say": "Stacking one more third onto every triad gives you the seven diatonic 7th chords and their three harmonic functions: tonic (I, iii, vi), subdominant (ii, IV), and dominant (V, vii°). Press Open Chord Lab below to tap through all seven 7th chords in C Major and hear each function clearly, then tap Done → Next to return.",
+        "href": "./?lab=chord&root=C&family=Major&mode=Ionian&dia=I&voicing=7th&vset=caged",
         "lab": "chord",
-        "btn": "Open Chord Lab: Diatonic 7th chords and harmonic",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: Diatonic 7th chords in C",
+        "cue": "Tap through Imaj7, ii7, iii7, IVmaj7, V7, vi7, and viiø7 in the scale bar, then tap Done → Next.",
+        "tips": [
+          "Notice only degree V is a dominant 7th (G7) and only degree vii is half-diminished (Bm7♭5).",
+          "Try switching the voicing bar to Shell (R-3-7) or Drop-2 to see sleeker jazz shapes for every degree."
+        ]
       },
       {
         "k": "play",
@@ -392,11 +396,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Inversions and slash chords for smooth bass lines",
-        "say": "Tap Open Chord Lab: Inversions and slash chords for  below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=C&voicing=triad",
+        "say": "Slash chords like C/E or G/B are simply inversions that keep the bass line walking smoothly stepwise! Press Open Chord Lab below — it opens C major in 1st inversion (C/E, with E on the bottom). Step between Root, 1st, and 2nd inversion to hear how the bass note transforms the colour without changing the chord, then tap Done → Next to come back.",
+        "href": "./?lab=chord&root=C&family=Major&mode=Ionian&dia=I&voicing=triad&vset=caged&inv=1",
         "lab": "chord",
-        "btn": "Open Chord Lab: Inversions and slash chords for ",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: Inversions & slash chords (C/E)",
+        "cue": "Inspect C/E (1st inversion), then try 2nd inversion (C/G) in the Inversion bar. Tap Done → Next.",
+        "tips": [
+          "A classic stepwise bass line is C → G/B → Am → C/G → F — every bass note moves by a single step!",
+          "Use the Inversion bar (Root, 1st, 2nd) on any degree pill to discover smooth bass connections."
+        ]
       },
       {
         "k": "play",
@@ -455,11 +463,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Voice leading: smooth comping with minimal movement",
-        "say": "Tap Open Chord Lab: Voice leading below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=C&voicing=7th",
+        "say": "Smooth voice leading means moving each finger the smallest distance possible between chords, and Shell (R-3-7) voicings make that effortless! Press Open Chord Lab below — it opens in the Shell (R-3-7) voicing set so you see just the root, 3rd, and 7th. Tap I → vi → ii → V in the degree bar and watch how barely a finger moves, then tap Done → Next to return.",
+        "href": "./?lab=chord&root=C&family=Major&mode=Ionian&dia=I&voicing=7th&vset=shell",
         "lab": "chord",
-        "btn": "Open Chord Lab: Voice leading",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: Shell (R-3-7) voice leading",
+        "cue": "Explore Shell (R-3-7) voicings on I, vi, ii, and V in C Major, then tap Done → Next.",
+        "tips": [
+          "Dropping the 5th removes clutter and leaves room for bass and vocals in a band.",
+          "Watch the 3rd and 7th swap smoothly by a fret or stay on the same note between chords."
+        ]
       },
       {
         "k": "play",
@@ -518,11 +530,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Comping rhythms: Charleston, swing, and bossa nova",
-        "say": "Tap Open the tuner below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=mode&mlfocus=tunerBtn",
-        "lab": "mode",
-        "btn": "Open the tuner",
-        "cue": "Press Play Scale in Mode Lab and follow along, then tap Done → Next."
+        "say": "Great comping rhythms — Charleston, swing, and bossa nova — feel effortless when your fretting hand uses sleek three-note Shell (R-3-7) voicings! Press Open Chord Lab below to see Dm7, G7, and Cmaj7 in Shell view, tap through ii → V → I in the degree bar, and tap Done → Next to return.",
+        "href": "./?lab=chord&root=C&family=Major&mode=Ionian&dia=ii&voicing=7th&vset=shell",
+        "lab": "chord",
+        "btn": "Open Chord Lab: Shell voicings for comping",
+        "cue": "Grab the compact Shell (R-3-7) grips for ii (Dm7), V (G7), and I (Cmaj7), then tap Done → Next.",
+        "tips": [
+          "Compact 3-note shells let your picking hand focus 100% on groove and syncopation.",
+          "Mute cleanly between hits so the rhythm breathes."
+        ]
       },
       {
         "k": "play",
@@ -581,11 +597,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Extended chords part 1: 9ths and funk 9th voicings",
-        "say": "Tap Open Chord Lab: Extended chords part 1 below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=E&voicing=9th",
+        "say": "9th chords add sparkling upper-register colour — especially the classic dominant E9 that drives funk and soul! Press Open Chord Lab below to open E9 right in E Mixolydian, listen to that crisp high F♯ (the 9th), and check the green IN-SCALE extensions strip below to see every other in-scale colour on degree I. Tap Done → Next to return.",
+        "href": "./?lab=chord&root=E&family=Major&mode=Mixolydian&dia=I&voicing=9th&vset=caged",
         "lab": "chord",
-        "btn": "Open Chord Lab: Extended chords part 1",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: Funk E9 & in-scale 9ths",
+        "cue": "Inspect E9 in E Mixolydian and explore the green IN-SCALE extensions strip, then tap Done → Next.",
+        "tips": [
+          "Keep your fretting hand relaxed so you can release pressure for crisp funk staccato stabs.",
+          "Tap other pills in the IN-SCALE extensions strip (like 7sus4 or 13) to hear related funk colours."
+        ]
       },
       {
         "k": "play",

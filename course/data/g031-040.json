@@ -146,11 +146,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "How chords are built: 1–3–5 major and 1–♭3–5 minor",
-        "say": "Tap Open Chord Lab: How chords are built below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&voicing=triad&root=C&mode=Ionian",
+        "say": "Every basic triad is built from just three scale degrees: 1–3–5 for major, and 1–♭3–5 for minor. Press Open Chord Lab below to see the interval labels right inside C major on degree I, then tap degree vi (A minor) in the scale bar to see the ♭3 appear. Tap Done → Next when you've compared both.",
+        "href": "./?lab=chord&root=C&family=Major&mode=Ionian&dia=I&voicing=triad&vset=caged&caged=C",
         "lab": "chord",
-        "btn": "Open Chord Lab: How chords are built",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: 1–3–5 major & 1–♭3–5 minor",
+        "cue": "Read the 1–3–5 interval dots on C (I), then tap vi (Am) to see 1–♭3–5. Tap Done → Next when done.",
+        "tips": [
+          "Need note names instead of intervals? Open the Setup drawer in Chord Lab to switch markers anytime.",
+          "Hear how lowering just the 3rd by one fret changes the whole mood of the chord."
+        ]
       },
       {
         "k": "play",
@@ -210,11 +214,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Chords of the key and number progressions (I–IV–V–vi)",
-        "say": "Tap Open Chord Lab: Chords of the key and number pro below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=G&mode=Ionian",
+        "say": "Here's where Chord Lab really shines as a harmony explorer! Press Open Chord Lab below to open the key of G Major. Tap the scale degree pills across the bar — I (G), IV (C), V (D), and vi (Em) — to see and hear every chord that belongs to this key, plus the green in-scale extensions strip underneath. Tap Done → Next when you're ready to return.",
+        "href": "./?lab=chord&root=G&family=Major&mode=Ionian&dia=I&voicing=triad&vset=caged",
         "lab": "chord",
-        "btn": "Open Chord Lab: Chords of the key and number pro",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: Chords of G major (I–IV–V–vi)",
+        "cue": "Tap I (G), IV (C), V (D), and vi (Em) in the scale degree bar, then tap Done → Next.",
+        "tips": [
+          "Every chord shown on the scale degree bar stays 100% in harmony with the key of G Major.",
+          "Try tapping I → V → vi → IV in order — you'll recognise that progression immediately!"
+        ]
       },
       {
         "k": "play",
@@ -387,11 +395,14 @@
         "k": "learn",
         "pill": "Learn",
         "title": "The 12-bar blues and shuffle groove",
-        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return. You can also tap Open Chord Lab to inspect the bluesy A7 grip before you play.",
         "href": "./?lab=study&subject=harmony&lesson=L712&lid=4.16",
         "lab": "study",
         "btn": "Open Study Lab",
-        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+        "cue": "Work through this short Study Lab topic, then tap Done → Next.",
+        "altHref": "./?lab=chord&root=A&family=Major&mode=Mixolydian&dia=I&voicing=7th&vset=caged",
+        "altBtn": "Open Chord Lab: 12-bar blues chords (A7)",
+        "altCue": "Hear A7 in Chord Lab and compare I7–IV7–V7 shapes, then tap Done → Next."
       },
       {
         "k": "play",

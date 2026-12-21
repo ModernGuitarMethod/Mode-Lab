@@ -208,11 +208,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Modal vamps: two-chord grooves for Dorian & Mixolydian",
-        "say": "Tap Open the tuner below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=mode&mlfocus=tunerBtn",
-        "lab": "mode",
-        "btn": "Open the tuner",
-        "cue": "Press Play Scale in Mode Lab and follow along, then tap Done → Next."
+        "say": "Two-chord modal vamps are the fastest way to lock a mode's personality into your ears! Press Open Chord Lab below to open D Dorian and alternate degree i (Dm7) and degree IV (G7) in the scale bar — then switch Mode to Mixolydian to hear the classic rock I ↔ ♭VII vamp. Tap Done → Next to come right back.",
+        "href": "./?lab=chord&root=D&family=Major&mode=Dorian&dia=i&voicing=7th&vset=caged",
+        "lab": "chord",
+        "btn": "Open Chord Lab: Dorian & Mixolydian vamps",
+        "cue": "Tap i (Dm7) ↔ IV (G7) in D Dorian, then switch Mode to Mixolydian for I7 ↔ ♭VII. Tap Done → Next.",
+        "tips": [
+          "Dorian vamp: i7 ↔ IV7 (Dm7 ↔ G7). Mixolydian vamp: I ↔ ♭VII (D7 ↔ C).",
+          "Explore the green IN-SCALE extensions strip on i and IV for extra modal spice."
+        ]
       },
       {
         "k": "play",
@@ -397,11 +401,14 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Locrian: the tense ♭2 and ♭5 half-diminished sound",
-        "say": "Tap Open Mode Lab: Locrian below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "say": "Tap Open Mode Lab: Locrian below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return. Tap Open Chord Lab as well to see and hear the signature half-diminished Bm7♭5 chord on degree i of B Locrian.",
         "href": "./?lab=mode&root=B&mode=Locrian&tempo=80",
         "lab": "mode",
         "btn": "Open Mode Lab: Locrian",
-        "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
+        "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next.",
+        "altHref": "./?lab=chord&root=B&family=Major&mode=Locrian&dia=i&voicing=7th&vset=shell",
+        "altBtn": "Open Chord Lab: Half-diminished Bm7♭5",
+        "altCue": "Inspect Bm7♭5 strictly in-scale on degree i of B Locrian, then tap Done → Next."
       },
       {
         "k": "play",
@@ -460,11 +467,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Modes make chords: diatonic 7ths and characteristic chords",
-        "say": "Tap Open Chord Lab: Modes make chords below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=D&mode=Dorian&voicing=7th",
+        "say": "Every mode generates its own signature chord palette! Press Open Chord Lab below to open D Dorian — tap degree i (Dm7) and degree IV (G7) in the scale bar to hear that bright, funky Dorian lift, and check the green IN-SCALE extensions strip to spot Dm9, Dm13, and Dm6 all living strictly inside the mode. Tap Done → Next to return.",
+        "href": "./?lab=chord&root=D&family=Major&mode=Dorian&dia=i&voicing=7th&vset=caged",
         "lab": "chord",
-        "btn": "Open Chord Lab: Modes make chords",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: D Dorian diatonic chords",
+        "cue": "Tap i (Dm7) and IV (G7) in D Dorian, and check the green IN-SCALE extensions strip. Tap Done → Next.",
+        "tips": [
+          "The natural 6th (B) is what turns iv minor into a bright major IV (G7) in D Dorian.",
+          "Try switching Mode to Lydian or Mixolydian to see how each mode changes its characteristic chords."
+        ]
       },
       {
         "k": "play",

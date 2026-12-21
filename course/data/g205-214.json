@@ -19,11 +19,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Secondary dominants: brightening any chord",
-        "say": "Tap Open Chord Lab: Secondary dominants below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=C&voicing=7th",
+        "say": "A secondary dominant borrows the V7 of another chord in your key to give it a bright spotlight — like playing D7 (V7/V) right before G7 in the key of C! Press Open Chord Lab below to open D7 in Shell (R-3-7) view, hear how its F♯ pulls straight up to G, and tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=chord&root=D&family=Major&mode=Mixolydian&dia=I&voicing=7th&vset=shell",
         "lab": "chord",
-        "btn": "Open Chord Lab: Secondary dominants",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: Secondary dominant (D7 = V7/V)",
+        "cue": "Inspect D7 (V7/V in the key of C) and spot the bright F♯ leading tone, then tap Done → Next.",
+        "tips": [
+          "In C Major, diatonic ii is Dm7; raising F to F♯ turns it into D7, pulling hard toward G7.",
+          "Switch to Full / CAGED or Drop-2 to grab D7 right beside your favourite G7 voicing."
+        ]
       },
       {
         "k": "play",
@@ -82,11 +86,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Diminished 7th chords as smooth connectors",
-        "say": "Tap Open Chord Lab: Diminished 7th chords as smooth  below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=C&voicing=dim7",
+        "say": "Diminished 7th chords are built from stacked minor 3rds, so one shape repeats every three frets and glides smoothly into any target chord! Press Open Chord Lab below to open G♯dim7 strictly in-scale on degree vii°7 of A Harmonic Minor, then tap degree i (Am) right next to it to hear the dramatic resolution. Tap Done → Next to return.",
+        "href": "./?lab=chord&root=A&family=Harmonic+Minor&mode=Harmonic+Minor&dia=vii&voicing=dim7&vset=drop2",
         "lab": "chord",
-        "btn": "Open Chord Lab: Diminished 7th chords as smooth ",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: Diminished 7th (G♯dim7)",
+        "cue": "Inspect G♯dim7 on degree vii°7 of A Harmonic Minor, notice its symmetrical shape, then tap Done → Next.",
+        "tips": [
+          "Move any dim7 grip up or down 3 frets and you get an inversion of the exact same four notes!",
+          "Use the Inversion bar (Root, 1st, 2nd, 3rd) to see that 3-fret symmetry across the neck."
+        ]
       },
       {
         "k": "play",
@@ -153,11 +161,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Augmented chords and chromatic bass lines",
-        "say": "Tap Open Chord Lab: Augmented chords and chromatic b below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=C&voicing=aug",
+        "say": "An augmented triad raises the 5th by a half-step (1–3–♯5), creating a shimmering, symmetrical colour that connects smoothly with chromatic lines. Press Open Chord Lab below to open Caug strictly in-scale on degree III+ of A Harmonic Minor in 3-Str Triads view, hear how the raised 5th (G♯) wants to climb to A, and tap Done → Next to return.",
+        "href": "./?lab=chord&root=A&family=Harmonic+Minor&mode=Harmonic+Minor&dia=iii&voicing=aug&vset=triad3",
         "lab": "chord",
-        "btn": "Open Chord Lab: Augmented chords and chromatic b",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: Augmented triad (Caug)",
+        "cue": "Inspect Caug (1–3–♯5) on degree III+ of A Harmonic Minor, then tap Done → Next.",
+        "tips": [
+          "Because augmented triads stack major 3rds, shifting the same shape every 4 frets gives you every inversion.",
+          "Try moving a C triad → Caug → C6 to hear the classic ascending 5 → ♯5 → 6 inner voice!"
+        ]
       },
       {
         "k": "play",
@@ -224,11 +236,18 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Borrowed chords and modal mixture (iv, ♭VI, ♭VII)",
-        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=theory",
-        "lab": "study",
-        "btn": "Open Study Lab",
-        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+        "say": "Modal mixture borrows chords from the parallel minor key — like iv (Fm), ♭VI (A♭), and ♭VII (B♭) inside C Major — for instant emotional lift! Press Open Chord Lab below to open C Aeolian right on iv (Fm), tap ♭VI (A♭) and ♭VII (B♭) in the degree bar to hear all three classic borrowed chords, and tap Done → Next to return.",
+        "href": "./?lab=chord&root=C&family=Major&mode=Aeolian&dia=iv&voicing=triad&vset=caged",
+        "lab": "chord",
+        "btn": "Open Chord Lab: Borrowed chords (iv, ♭VI, ♭VII)",
+        "cue": "Tap iv (Fm), ♭VI (A♭), and ♭VII (B♭) in C Aeolian to hear parallel minor colours, then tap Done → Next.",
+        "tips": [
+          "Try dropping Fm (iv) right after F (IV) before returning to C (I) — one of pop and rock's sweetest moves!",
+          "♭VI → ♭VII → I (A♭ → B♭ → C) delivers an epic anthemic ending."
+        ],
+        "altHref": "./?lab=study&subject=theory",
+        "altBtn": "Open Study Lab: Modal mixture notes",
+        "altCue": "Review the modal mixture theory notes, then tap Done → Next."
       },
       {
         "k": "play",
@@ -476,11 +495,14 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Lydian Dominant and Altered modes in action",
-        "say": "Tap Open Mode Lab: Lydian Dominant and Altered mode below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "say": "Tap Open Mode Lab: Lydian Dominant and Altered mode below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return. Tap Open Chord Lab too to hear G7 and its signature 7♯11 extension strictly in-scale inside G Lydian Dominant.",
         "href": "./?lab=mode&root=G&family=Melodic+Minor&mode=Lydian+Dominant&tempo=95",
         "lab": "mode",
         "btn": "Open Mode Lab: Lydian Dominant and Altered mode",
-        "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
+        "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next.",
+        "altHref": "./?lab=chord&root=G&family=Melodic+Minor&mode=Lydian+Dominant&dia=I&voicing=7th&vset=caged",
+        "altBtn": "Open Chord Lab: G Lydian Dominant (7♯11)",
+        "altCue": "Check G7 and its in-scale 7♯11 extension in G Lydian Dominant, then tap Done → Next."
       },
       {
         "k": "play",

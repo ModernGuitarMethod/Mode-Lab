@@ -83,11 +83,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "The CAGED system part 1: C, A, and G shapes",
-        "say": "Tap Open Chord Lab: The CAGED system part 1 below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=C&mode=Ionian",
+        "say": "The CAGED system links five familiar open shapes into one continuous map up the neck. Press Open Chord Lab below — it opens C major in Full / CAGED view starting on the C shape. Click through the A and G shape cards right beside it to watch the same C–E–G notes climb the fretboard, then tap Done → Next to come back.",
+        "href": "./?lab=chord&root=C&family=Major&mode=Ionian&dia=I&voicing=triad&vset=caged&caged=C",
         "lab": "chord",
-        "btn": "Open Chord Lab: The CAGED system part 1",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: CAGED shapes (C, A, G)",
+        "cue": "Step through the C, A, and G shapes in the Full / CAGED view for C major, then tap Done → Next.",
+        "tips": [
+          "Notice how the top edge of the C shape shares root notes with the bottom edge of the A shape.",
+          "Every shape spells the exact same C major triad (1–3–5) in a new neck zone."
+        ]
       },
       {
         "k": "play",
@@ -155,11 +159,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "The CAGED system part 2: E and D shapes + linking the neck",
-        "say": "Tap Open Chord Lab: The CAGED system part 2 below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=G&mode=Ionian",
+        "say": "Now let's complete the five-shape loop with the E and D shapes! Press Open Chord Lab below to open G major on its E-shape barre at fret 3, then tap the D shape card right next to it to connect straight up to fret 5. When you can see all five shapes linking together, tap Done → Next to return.",
+        "href": "./?lab=chord&root=G&family=Major&mode=Ionian&dia=I&voicing=triad&vset=caged&caged=E",
         "lab": "chord",
-        "btn": "Open Chord Lab: The CAGED system part 2",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: CAGED shapes (E & D)",
+        "cue": "Compare the E and D shapes for G major in Full / CAGED view, then tap Done → Next.",
+        "tips": [
+          "C → A → G → E → D always repeats in that exact order up the neck in every key.",
+          "Check the root dots in each shape so you can lock onto your target key instantly."
+        ]
       },
       {
         "k": "play",
@@ -353,11 +361,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Cadences: why V wants to resolve to I",
-        "say": "Tap Open Chord Lab: Cadences below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=G&voicing=7th",
+        "say": "A cadence is musical punctuation, and V7 → I is the strongest resolution in harmony! Press Open Chord Lab below — it opens right on degree V (G7) in the key of C Major. Listen to the pull between the 3rd (B) and ♭7 (F), then tap degree I (Cmaj7) in the scale bar to hear it settle straight home. Tap Done → Next to return.",
+        "href": "./?lab=chord&root=C&family=Major&mode=Ionian&dia=V&voicing=7th&vset=caged",
         "lab": "chord",
-        "btn": "Open Chord Lab: Cadences",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: V7 → I cadence (G7 to C)",
+        "cue": "Listen to G7 on degree V, then tap degree I (Cmaj7) to feel the tension resolve home. Tap Done → Next.",
+        "tips": [
+          "B pulls up a half-step to C, while F pulls down a half-step to E — that's the tritone resolving!",
+          "Try tapping IV → V → I in the degree bar to hear a complete classic cadence."
+        ]
       },
       {
         "k": "play",
@@ -543,11 +555,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Keys and CAGED fretboard workout",
-        "say": "Tap Open the tuner below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=mode&mlfocus=tunerBtn",
-        "lab": "mode",
-        "btn": "Open the tuner",
-        "cue": "Press Play Scale in Mode Lab and follow along, then tap Done → Next."
+        "say": "Time to lock in your keys and CAGED fretboard map! Press Open Chord Lab below to open C Major in Full / CAGED view and trace all five shapes (C, A, G, E, D) straight up the neck, then pick a new Root key and repeat. When you've warmed up across the fretboard, tap Done → Next to return.",
+        "href": "./?lab=chord&root=C&family=Major&mode=Ionian&dia=I&voicing=triad&vset=caged&caged=C",
+        "lab": "chord",
+        "btn": "Open Chord Lab: Full CAGED neck workout",
+        "cue": "Cycle all five C–A–G–E–D shapes for C major, then switch Root to G or D. Tap Done → Next when done.",
+        "tips": [
+          "Say the chord name and shape letter out loud as you move up the neck.",
+          "Notice how the root notes connect each shape seamlessly to the next."
+        ]
       },
       {
         "k": "play",

@@ -1,1 +1,602 @@
-{"v":2,"weeks":{"51":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 51: Songwriting 1: sections and number progressions. Every song you've learned this year has sections (verse, chorus…) and chord progressions you can now write in numbers. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Songwriting 1: sections and number progressions","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=sw-structure&lesson=L34&lid=8.7","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Songwriting 1 below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=song-form-1564&tempo=96","lab":"tab","btn":"Open Tab Lab: Songwriting 1","cue":"Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.","Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=song&root=G&mode=Ionian","lab":"song","btn":"Open Songwriter Lab","cue":"Map out your song idea in Songwriter Lab, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 51 complete!","say":"Great session! You've worked through Songwriting 1: sections and number progressions and locked it in across the labs.","unlock":"Songwriting 1: sections and number progressions"}],"52":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 52: Writing a melody and finding lyric ideas. A melody that lands on chord tones (1, 3, 5 from week 27) on the strong beats sounds natural and singable; that's the main… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Writing a melody and finding lyric ideas","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=songwriting","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Writing a melody and below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=melody-hook-g&tempo=92","lab":"tab","btn":"Open Tab Lab: Writing a melody and","cue":"Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.","Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=song&root=G&mode=Ionian","lab":"song","btn":"Open Songwriter Lab","cue":"Map out your song idea in Songwriter Lab, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 52 complete!","say":"Great session! You've worked through Writing a melody and finding lyric ideas and locked it in across the labs.","unlock":"Writing a melody and finding lyric ideas"}],"53":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 53: Your song's chorus: hook, rhyme, and structure. The chorus is the part people remember, and the hook (usually the title line) is why. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Your song's chorus: hook, rhyme, and structure","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=sw-structure&lesson=L35&lid=8.8","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Your song's chorus below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=chorus-hook-lift&tempo=100","lab":"tab","btn":"Open Tab Lab: Your song's chorus","cue":"Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=song&root=G&mode=Ionian","lab":"song","btn":"Open Songwriter Lab","cue":"Map out your song idea in Songwriter Lab, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 53 complete!","say":"Great session! You've worked through Your song's chorus: hook, rhyme, and structure and locked it in across the labs.","unlock":"Your song's chorus: hook, rhyme, and structure"}],"54":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 54: Arranging your song: intro, outro, and dynamics. Arranging (deciding the intro, ending and where it gets louder or softer) turns a sketch into a song that holds a listener's… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Arranging your song: intro, outro, and dynamics","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=sw-structure&lesson=L925&lid=8.22","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Arranging your song below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=song-intro-outro&tempo=95","lab":"tab","btn":"Open Tab Lab: Arranging your song","cue":"Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.","Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=song&root=G&mode=Ionian","lab":"song","btn":"Open Songwriter Lab","cue":"Map out your song idea in Songwriter Lab, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 54 complete!","say":"Great session! You've worked through Arranging your song: intro, outro, and dynamics and locked it in across the labs.","unlock":"Arranging your song: intro, outro, and dynamics"}],"55":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 55: Finishing Original Song 1: the lead sheet. A lead sheet (title, key, tempo, chords over lyrics, section labels) is how songs are shared with other musicians, and it… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Finishing Original Song 1: the lead sheet","say":"Tap Open the tuner below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open the tuner","cue":"Press Play Scale in Mode Lab and follow along, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Finishing Original Song 1 below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=lead-sheet-template-1&tempo=95","lab":"tab","btn":"Open Tab Lab: Finishing Original Song 1","cue":"Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.","Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=song&root=G&mode=Ionian","lab":"song","btn":"Open Songwriter Lab","cue":"Map out your song idea in Songwriter Lab, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 55 complete!","say":"Great session! You've worked through Finishing Original Song 1: the lead sheet and locked it in across the labs.","unlock":"Finishing Original Song 1: the lead sheet"}],"56":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 56: Performance skills: playing a set for others. Playing for other people is different from practising: nerves, no restarts, an audience. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Performance skills: playing a set for others","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=technique&lesson=technique%3Apractice&lid=1.31","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Performance skills below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=stage1-set-medley&tempo=96","lab":"tab","btn":"Open Tab Lab: Performance skills","cue":"Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam","lab":"jam","btn":"Open Jam Lab","cue":"Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 56 complete!","say":"Great session! You've worked through Performance skills: playing a set for others and locked it in across the labs.","unlock":"Performance skills: playing a set for others"}],"57":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 57: Recital rehearsal 1: set order and tempo goals. Playing for other people is different from practising: nerves, no restarts, an audience. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Recital rehearsal 1: set order and tempo goals","say":"Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=study&subject=technique&lesson=technique%3Apractice&lid=1.31","lab":"study","btn":"Open Study Lab","cue":"Work through this short Study Lab topic, then tap Done → Next."},{"k":"play","pill":"Play","title":"Hands on the guitar in Tab Lab","say":"Time to play it! Tap Open Tab Lab: Recital rehearsal 1 below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.","href":"Tab-Lab-v1.93.html?file=stage1-set-medley&tempo=104","lab":"tab","btn":"Open Tab Lab: Recital rehearsal 1","cue":"Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.","tips":["Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."]},{"k":"song","pill":"Song","title":"Play it in a real song or groove","say":"Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.","showMenu":true,"href":"./?lab=jam&root=G&tempo=90","lab":"jam","btn":"Open Jam Lab: Play in your style","cue":"Press Play in Jam Lab and play along in your chosen style, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 57 complete!","say":"Great session! You've worked through Recital rehearsal 1: set order and tempo goals and locked it in across the labs.","unlock":"Recital rehearsal 1: set order and tempo goals"}],"58":[{"k":"start","pill":"Start","title":"Tune up & get ready","say":"Lesson 58: Recital rehearsal 2: polishing transitions and feel. This is your celebration: you'll play your recital, including your own song and an improvised blues chorus, and complete your… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tuner","cue":"Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.","tips":["Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."]},{"k":"learn","pill":"Learn","title":"Recital rehearsal 2: polishing transitions and feel","say":"Tap Open the tuner below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open the tuner","cue":"Press Play Scale in Mode Lab and follow along, then tap Done → Next."},{"k":"play","pill":"Play","title":"Put it under your fingers","say":"Tap Open Mode Lab below to practise the fretboard shapes for recital rehearsal 2: polishing transitions and feel. Press Play Scale to hear it, play along slowly, then tap Done → Next on the bottom bar.","href":"./?lab=mode&root=A&mode=Aeolian&direction=both&tempo=80","lab":"mode","btn":"Open Mode Lab: Fretboard practice","cue":"Play the shape slowly with clean tone, then tap Done → Next."},{"k":"check","pill":"Check","title":"Quick check & practice and study","say":"Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 58 complete!","say":"Great session! You've worked through Recital rehearsal 2: polishing transitions and feel and locked it in across the labs.","unlock":"Recital rehearsal 2: polishing transitions and feel"}],"59":[{"k":"start","pill":"Start","title":"Tune up & warm up for your checkpoint","say":"Hi, I'm {T}! Lesson 59 is a checkpoint — a chance to play what you've built and celebrate your progress. Tap Open Mode Lab Tuner to tune up, then tap Done → Next.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tune up","cue":"Check all six strings in Mode Lab Tuner, then tap Done → Next."},{"k":"learn","pill":"Review","title":"Quick skill warm-up","say":"Tap Open the tuner below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open the tuner","cue":"Press Play Scale in Mode Lab and follow along, then tap Done → Next."},{"k":"play","pill":"Play","title":"Run your checkpoint set","say":"Play your favourite riff, exercise, or song from Unit 1.6 · Fingerpicking & Original Song 1 from start to finish without stopping. Tap the lab button below if you want a backing track, then tap Done → Next when finished.","href":"./?lab=jam&root=E&tempo=90","lab":"jam","btn":"Open Jam Lab: Backing track","cue":"Play your set straight through with steady timing, then tap Done → Next.","tips":["If you hit a small slip, keep the beat moving — that's what real performers do!","Record a quick 30-second voice memo on your phone so you can hear how far you've come."]},{"k":"check","pill":"Check","title":"Checkpoint sign-off & practice notes","say":"Tick off any Prove it items below and note what felt strong. Tap Next to claim your checkpoint win!","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 59 complete!","say":"Brilliant work finishing Stage 1 dress rehearsal! Take a bow, then jump into the next unit whenever you're ready.","unlock":"Completed Stage 1 dress rehearsal (Unit 1.6 · Fingerpicking & Original Song 1)."}],"60":[{"k":"start","pill":"Start","title":"Tune up & warm up for your checkpoint","say":"Hi, I'm {T}! Lesson 60 is a checkpoint — a chance to play what you've built and celebrate your progress. Tap Open Mode Lab Tuner to tune up, then tap Done → Next.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open Mode Lab: Tune up","cue":"Check all six strings in Mode Lab Tuner, then tap Done → Next."},{"k":"learn","pill":"Review","title":"Quick skill warm-up","say":"Tap Open the tuner below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.","href":"./?lab=mode&mlfocus=tunerBtn","lab":"mode","btn":"Open the tuner","cue":"Press Play Scale in Mode Lab and follow along, then tap Done → Next."},{"k":"play","pill":"Play","title":"Run your checkpoint set","say":"Play your favourite riff, exercise, or song from Unit 1.6 · Stage 1 Complete from start to finish without stopping. Tap the lab button below if you want a backing track, then tap Done → Next when finished.","href":"./?lab=jam&root=E&tempo=90","lab":"jam","btn":"Open Jam Lab: Backing track","cue":"Play your set straight through with steady timing, then tap Done → Next.","tips":["If you hit a small slip, keep the beat moving — that's what real performers do!","Record a quick 30-second voice memo on your phone so you can hear how far you've come."]},{"k":"check","pill":"Check","title":"Checkpoint sign-off & practice notes","say":"Tick off any Prove it items below and note what felt strong. Tap Next to claim your checkpoint win!","showCheck":true},{"k":"done","pill":"Done","title":"Lesson 60 complete!","say":"Brilliant work finishing Stage 1 Recital and Checkpoint 5! Take a bow, then jump into the next unit whenever you're ready.","unlock":"Completed Stage 1 Recital and Checkpoint 5 (Unit 1.6 · Stage 1 Complete)."}]}}
+{
+  "v": 2,
+  "weeks": {
+    "51": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 51: Songwriting 1: sections and number progressions. Every song you've learned this year has sections (verse, chorus…) and chord progressions you can now write in numbers. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Songwriting 1: sections and number progressions",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return. Want to audition your verse and chorus chords right away? Tap Open Chord Lab to tap through I, IV, V, and vi in G Major.",
+        "href": "./?lab=study&subject=sw-structure&lesson=L34&lid=8.7",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next.",
+        "altHref": "./?lab=chord&root=G&family=Major&mode=Ionian&dia=I&voicing=triad&vset=caged",
+        "altBtn": "Open Chord Lab: Test progressions in G",
+        "altCue": "Tap I, IV, V, and vi in Chord Lab to audition verse and chorus progressions, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Songwriting 1 below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=song-form-1564&tempo=96",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Songwriting 1",
+        "cue": "Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.",
+          "Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=song&root=G&mode=Ionian",
+        "lab": "song",
+        "btn": "Open Songwriter Lab",
+        "cue": "Map out your song idea in Songwriter Lab, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 51 complete!",
+        "say": "Great session! You've worked through Songwriting 1: sections and number progressions and locked it in across the labs.",
+        "unlock": "Songwriting 1: sections and number progressions"
+      }
+    ],
+    "52": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 52: Writing a melody and finding lyric ideas. A melody that lands on chord tones (1, 3, 5 from week 27) on the strong beats sounds natural and singable; that's the main… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Writing a melody and finding lyric ideas",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=songwriting",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Writing a melody and below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=melody-hook-g&tempo=92",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Writing a melody and",
+        "cue": "Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.",
+          "Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=song&root=G&mode=Ionian",
+        "lab": "song",
+        "btn": "Open Songwriter Lab",
+        "cue": "Map out your song idea in Songwriter Lab, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 52 complete!",
+        "say": "Great session! You've worked through Writing a melody and finding lyric ideas and locked it in across the labs.",
+        "unlock": "Writing a melody and finding lyric ideas"
+      }
+    ],
+    "53": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 53: Your song's chorus: hook, rhyme, and structure. The chorus is the part people remember, and the hook (usually the title line) is why. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Your song's chorus: hook, rhyme, and structure",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=sw-structure&lesson=L35&lid=8.8",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Your song's chorus below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=chorus-hook-lift&tempo=100",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Your song's chorus",
+        "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=song&root=G&mode=Ionian",
+        "lab": "song",
+        "btn": "Open Songwriter Lab",
+        "cue": "Map out your song idea in Songwriter Lab, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 53 complete!",
+        "say": "Great session! You've worked through Your song's chorus: hook, rhyme, and structure and locked it in across the labs.",
+        "unlock": "Your song's chorus: hook, rhyme, and structure"
+      }
+    ],
+    "54": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 54: Arranging your song: intro, outro, and dynamics. Arranging (deciding the intro, ending and where it gets louder or softer) turns a sketch into a song that holds a listener's… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Arranging your song: intro, outro, and dynamics",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=sw-structure&lesson=L925&lid=8.22",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Arranging your song below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=song-intro-outro&tempo=95",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Arranging your song",
+        "cue": "Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.",
+          "Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=song&root=G&mode=Ionian",
+        "lab": "song",
+        "btn": "Open Songwriter Lab",
+        "cue": "Map out your song idea in Songwriter Lab, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 54 complete!",
+        "say": "Great session! You've worked through Arranging your song: intro, outro, and dynamics and locked it in across the labs.",
+        "unlock": "Arranging your song: intro, outro, and dynamics"
+      }
+    ],
+    "55": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 55: Finishing Original Song 1: the lead sheet. A lead sheet (title, key, tempo, chords over lyrics, section labels) is how songs are shared with other musicians, and it… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Finishing Original Song 1: the lead sheet",
+        "say": "Tap Open the tuner below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open the tuner",
+        "cue": "Press Play Scale in Mode Lab and follow along, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Finishing Original Song 1 below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=lead-sheet-template-1&tempo=95",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Finishing Original Song 1",
+        "cue": "Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.",
+          "Want a 3D visual example? Tap Play in 3D inside Tab Lab to watch the fingerings, then tap ← Tab Lab to come back."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=song&root=G&mode=Ionian",
+        "lab": "song",
+        "btn": "Open Songwriter Lab",
+        "cue": "Map out your song idea in Songwriter Lab, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 55 complete!",
+        "say": "Great session! You've worked through Finishing Original Song 1: the lead sheet and locked it in across the labs.",
+        "unlock": "Finishing Original Song 1: the lead sheet"
+      }
+    ],
+    "56": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 56: Performance skills: playing a set for others. Playing for other people is different from practising: nerves, no restarts, an audience. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Performance skills: playing a set for others",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=technique&lesson=technique%3Apractice&lid=1.31",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Performance skills below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=stage1-set-medley&tempo=96",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Performance skills",
+        "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam",
+        "lab": "jam",
+        "btn": "Open Jam Lab",
+        "cue": "Press Play in Jam Lab and jam along with today's skill, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 56 complete!",
+        "say": "Great session! You've worked through Performance skills: playing a set for others and locked it in across the labs.",
+        "unlock": "Performance skills: playing a set for others"
+      }
+    ],
+    "57": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 57: Recital rehearsal 1: set order and tempo goals. Playing for other people is different from practising: nerves, no restarts, an audience. Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Recital rehearsal 1: set order and tempo goals",
+        "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=study&subject=technique&lesson=technique%3Apractice&lid=1.31",
+        "lab": "study",
+        "btn": "Open Study Lab",
+        "cue": "Work through this short Study Lab topic, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Hands on the guitar in Tab Lab",
+        "say": "Time to play it! Tap Open Tab Lab: Recital rehearsal 1 below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "href": "Tab-Lab-v1.93.html?file=stage1-set-medley&tempo=104",
+        "lab": "tab",
+        "btn": "Open Tab Lab: Recital rehearsal 1",
+        "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
+        "tips": [
+          "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
+        ]
+      },
+      {
+        "k": "song",
+        "pill": "Song",
+        "title": "Play it in a real song or groove",
+        "say": "Pick a song from your favourite style below, or tap the gold button to jam over a backing track. Tap Done → Next on the bottom bar when you're done.",
+        "showMenu": true,
+        "href": "./?lab=jam&root=G&tempo=90",
+        "lab": "jam",
+        "btn": "Open Jam Lab: Play in your style",
+        "cue": "Press Play in Jam Lab and play along in your chosen style, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 57 complete!",
+        "say": "Great session! You've worked through Recital rehearsal 1: set order and tempo goals and locked it in across the labs.",
+        "unlock": "Recital rehearsal 1: set order and tempo goals"
+      }
+    ],
+    "58": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & get ready",
+        "say": "Lesson 58: Recital rehearsal 2: polishing transitions and feel. This is your celebration: you'll play your recital, including your own song and an improvised blues chorus, and complete your… Tap Open Mode Lab Tuner to tune up and warm up, or tap Next if you're already in tune.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tuner",
+        "cue": "Check your tuning in Mode Lab, then tap Done → Next on the bottom bar.",
+        "tips": [
+          "Run a 60-second One Finger Per Fret warmup at 85 BPM before diving in."
+        ]
+      },
+      {
+        "k": "learn",
+        "pill": "Learn",
+        "title": "Recital rehearsal 2: polishing transitions and feel",
+        "say": "Tap Open the tuner below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open the tuner",
+        "cue": "Press Play Scale in Mode Lab and follow along, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Put it under your fingers",
+        "say": "Tap Open Mode Lab below to practise the fretboard shapes for recital rehearsal 2: polishing transitions and feel. Press Play Scale to hear it, play along slowly, then tap Done → Next on the bottom bar.",
+        "href": "./?lab=mode&root=A&mode=Aeolian&direction=both&tempo=80",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Fretboard practice",
+        "cue": "Play the shape slowly with clean tone, then tap Done → Next."
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Quick check & practice and study",
+        "say": "Tick off today's Prove it check and review your short practice and study plan below. Tap Next when you're done.",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 58 complete!",
+        "say": "Great session! You've worked through Recital rehearsal 2: polishing transitions and feel and locked it in across the labs.",
+        "unlock": "Recital rehearsal 2: polishing transitions and feel"
+      }
+    ],
+    "59": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & warm up for your checkpoint",
+        "say": "Hi, I'm {T}! Lesson 59 is a checkpoint — a chance to play what you've built and celebrate your progress. Tap Open Mode Lab Tuner to tune up, then tap Done → Next.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tune up",
+        "cue": "Check all six strings in Mode Lab Tuner, then tap Done → Next."
+      },
+      {
+        "k": "learn",
+        "pill": "Review",
+        "title": "Quick skill warm-up",
+        "say": "Tap Open the tuner below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open the tuner",
+        "cue": "Press Play Scale in Mode Lab and follow along, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Run your checkpoint set",
+        "say": "Play your favourite riff, exercise, or song from Unit 1.6 · Fingerpicking & Original Song 1 from start to finish without stopping. Tap the lab button below if you want a backing track, then tap Done → Next when finished.",
+        "href": "./?lab=jam&root=E&tempo=90",
+        "lab": "jam",
+        "btn": "Open Jam Lab: Backing track",
+        "cue": "Play your set straight through with steady timing, then tap Done → Next.",
+        "tips": [
+          "If you hit a small slip, keep the beat moving — that's what real performers do!",
+          "Record a quick 30-second voice memo on your phone so you can hear how far you've come."
+        ]
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Checkpoint sign-off & practice notes",
+        "say": "Tick off any Prove it items below and note what felt strong. Tap Next to claim your checkpoint win!",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 59 complete!",
+        "say": "Brilliant work finishing Stage 1 dress rehearsal! Take a bow, then jump into the next unit whenever you're ready.",
+        "unlock": "Completed Stage 1 dress rehearsal (Unit 1.6 · Fingerpicking & Original Song 1)."
+      }
+    ],
+    "60": [
+      {
+        "k": "start",
+        "pill": "Start",
+        "title": "Tune up & warm up for your checkpoint",
+        "say": "Hi, I'm {T}! Lesson 60 is a checkpoint — a chance to play what you've built and celebrate your progress. Tap Open Mode Lab Tuner to tune up, then tap Done → Next.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open Mode Lab: Tune up",
+        "cue": "Check all six strings in Mode Lab Tuner, then tap Done → Next."
+      },
+      {
+        "k": "learn",
+        "pill": "Review",
+        "title": "Quick skill warm-up",
+        "say": "Tap Open the tuner below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.",
+        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "lab": "mode",
+        "btn": "Open the tuner",
+        "cue": "Press Play Scale in Mode Lab and follow along, then tap Done → Next."
+      },
+      {
+        "k": "play",
+        "pill": "Play",
+        "title": "Run your checkpoint set",
+        "say": "Play your favourite riff, exercise, or song from Unit 1.6 · Stage 1 Complete from start to finish without stopping. Tap the lab button below if you want a backing track, then tap Done → Next when finished.",
+        "href": "./?lab=jam&root=E&tempo=90",
+        "lab": "jam",
+        "btn": "Open Jam Lab: Backing track",
+        "cue": "Play your set straight through with steady timing, then tap Done → Next.",
+        "tips": [
+          "If you hit a small slip, keep the beat moving — that's what real performers do!",
+          "Record a quick 30-second voice memo on your phone so you can hear how far you've come."
+        ]
+      },
+      {
+        "k": "check",
+        "pill": "Check",
+        "title": "Checkpoint sign-off & practice notes",
+        "say": "Tick off any Prove it items below and note what felt strong. Tap Next to claim your checkpoint win!",
+        "showCheck": true
+      },
+      {
+        "k": "done",
+        "pill": "Done",
+        "title": "Lesson 60 complete!",
+        "say": "Brilliant work finishing Stage 1 Recital and Checkpoint 5! Take a bow, then jump into the next unit whenever you're ready.",
+        "unlock": "Completed Stage 1 Recital and Checkpoint 5 (Unit 1.6 · Stage 1 Complete)."
+      }
+    ]
+  }
+}

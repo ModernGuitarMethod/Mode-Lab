@@ -82,11 +82,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Barre chord prep and mini-barres",
-        "say": "Tap Open Chord Lab: Barre chord prep and mini-barres below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=F&voicing=triad",
+        "say": "Before tackling full six-string barres, mini-barres on the top strings build clean finger strength without fatigue. Press Open Chord Lab below — it opens right to the 3-Str Triads view for F major so you can see the compact top-string grip first, then tap Full / CAGED in the voicing bar to preview the full barre. Tap Done → Next to return.",
+        "href": "./?lab=chord&root=F&family=Major&mode=Ionian&dia=I&voicing=triad&vset=triad3&inv=0",
         "lab": "chord",
-        "btn": "Open Chord Lab: Barre chord prep and mini-barres",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: F mini-barre & 3-string triad",
+        "cue": "Inspect the compact 3-string F shape first, then switch to Full / CAGED to see the full barre. Tap Done → Next.",
+        "tips": [
+          "Roll your index finger slightly onto its bony thumb-side edge for a cleaner barre.",
+          "Keep your thumb opposite your index finger behind the neck — light leverage beats squeezing."
+        ]
       },
       {
         "k": "play",
@@ -146,11 +150,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "E-shape barre chords: F, G, and minor barres",
-        "say": "Tap Open Chord Lab: E-shape barre chords below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=F&mode=Ionian",
+        "say": "One E-shape barre gives you every major chord up the entire neck, and lifting your middle finger turns it into a minor barre! Press Open Chord Lab below to inspect the E-shape F major barre on degree I, then tap degree ii (Gm) to see the minor version right next door. Tap Done → Next on the bottom bar to come back.",
+        "href": "./?lab=chord&root=F&family=Major&mode=Ionian&dia=I&voicing=triad&vset=caged&caged=E",
         "lab": "chord",
-        "btn": "Open Chord Lab: E-shape barre chords",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: E-shape barre chord (F)",
+        "cue": "Study the E-shape F barre on fret 1, then tap ii (Gm) to see the Em-shape minor barre. Tap Done → Next.",
+        "tips": [
+          "Your index finger acts like a movable nut — the exact same E shape slides to every fret.",
+          "Slide up two frets from F (fret 1) to fret 3 and you've got G major!"
+        ]
       },
       {
         "k": "play",
@@ -210,11 +218,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "A-shape barre chords: B, Bm, and C♯m",
-        "say": "Tap Open Chord Lab: A-shape barre chords below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=B&mode=Aeolian",
+        "say": "Your second movable powerhouse is the A-shape barre with its root on string 5. Press Open Chord Lab below to see the A-shape B minor barre at fret 2, check which string stays muted on the bottom, and tap Done → Next on the bottom bar once every string rings cleanly.",
+        "href": "./?lab=chord&root=B&family=Major&mode=Aeolian&dia=i&voicing=triad&vset=caged&caged=A",
         "lab": "chord",
-        "btn": "Open Chord Lab: A-shape barre chords",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: A-shape minor barre (Bm)",
+        "cue": "Inspect the A-shape Bm barre on fret 2, then slide it mentally to fret 4 for C♯m. Tap Done → Next.",
+        "tips": [
+          "Let the tip of your index finger lightly mute string 6 so the root on string 5 leads the chord.",
+          "Slide the exact Bm shape up two frets to fret 4 for C♯m."
+        ]
       },
       {
         "k": "play",
@@ -337,11 +349,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Ear training: hearing I, IV, and V changes",
-        "say": "Tap Open the tuner below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=mode&mlfocus=tunerBtn",
-        "lab": "mode",
-        "btn": "Open the tuner",
-        "cue": "Press Play Scale in Mode Lab and follow along, then tap Done → Next."
+        "say": "Training your ear to recognise I, IV, and V lets you learn songs by ear in minutes! Press Open Chord Lab below to open C Major, then tap I (C), IV (F), and V (G) in the scale degree bar with your eyes closed to feel home (I), lift (IV), and pull (V). Tap Done → Next on the bottom bar when you're ready to return.",
+        "href": "./?lab=chord&root=C&family=Major&mode=Ionian&dia=I&voicing=triad&vset=caged",
+        "lab": "chord",
+        "btn": "Open Chord Lab: Hear I, IV, and V in C",
+        "cue": "Tap I (C), IV (F), and V (G) in the scale degree bar and listen to each chord's feel, then tap Done → Next.",
+        "tips": [
+          "I feels settled at home, IV feels like stepping away, and V wants to pull back home to I.",
+          "Try changing the Root to G or D and hear that the I–IV–V feeling stays identical in every key."
+        ]
       },
       {
         "k": "play",
@@ -523,11 +539,15 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Arpeggio patterns for every chord",
-        "say": "Tap Open Chord Lab: Arpeggio patterns for every chor below to open Chord Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=chord&root=C&mode=Ionian",
+        "say": "An arpeggio is simply a chord played one note at a time! Press Open Chord Lab below to view C major and tap through I (C), vi (Am), IV (F), and V (G) so you can see exactly which bass string starts each fingerpicked pattern. Tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=chord&root=C&family=Major&mode=Ionian&dia=I&voicing=triad&vset=caged&caged=C",
         "lab": "chord",
-        "btn": "Open Chord Lab: Arpeggio patterns for every chor",
-        "cue": "Inspect the chord diagram and strum each note cleanly, then tap Done → Next."
+        "btn": "Open Chord Lab: Chord tones for arpeggios",
+        "cue": "Tap Listen (or pick each string of C, Am, F, G across I, vi, IV, V), then tap Done → Next.",
+        "tips": [
+          "Your picking thumb plays the lowest chord root (string 5 for C/Am, string 6 for G/F).",
+          "Let each fretted note keep ringing while the next string sounds."
+        ]
       },
       {
         "k": "play",

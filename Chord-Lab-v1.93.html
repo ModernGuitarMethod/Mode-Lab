@@ -5517,13 +5517,23 @@ try{
     var invRaw = p.get("inv") || p.get("inversion");
     var vsetRaw = (p.get("vset") || "").trim().toLowerCase();
 
+    var diaRaw = (p.get("dia") || "").trim();
+    var explicitDeg = null;
     if(degRaw != null && degRaw !== ""){
       var di = parseInt(degRaw, 10);
-      if(!isNaN(di) && di >= 1) chordIndex = Math.max(0, di - 1);
+      if(!isNaN(di) && di >= 1){ chordIndex = Math.max(0, di - 1); explicitDeg = chordIndex; }
+    } else if(diaRaw){
+      if(/^\d+$/.test(diaRaw)){ chordIndex = Math.max(0, parseInt(diaRaw, 10)); explicitDeg = chordIndex; }
+      else {
+        var dc = diaRaw.replace(/[^ivxIVX]/g, "").toLowerCase();
+        var dmap = {i:0, ii:1, iii:2, iv:3, v:4, vi:5, vii:6};
+        if(dc in dmap){ chordIndex = dmap[dc]; explicitDeg = chordIndex; }
+      }
     }
+    var explicitInv = null;
     if(invRaw != null && invRaw !== ""){
       var ivn = parseInt(invRaw, 10);
-      if(!isNaN(ivn) && ivn >= 0 && ivn <= 3) invIndex = ivn;
+      if(!isNaN(ivn) && ivn >= 0 && ivn <= 3){ invIndex = ivn; explicitInv = ivn; }
     }
     if(vsetRaw && ["caged","triad3","shell","drop2"].indexOf(vsetRaw) >= 0){
       activeVSet = vsetRaw;
@@ -5557,6 +5567,7 @@ try{
     };
     if(vRaw && tierMap[vRaw]){
       setVoiceTier(tierMap[vRaw]);
+      if(explicitDeg !== null) chordIndex = explicitDeg;
     } else if(vRaw && qualMap[vRaw]){
       var targetQ = qualMap[vRaw];
       var d = diatonic();
@@ -5574,6 +5585,7 @@ try{
     }
 
     pickCaged();
+    if(explicitInv !== null) invIndex = explicitInv;
     render();
   }
 
