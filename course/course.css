@@ -16,7 +16,7 @@ button,input,select{font-family:var(--ui);font-size:16px}
 .loading{padding:60px 0;text-align:center;color:var(--ink-dim)}
 main{display:block;padding-top:18px;min-height:60vh}
 h1,h2,h3{line-height:1.2;margin:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.6px solid var(--gold);background:transparent;color:var(--gold);font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.6px solid var(--gold);background:transparent;color:var(--gold);font-weight:800;font-size:15px;line-height:1.25;text-decoration:none;cursor:pointer;white-space:nowrap;max-width:100%;box-sizing:border-box}
 .btn.fill{background:var(--gold);color:#111}
 .btn.sm{min-height:40px;padding:0 14px;font-size:14px}
 .btn:disabled{opacity:.45;cursor:default}
@@ -248,9 +248,9 @@ html[data-theme="light"] .guide .g-tick{color:#9a7200}
 .guide .g-tips li{margin:4px 0}
 
 .guide .g-launch{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
-.guide .g-launch .btn{min-height:50px;font-size:16px;padding:0 20px}
-.guide .g-launch .g-open{flex:1 1 260px;justify-content:center;text-align:center}
-.guide .g-launch .g-alt{flex:0 1 auto;justify-content:center}
+.guide .g-launch .btn{min-height:50px;font-size:16px;padding:10px 20px;white-space:normal;text-align:center;line-height:1.3;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.guide .g-launch .g-open{flex:1 1 240px;min-width:0;justify-content:center;text-align:center}
+.guide .g-launch .g-alt{flex:0 1 auto;min-width:0;justify-content:center;text-align:center}
 
 .guide .g-in-menu{margin:8px 0 14px}
 .guide .g-in-check{margin:8px 0 14px}
@@ -280,9 +280,11 @@ html[data-theme="light"] .guide .g-unlock-lbl{color:#9a7200}
 .guide .g-start-next{min-width:220px;justify-content:center}
 
 @media (max-width:560px){
+  .btn{white-space:normal;text-align:center;line-height:1.3;padding:9px 14px;max-width:100%;box-sizing:border-box}
   .guide{padding:15px 14px 14px;border-radius:14px}
   .guide .g-teacher{margin-left:0}
   .guide .g-pill{min-width:52px;font-size:12px;padding:4px 6px}
+  .guide .g-launch .btn{flex:1 1 100%;width:100%;padding:11px 16px}
   .guide .g-acts .btn{flex:1 1 auto;justify-content:center}
   .guide .g-next{margin-left:0}
 }
