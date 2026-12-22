@@ -19,10 +19,10 @@
         "k": "learn",
         "pill": "Learn",
         "title": "The blues scale and the ♭5 blue note",
-        "say": "Tap Open Mode Lab: The blues scale and the ♭5 blue  below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=mode&root=A&family=Blues&mode=Minor+Blues&tempo=85",
+        "say": "Tap Open Mode Lab: A Minor Blues scale (♭5) below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=mode&root=A&family=Foundations&mode=Minor+Blues&tempo=85",
         "lab": "mode",
-        "btn": "Open Mode Lab: The blues scale and the ♭5 blue ",
+        "btn": "Open Mode Lab: A Minor Blues scale (♭5)",
         "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
       },
       {
@@ -155,10 +155,10 @@
         "k": "play",
         "pill": "Play",
         "title": "Hands on the guitar in Tab Lab",
-        "say": "Time to play it! Tap Open Tab Lab: Classic blues licks and below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "say": "Time to play it! Tap Open Tab Lab: Classic blues licks below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
         "href": "Tab-Lab-v1.93.html?file=blues-licks-a&tempo=92",
         "lab": "tab",
-        "btn": "Open Tab Lab: Classic blues licks and",
+        "btn": "Open Tab Lab: Classic blues licks",
         "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
         "tips": [
           "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."

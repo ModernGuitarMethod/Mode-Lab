@@ -260,7 +260,7 @@
         "pill": "Learn",
         "title": "Advanced technique 1: two-hand tapping and harmonics",
         "say": "Tap Open Mode Lab: Advanced technique 1 below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=mode&root=A&family=Pentatonic&mode=Minor+Pentatonic&tempo=95",
+        "href": "./?lab=mode&root=A&family=Foundations&mode=Minor+Pentatonic&tempo=95",
         "lab": "mode",
         "btn": "Open Mode Lab: Advanced technique 1",
         "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
@@ -515,11 +515,11 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Original Song 3: choosing a modal colour and riff",
-        "say": "Tap Open the tuner below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=mode&mlfocus=tunerBtn",
-        "lab": "mode",
-        "btn": "Open the tuner",
-        "cue": "Press Play Scale in Mode Lab and follow along, then tap Done → Next."
+        "say": "Original Song 3 starts by choosing a modal colour that excites you! Press Open Songwriter Lab below to audition chords in A Dorian — or switch to Lydian, Mixolydian, or Phrygian to match your style — and tap Done → Next on the bottom bar once you've picked your direction.",
+        "href": "./?lab=song&root=A&mode=Dorian",
+        "lab": "song",
+        "btn": "Open Songwriter Lab: Choose your modal colour",
+        "cue": "Pick your favourite mode and sketch the main riff chords for Original Song 3, then tap Done → Next."
       },
       {
         "k": "play",

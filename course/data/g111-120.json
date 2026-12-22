@@ -277,11 +277,11 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Mixing major and minor pentatonic in the blues",
-        "say": "Tap Open the tuner below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=mode&mlfocus=tunerBtn",
+        "say": "Mixing major and minor pentatonic over a blues gives your solos sweet major lifts and gritty minor bends! Press Open Mode Lab below to view A Minor Pentatonic, then switch Mode to Major Pentatonic over the same A root to see how the two boxes overlap. Tap Done → Next on the bottom bar to return.",
+        "href": "./?lab=mode&root=A&family=Foundations&mode=Minor+Pentatonic&tempo=85",
         "lab": "mode",
-        "btn": "Open the tuner",
-        "cue": "Press Play Scale in Mode Lab and follow along, then tap Done → Next."
+        "btn": "Open Mode Lab: A Minor & Major Pentatonic",
+        "cue": "Compare A Minor Pentatonic and A Major Pentatonic in Mode Lab, then tap Done → Next."
       },
       {
         "k": "play",

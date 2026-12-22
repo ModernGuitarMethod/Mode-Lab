@@ -159,10 +159,10 @@
         "k": "play",
         "pill": "Play",
         "title": "Hands on the guitar in Tab Lab",
-        "say": "Time to play it! Tap Open Tab Lab: Notes on strings 1–3 and below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "say": "Time to play it! Tap Open Tab Lab: Notes on strings 1–3 below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
         "href": "Tab-Lab-v1.93.html?file=L2-4&tempo=75",
         "lab": "tab",
-        "btn": "Open Tab Lab: Notes on strings 1–3 and",
+        "btn": "Open Tab Lab: Notes on strings 1–3",
         "cue": "Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.",
         "tips": [
           "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.",
@@ -590,10 +590,10 @@
         "k": "play",
         "pill": "Play",
         "title": "Hands on the guitar in Tab Lab",
-        "say": "Time to play it! Tap Open Tab Lab: Changing chords on the below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "say": "Time to play it! Tap Open Tab Lab: Changing chords on 'and' of 4 below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
         "href": "Tab-Lab-v1.93.html?file=anticipation-and4&tempo=85",
         "lab": "tab",
-        "btn": "Open Tab Lab: Changing chords on the",
+        "btn": "Open Tab Lab: Changing chords on 'and' of 4",
         "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
         "tips": [
           "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."

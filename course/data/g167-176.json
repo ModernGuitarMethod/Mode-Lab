@@ -83,7 +83,7 @@
         "pill": "Learn",
         "title": "Pentatonic superimposition: three colours over one chord",
         "say": "Tap Open Mode Lab: Pentatonic superimposition below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=mode&root=E&family=Pentatonic&mode=Minor+Pentatonic&tempo=95",
+        "href": "./?lab=mode&root=E&family=Foundations&mode=Minor+Pentatonic&tempo=95",
         "lab": "mode",
         "btn": "Open Mode Lab: Pentatonic superimposition",
         "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
@@ -226,10 +226,10 @@
         "k": "play",
         "pill": "Play",
         "title": "Hands on the guitar in Tab Lab",
-        "say": "Time to play it! Tap Open Tab Lab: Approach notes and below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "say": "Time to play it! Tap Open Tab Lab: Approach notes & enclosures below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
         "href": "Tab-Lab-v1.93.html?file=enclosures-251&tempo=88",
         "lab": "tab",
-        "btn": "Open Tab Lab: Approach notes and",
+        "btn": "Open Tab Lab: Approach notes & enclosures",
         "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
         "tips": [
           "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."

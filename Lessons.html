@@ -27,14 +27,14 @@
     </div>
     <div class="rail-center"><div class="ml-title" aria-label="Mode Lab"><span class="m">MODE</span> <span class="l">LAB</span></div></div>
     <nav class="rail-right" aria-label="Mode Lab apps">
-      <a class="swap" href="Study-Lab-v1.93.html" target="_top">Study</a>
-      <a class="swap" href="Mode-Lab-v1.93.html" target="_top">Mode</a>
-      <a class="swap" href="Fret-Lab-v1.93.html" target="_top">Fret</a>
-      <a class="swap" href="Jam-Lab-v1.93.html?lab=jam&amp;genre=rock" target="_top">Jam</a>
-      <a class="swap" href="Chord-Lab-v1.93.html" target="_top">Chord</a>
-      <a class="swap" href="Tab-Lab-v1.93.html" target="_top">Tab</a>
-      <a class="swap" href="Songwriter-Lab-v1.93.html" target="_top">Song</a>
-    </nav>
+    <a class="swap" href="Study-Lab-v1.93.html" target="_top">Study</a>
+    <a class="swap" href="Mode-Lab-v1.93.html" target="_top">Mode</a>
+    <a class="swap" href="Jam-Lab-v1.93.html?lab=jam&amp;genre=rock" target="_top">Jam</a>
+    <a class="swap" href="Chord-Lab-v1.93.html" target="_top">Chord</a>
+    <a class="swap" href="Fret-Lab-v1.93.html" target="_top">Fret</a>
+    <a class="swap" href="Tab-Lab-v1.93.html" target="_top">Tab</a>
+    <a class="swap" href="Songwriter-Lab-v1.93.html" target="_top">Song</a>
+  </nav>
   </header>
 </div>
 <div class="wrap">
@@ -58,5 +58,48 @@
 <script src="ml-narrator.js?v=1.93"></script>
 <script src="course/course.js?v=2.0"></script>
 <script src="pwa.js?v=1.93-4"></script>
+
+<style id="mlHowtoCss">
+#howto{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.68);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#howto.show{display:flex}
+#howto .howto-card{position:relative;width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#141310;color:#f3efe6;border:1.5px solid #d4a017;border-radius:18px;padding:22px 22px 18px;box-shadow:0 24px 64px rgba(0,0,0,.6);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.5}
+body.light #howto .howto-card,:root[data-theme="light"] #howto .howto-card{background:#fbf8f1;color:#1d1a15;border-color:#b8891f}
+#howto .howto-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+#howto h2{margin:0;font-size:1.15rem;font-weight:800;color:#e6b422}
+body.light #howto h2,:root[data-theme="light"] #howto h2{color:#8a6410}
+#howto #howtoClose{width:34px;height:34px;border-radius:50%;border:1px solid rgba(230,180,34,.45);background:transparent;color:inherit;font-size:18px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+#howto p.howto-lead{margin:0 0 12px;font-size:.94rem;opacity:.92}
+#howto ol{margin:0 0 6px;padding-left:20px;font-size:.92rem}
+#howto ol li{margin:0 0 8px}
+#howto ol li strong{color:#e6b422}
+body.light #howto ol li strong,:root[data-theme="light"] #howto ol li strong{color:#8a6410}
+</style>
+<button class="how" id="howBtn" type="button">How to use</button>
+<div id="howto" role="dialog" aria-modal="true" aria-labelledby="howtoTitle">
+  <div class="howto-card">
+    <div class="howto-head">
+      <h2 id="howtoTitle">How to use Lessons</h2>
+      <button id="howtoClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <p class="howto-lead">Your guided step-by-step guitar course — each lesson connects you straight to the right Mode Lab tool.</p>
+    <ol>
+      <li><strong>Pick your lesson:</strong> Choose your current week from the course list, or tap Continue to jump back to where you left off.</li>
+      <li><strong>Follow the 5–7 guided steps:</strong> Read or listen to each short step (you can switch between Bri and Jules anytime).</li>
+      <li><strong>Tap the gold lab links:</strong> Each exercise opens the right lab already set up for that task — no guessing settings.</li>
+      <li><strong>Come right back:</strong> When you finish an exercise in a lab, tap the <strong>Done → Next</strong> bar at the top to move straight to your next lesson step.</li>
+    </ol>
+  </div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById("howto"), open=document.getElementById("howBtn"), close=document.getElementById("howtoClose");
+  function show(){ if(box) box.classList.add("show"); }
+  function hide(){ if(box) box.classList.remove("show"); }
+  if(open) open.addEventListener("click", show);
+  if(close) close.addEventListener("click", hide);
+  if(box) box.addEventListener("click", function(e){ if(e.target===box) hide(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") hide(); });
+})();
+</script>
 </body>
 </html>

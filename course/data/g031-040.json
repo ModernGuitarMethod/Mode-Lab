@@ -228,10 +228,10 @@
         "k": "play",
         "pill": "Play",
         "title": "Hands on the guitar in Tab Lab",
-        "say": "Time to play it! Tap Open Tab Lab: Chords of the key and below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "say": "Time to play it! Tap Open Tab Lab: I–IV–V–vi progressions below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
         "href": "Tab-Lab-v1.93.html?file=prog-1456-g&tempo=90",
         "lab": "tab",
-        "btn": "Open Tab Lab: Chords of the key and",
+        "btn": "Open Tab Lab: I–IV–V–vi progressions",
         "cue": "Press Play in Tab Lab (tap Play in 3D for a 3D finger demo), then tap Done → Next.",
         "tips": [
           "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps.",
@@ -408,10 +408,10 @@
         "k": "play",
         "pill": "Play",
         "title": "Hands on the guitar in Tab Lab",
-        "say": "Time to play it! Tap Open Tab Lab: The 12-bar blues and below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "say": "Time to play it! Tap Open Tab Lab: 12-bar blues shuffle below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
         "href": "Tab-Lab-v1.93.html?file=blues-12bar-e&tempo=100",
         "lab": "tab",
-        "btn": "Open Tab Lab: The 12-bar blues and",
+        "btn": "Open Tab Lab: 12-bar blues shuffle",
         "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
         "tips": [
           "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
@@ -462,7 +462,7 @@
         "pill": "Learn",
         "title": "Minor pentatonic scale: Shape 1",
         "say": "Tap Open Mode Lab: Minor pentatonic scale below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=mode&root=A&family=Pentatonic&mode=Minor+Pentatonic&direction=both&tempo=75",
+        "href": "./?lab=mode&root=A&family=Foundations&mode=Minor+Pentatonic&direction=both&tempo=75",
         "lab": "mode",
         "btn": "Open Mode Lab: Minor pentatonic scale",
         "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
@@ -589,7 +589,7 @@
         "pill": "Learn",
         "title": "Lead technique 1: hammer-ons and pull-offs",
         "say": "Tap Open Mode Lab: Lead technique 1 below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=mode&root=A&family=Pentatonic&mode=Minor+Pentatonic&tempo=75",
+        "href": "./?lab=mode&root=A&family=Foundations&mode=Minor+Pentatonic&tempo=75",
         "lab": "mode",
         "btn": "Open Mode Lab: Lead technique 1",
         "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."

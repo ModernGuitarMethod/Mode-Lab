@@ -418,10 +418,10 @@
         "k": "play",
         "pill": "Play",
         "title": "Hands on the guitar in Tab Lab",
-        "say": "Time to play it! Tap Open Tab Lab: Rights, splits, and below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
+        "say": "Time to play it! Tap Open Tab Lab: Release checklist & riff below — it opens straight to your exercise. Take it slow and clean, then tap Done → Next on the bottom bar.",
         "href": "Tab-Lab-v1.93.html?file=capstone-improv-chart&tempo=104",
         "lab": "tab",
-        "btn": "Open Tab Lab: Rights, splits, and",
+        "btn": "Open Tab Lab: Release checklist & riff",
         "cue": "Press Play in Tab Lab, loop any tricky bar at a steady tempo, then tap Done → Next.",
         "tips": [
           "Slow down the tempo until every note rings cleanly, then build speed in small 5 BPM steps."
