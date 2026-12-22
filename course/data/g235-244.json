@@ -95,8 +95,8 @@
           "Any chord that shares your melody note as a chord tone (or an in-scale 9th, 11th, or 13th) is a great reharmonisation candidate!",
           "Try swapping I → vi or IV → ii7 first, then experiment with Drop-2 inversions."
         ],
-        "altHref": "./?lab=study&subject=theory",
-        "altBtn": "Open Study Lab: Reharmonisation notes",
+        "altHref": "./?lab=study&subject=harmony&lesson=L905&lid=4.30",
+        "altBtn": "Open Study Lab: Analysing a progression",
         "altCue": "Review reharmonisation principles, then tap Done → Next."
       },
       {
@@ -220,9 +220,9 @@
         "pill": "Learn",
         "title": "Original Song 4: form map and full arrangement",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=songwriting",
+        "href": "./?lab=study&subject=sw-structure&lesson=L925&lid=8.22",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Arrangement & dynamics",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -283,9 +283,9 @@
         "pill": "Learn",
         "title": "Co-writing, honest feedback, and rewriting",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=songwriting",
+        "href": "./?lab=study&subject=sw-cowrite&lesson=L411&lid=8.24",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Working with co-writers",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -409,9 +409,9 @@
         "pill": "Learn",
         "title": "Rights, splits, and releasing your music",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=songwriting",
+        "href": "./?lab=study&subject=sw-cowrite&lesson=L412&lid=8.25",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Splits & split sheets",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -469,9 +469,9 @@
         "pill": "Review",
         "title": "Quick skill warm-up",
         "say": "Tap Open Study Lab below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.",
-        "href": "./?lab=study&subject=songwriting",
+        "href": "./?lab=study&subject=sw-structure&lesson=L925&lid=8.22",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Arrangement & dynamics",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {

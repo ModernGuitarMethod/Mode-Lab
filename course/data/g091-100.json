@@ -598,10 +598,10 @@
         "k": "learn",
         "pill": "Learn",
         "title": "The natural minor scale (Aeolian) and minor grooves",
-        "say": "Tap Open Mode Lab: The natural minor scale (Aeolian below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "say": "Tap Open Mode Lab: Natural minor scale (Aeolian) below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
         "href": "./?lab=mode&root=A&mode=Aeolian&direction=both&tempo=85",
         "lab": "mode",
-        "btn": "Open Mode Lab: The natural minor scale (Aeolian",
+        "btn": "Open Mode Lab: Natural minor scale (Aeolian)",
         "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
       },
       {

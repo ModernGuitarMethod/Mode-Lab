@@ -87,9 +87,9 @@
         "pill": "Learn",
         "title": "Writing a melody and finding lyric ideas",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=songwriting",
+        "href": "./?lab=study&subject=sw-melody&lesson=L920&lid=8.17",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Melody motifs",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {

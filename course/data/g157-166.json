@@ -95,8 +95,8 @@
           "Dm7 (F, C) → G7 (F, B) → Cmaj7 (E, B): only ONE note moves at each chord change!",
           "Shell (R-3-7) voicings strip away everything except the root and those two magic guide tones."
         ],
-        "altHref": "./?lab=study&subject=theory",
-        "altBtn": "Open Study Lab: Guide-tone theory notes",
+        "altHref": "./?lab=study&subject=th-improv&lesson=L803&lid=6.4",
+        "altBtn": "Open Study Lab: Guide tones through ii–V–I",
         "altCue": "Review the guide-tone theory summary, then tap Done → Next."
       },
       {
@@ -224,9 +224,9 @@
         "pill": "Learn",
         "title": "Reading chord charts: road maps, repeats, and codas",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=notation",
+        "href": "./?lab=study&subject=notation&lesson=L722&lid=2.17",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Repeats & road maps",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -362,8 +362,8 @@
           "Keep the guide tones on strings 3 and 4 while your thumb or pick walks quarter-notes on strings 5 and 6.",
           "Tap ii → V → I in the scale bar to memorise all three shapes in B♭."
         ],
-        "altHref": "./?lab=study&subject=theory",
-        "altBtn": "Open Study Lab: Walking bass & comping notes",
+        "altHref": "./?lab=study&subject=harmony&lesson=L208&lid=4.26",
+        "altBtn": "Open Study Lab: Building a walking bass line",
         "altCue": "Review the walking-bass comping notes, then tap Done → Next."
       },
       {
@@ -491,9 +491,9 @@
         "pill": "Learn",
         "title": "Sight-comping a standard chart",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=theory",
+        "href": "./?lab=study&subject=harmony&lesson=L711&lid=4.5",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Reading chord symbols",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -551,9 +551,9 @@
         "pill": "Review",
         "title": "Quick skill warm-up",
         "say": "Tap Open Study Lab below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.",
-        "href": "./?lab=study&subject=theory",
+        "href": "./?lab=study&subject=th-improv&lesson=L803&lid=6.4",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Guide tones through ii–V–I",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {

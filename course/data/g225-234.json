@@ -209,9 +209,9 @@
         "pill": "Learn",
         "title": "World fusion jam and original sketch",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=theory",
+        "href": "./?lab=study&subject=th-library&lesson=L606&lid=5.17",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: World scales: Middle East",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -272,9 +272,9 @@
         "pill": "Learn",
         "title": "Your writer's notebook: motifs, titles, and hooks",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=songwriting",
+        "href": "./?lab=study&subject=sw-ideas&lesson=L401&lid=8.1",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Brainstorming ideas",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -336,9 +336,9 @@
         "pill": "Learn",
         "title": "Writing clean notation and guitar lead sheets",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=notation",
+        "href": "./?lab=study&subject=notation&lesson=L724&lid=2.19",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Guitar markings",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -463,9 +463,9 @@
         "pill": "Learn",
         "title": "Deep modulation for songwriters",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=theory",
+        "href": "./?lab=study&subject=harmony&lesson=L914&lid=7.13",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Modulation in depth",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {

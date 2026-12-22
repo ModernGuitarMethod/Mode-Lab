@@ -245,8 +245,8 @@
           "Try dropping Fm (iv) right after F (IV) before returning to C (I) — one of pop and rock's sweetest moves!",
           "♭VI → ♭VII → I (A♭ → B♭ → C) delivers an epic anthemic ending."
         ],
-        "altHref": "./?lab=study&subject=theory",
-        "altBtn": "Open Study Lab: Modal mixture notes",
+        "altHref": "./?lab=study&subject=harmony&lesson=L715&lid=7.8",
+        "altBtn": "Open Study Lab: Borrowed chords",
         "altCue": "Review the modal mixture theory notes, then tap Done → Next."
       },
       {
@@ -306,10 +306,10 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Diminished symmetrical scale (half-whole and whole-half)",
-        "say": "Tap Open Mode Lab: Diminished symmetrical scale (ha below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "say": "Tap Open Mode Lab: Half-whole diminished scale below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
         "href": "./?lab=mode&root=G&family=Jazz&mode=Half-Whole+Dim&tempo=90",
         "lab": "mode",
-        "btn": "Open Mode Lab: Diminished symmetrical scale (ha",
+        "btn": "Open Mode Lab: Half-whole diminished scale",
         "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
       },
       {
@@ -369,10 +369,10 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Whole-tone and augmented symmetrical scales",
-        "say": "Tap Open Mode Lab: Whole-tone and augmented symmetr below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "say": "Tap Open Mode Lab: Whole-tone & augmented scales below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
         "href": "./?lab=mode&root=C&family=Jazz&mode=Whole+Tone&tempo=90",
         "lab": "mode",
-        "btn": "Open Mode Lab: Whole-tone and augmented symmetr",
+        "btn": "Open Mode Lab: Whole-tone & augmented scales",
         "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
       },
       {
@@ -495,10 +495,10 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Lydian Dominant and Altered modes in action",
-        "say": "Tap Open Mode Lab: Lydian Dominant and Altered mode below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return. Tap Open Chord Lab too to hear G7 and its signature 7♯11 extension strictly in-scale inside G Lydian Dominant.",
+        "say": "Tap Open Mode Lab: Lydian Dominant & Altered modes below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return. Tap Open Chord Lab too to hear G7 and its signature 7♯11 extension strictly in-scale inside G Lydian Dominant.",
         "href": "./?lab=mode&root=G&family=Melodic+Minor&mode=Lydian+Dominant&tempo=95",
         "lab": "mode",
-        "btn": "Open Mode Lab: Lydian Dominant and Altered mode",
+        "btn": "Open Mode Lab: Lydian Dominant & Altered modes",
         "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next.",
         "altHref": "./?lab=chord&root=G&family=Melodic+Minor&mode=Lydian+Dominant&dia=I&voicing=7th&vset=caged",
         "altBtn": "Open Chord Lab: G Lydian Dominant (7♯11)",
@@ -562,9 +562,9 @@
         "pill": "Learn",
         "title": "Modulation basics: pivot chords and direct key shifts",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=theory",
+        "href": "./?lab=study&subject=harmony&lesson=L716&lid=7.12",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Changing key (modulation)",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -625,9 +625,9 @@
         "pill": "Learn",
         "title": "Analysing chromatic chords in modern songs",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=theory",
+        "href": "./?lab=study&subject=harmony&lesson=L905&lid=4.30",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Analysing a progression",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {

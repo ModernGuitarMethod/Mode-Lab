@@ -19,10 +19,10 @@
         "k": "learn",
         "pill": "Learn",
         "title": "What is a mode? Parent scales and the brightness ladder",
-        "say": "Tap Open Mode Lab: What is a mode? Parent scales an below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "say": "Tap Open Mode Lab: What is a mode? below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
         "href": "./?lab=mode&root=C&mode=Ionian&tempo=85",
         "lab": "mode",
-        "btn": "Open Mode Lab: What is a mode? Parent scales an",
+        "btn": "Open Mode Lab: What is a mode?",
         "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
       },
       {
@@ -535,9 +535,9 @@
         "pill": "Learn",
         "title": "Modal improvising: leaning on the colour note",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=theory",
+        "href": "./?lab=study&subject=th-improv&lesson=L805&lid=6.7",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Colour and expression",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -597,10 +597,10 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Comparing bright vs dark modes over one root",
-        "say": "Tap Open Mode Lab: Comparing bright vs dark modes o below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "say": "Tap Open Mode Lab: Bright vs dark modes below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
         "href": "./?lab=mode&root=A&mode=Dorian&tempo=90",
         "lab": "mode",
-        "btn": "Open Mode Lab: Comparing bright vs dark modes o",
+        "btn": "Open Mode Lab: Bright vs dark modes",
         "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
       },
       {

@@ -19,10 +19,10 @@
         "k": "learn",
         "pill": "Learn",
         "title": "7th arpeggios through the changes in one position",
-        "say": "Tap Open Mode Lab: 7th arpeggios through the change below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "say": "Tap Open Mode Lab: 7th arpeggios through the changes below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
         "href": "./?lab=mode&root=C&mode=Ionian&tempo=90",
         "lab": "mode",
-        "btn": "Open Mode Lab: 7th arpeggios through the change",
+        "btn": "Open Mode Lab: 7th arpeggios through the changes",
         "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
       },
       {
@@ -146,9 +146,9 @@
         "pill": "Learn",
         "title": "Learning a solo by ear: sing the phrase first",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=theory",
+        "href": "./?lab=study&subject=th-intervals&lesson=L706&lid=3.8",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Hearing intervals",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -217,9 +217,9 @@
         "pill": "Learn",
         "title": "Approach notes and enclosures into chord tones",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=theory",
+        "href": "./?lab=study&subject=harmony&lesson=L207&lid=4.23",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Passing and approach notes",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -280,9 +280,9 @@
         "pill": "Learn",
         "title": "Rhythm in improvisation: space and displacement",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=theory",
+        "href": "./?lab=study&subject=th-improv&lesson=L804&lid=6.5",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Motif, space and rhythm",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -343,9 +343,9 @@
         "pill": "Learn",
         "title": "3-over-4 rhythmic phrasing and tension",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=theory",
+        "href": "./?lab=study&subject=th-rhythm&lesson=L908&lid=2.35",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Polyrhythm",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -406,9 +406,9 @@
         "pill": "Learn",
         "title": "Motif development: turning one idea into a full solo",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=songwriting",
+        "href": "./?lab=study&subject=th-improv&lesson=L804&lid=6.5",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Motif, space and rhythm",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -599,9 +599,9 @@
         "pill": "Learn",
         "title": "Improviser's toolkit warm-up and check",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study",
+        "href": "./?lab=study&subject=th-improv&lesson=L801&lid=6.2",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: One scale, one groove",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {

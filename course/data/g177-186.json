@@ -17,9 +17,9 @@
         "pill": "Review",
         "title": "Quick skill warm-up",
         "say": "Tap Open Study Lab below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.",
-        "href": "./?lab=study",
+        "href": "./?lab=study&subject=th-improv&lesson=L801&lid=6.2",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: One scale, one groove",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -70,9 +70,9 @@
         "pill": "Learn",
         "title": "Melody craft: motifs, contour, and memorable hooks",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=songwriting",
+        "href": "./?lab=study&subject=sw-melody&lesson=L920&lid=8.17",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Motifs",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -134,9 +134,9 @@
         "pill": "Learn",
         "title": "Odd time part 1: grooving in 5/4 and 7/8",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=rhythm",
+        "href": "./?lab=study&subject=th-rhythm&lesson=L10&lid=2.33",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Odd & additive time signatures",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -197,9 +197,9 @@
         "pill": "Learn",
         "title": "Odd time part 2: hemiola and phrasing across the bar",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=rhythm",
+        "href": "./?lab=study&subject=th-rhythm&lesson=L907&lid=2.34",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Hemiola",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {

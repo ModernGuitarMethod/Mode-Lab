@@ -269,9 +269,9 @@
         "pill": "Review",
         "title": "Quick skill warm-up",
         "say": "Tap Open Study Lab below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.",
-        "href": "./?lab=study&subject=theory",
+        "href": "./?lab=study&subject=th-modes&lesson=L507&lid=5.7",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Modes make chords",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {

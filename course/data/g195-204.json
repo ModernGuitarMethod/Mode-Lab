@@ -82,10 +82,10 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Bebop scales and chromatic passing tones",
-        "say": "Tap Open Mode Lab: Bebop scales and chromatic passi below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
+        "say": "Tap Open Mode Lab: Bebop scales below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
         "href": "./?lab=mode&root=G&mode=Mixolydian&tempo=100",
         "lab": "mode",
-        "btn": "Open Mode Lab: Bebop scales and chromatic passi",
+        "btn": "Open Mode Lab: Bebop scales",
         "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next."
       },
       {
@@ -212,10 +212,10 @@
         "k": "learn",
         "pill": "Learn",
         "title": "Altered scale and diminished sounds on V7",
-        "say": "Tap Open Mode Lab: Altered scale and diminished sou below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return. You can also tap Open Chord Lab to explore the in-scale altered extensions (♭9, ♯9, ♭13) right inside G Altered.",
+        "say": "Tap Open Mode Lab: Altered scale & diminished sounds below to open Mode Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return. You can also tap Open Chord Lab to explore the in-scale altered extensions (♭9, ♯9, ♭13) right inside G Altered.",
         "href": "./?lab=mode&root=G&family=Melodic+Minor&mode=Altered&tempo=95",
         "lab": "mode",
-        "btn": "Open Mode Lab: Altered scale and diminished sou",
+        "btn": "Open Mode Lab: Altered scale & diminished sounds",
         "cue": "Press Play Scale in Mode Lab and play along slowly, then tap Done → Next.",
         "altHref": "./?lab=chord&root=G&family=Melodic+Minor&mode=Altered&dia=I&quality=7b5&vset=shell",
         "altBtn": "Open Chord Lab: G7alt & altered extensions",
@@ -346,9 +346,9 @@
         "pill": "Learn",
         "title": "Learning a jazz head by ear",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=theory",
+        "href": "./?lab=study&subject=th-intervals&lesson=L706&lid=3.8",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Hearing intervals",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -417,9 +417,9 @@
         "pill": "Learn",
         "title": "Polyrhythm and rhythmic displacement in solos",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=rhythm",
+        "href": "./?lab=study&subject=th-rhythm&lesson=L908&lid=2.35",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Polyrhythm",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -543,9 +543,9 @@
         "pill": "Learn",
         "title": "Improv Showcase 1 warm-up",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study",
+        "href": "./?lab=study&subject=th-improv&lesson=L802&lid=6.3",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Target the chord tones",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -603,9 +603,9 @@
         "pill": "Review",
         "title": "Quick skill warm-up",
         "say": "Tap Open Study Lab below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.",
-        "href": "./?lab=study",
+        "href": "./?lab=study&subject=th-improv&lesson=L802&lid=6.3",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Target the chord tones",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {

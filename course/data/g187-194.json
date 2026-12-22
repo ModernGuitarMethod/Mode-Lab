@@ -332,9 +332,9 @@
         "pill": "Review",
         "title": "Quick skill warm-up",
         "say": "Tap Open Study Lab below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.",
-        "href": "./?lab=study",
+        "href": "./?lab=study&subject=th-intervals&lesson=L706&lid=3.8",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Hearing intervals",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -382,9 +382,9 @@
         "pill": "Review",
         "title": "Quick skill warm-up",
         "say": "Tap Open Study Lab below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.",
-        "href": "./?lab=study",
+        "href": "./?lab=study&subject=fretboard&lesson=fretboard%3Acaged&lid=4.20",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: The CAGED system",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -432,9 +432,9 @@
         "pill": "Review",
         "title": "Quick skill warm-up",
         "say": "Tap Open Study Lab below for a two-minute refresher before your run-through, then tap Done → Next on the bottom bar.",
-        "href": "./?lab=study",
+        "href": "./?lab=study&subject=harmony&lesson=L20&lid=4.2",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Major & minor triads",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {

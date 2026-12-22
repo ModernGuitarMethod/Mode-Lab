@@ -20,9 +20,9 @@
         "pill": "Learn",
         "title": "Reading in 2nd and 5th position",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=notation",
+        "href": "./?lab=study&subject=notation&lesson=L724&lid=2.19",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Position markings",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -413,9 +413,9 @@
         "pill": "Learn",
         "title": "Rehearsal: building a tight 3-song set",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=technique",
+        "href": "./?lab=study&subject=technique&lesson=technique%3Apractice&lid=1.31",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Practice systems",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -526,9 +526,9 @@
         "pill": "Learn",
         "title": "Song forms: verse–chorus, bridge, and AABA",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=songwriting",
+        "href": "./?lab=study&subject=sw-structure&lesson=L403&lid=8.9",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Song forms",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
@@ -590,9 +590,9 @@
         "pill": "Learn",
         "title": "Lyric craft: show don't tell, rhyme, and perspective",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=songwriting",
+        "href": "./?lab=study&subject=sw-lyrics&lesson=L37&lid=8.11",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Show, don't tell",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {

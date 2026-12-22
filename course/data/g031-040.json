@@ -283,9 +283,9 @@
         "pill": "Learn",
         "title": "Acoustic and electric: pickups, amps, and tone",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=anatomy",
+        "href": "./?lab=study&subject=path&lesson=GK-10&lid=1.33",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Pickups",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {

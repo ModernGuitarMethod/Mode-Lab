@@ -493,9 +493,9 @@
         "pill": "Learn",
         "title": "Rehearsal skills: memory and recovering from slips",
         "say": "Tap Open Study Lab below to open Study Lab right to today's topic. Follow the on-screen guide, then tap Done → Next on the bottom bar to return.",
-        "href": "./?lab=study&subject=technique",
+        "href": "./?lab=study&subject=technique&lesson=technique%3Apractice&lid=1.31",
         "lab": "study",
-        "btn": "Open Study Lab",
+        "btn": "Open Study Lab: Practice systems",
         "cue": "Work through this short Study Lab topic, then tap Done → Next."
       },
       {
