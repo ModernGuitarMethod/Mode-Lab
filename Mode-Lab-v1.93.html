@@ -4146,6 +4146,32 @@ document.getElementById("tunerBtn").onclick=async()=>{
 document.getElementById("doneClose").onclick=()=>document.getElementById("doneOverlay").classList.remove("show");
 document.addEventListener("visibilitychange",()=>{ if(document.hidden){ if(isAssessing||isPracticing) stopListening(); }});
 
+/* landscape phones: shrink the engraved scale + tab so the whole scale fits the notation width */
+(function mlLandscapeNotationFit(){
+  var scheduled=false;
+  function phoneLand(){ return window.matchMedia && matchMedia("(orientation:landscape) and (max-height:500px)").matches; }
+  function fit(){
+    var wrap=document.querySelector("#scoreWrap .ml-at-wrap"); if(!wrap) return;
+    var ss=document.getElementById("scoreScroll"); if(!ss) return;
+    wrap.style.zoom="";
+    if(!phoneLand()) return;
+    var surf=wrap.querySelector(".at-surface"); if(!surf) return;
+    var nat=surf.getBoundingClientRect().width, avail=ss.clientWidth;
+    if(!(nat>0 && avail>0) || nat<=avail+0.5) return;
+    var z=Math.floor(avail/nat*1000)/1000;
+    wrap.style.zoom=String(z);
+    for(var i=0;i<3 && ss.scrollWidth>ss.clientWidth;i++){ z=Math.floor(z*ss.clientWidth/ss.scrollWidth*1000)/1000; wrap.style.zoom=String(z); }
+  }
+  function schedule(){ if(scheduled) return; scheduled=true; requestAnimationFrame(function(){ scheduled=false; try{ fit(); }catch(e){} }); }
+  var wrapEl=document.getElementById("scoreWrap");
+  if(wrapEl && window.MutationObserver) new MutationObserver(schedule).observe(wrapEl,{childList:true,subtree:true});
+  window.addEventListener("resize", schedule);
+  window.addEventListener("orientationchange", schedule);
+  var ssEl=document.getElementById("scoreScroll");
+  if(window.ResizeObserver && ssEl) new ResizeObserver(schedule).observe(ssEl);
+  schedule();
+})();
+
 rebuildAll();
 updateJamLink();
 })();
@@ -4943,6 +4969,29 @@ header .rail-center{top:50%!important}
   .card.layout > .col-controls, .card.layout > .col-play, .card.layout > .col-wide, .card.layout .col-stack{
     height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;flex:0 0 auto!important;min-width:0!important;
   }
+}
+
+/* landscape phones: the notation panel's grid-column 1 / -1 only covered the left column, so the
+   notation stopped halfway. Let the notation section grow to its content; the fit script shrinks the
+   engraved scale to the notation width. */
+@media (orientation:landscape) and (max-height:500px){
+  .col-wide .section{max-height:none !important;height:auto !important;overflow:visible !important}
+}
+/* narrower landscape phones (under 860px): stack every panel full width */
+@media (orientation:landscape) and (max-width:859px) and (max-height:500px){
+  .app > .card.layout > .how-row,
+  .app > .card.layout > .col-controls,
+  .app > .card.layout > .col-play,
+  .app > .card.layout > .col-wide{grid-column:1 / -1 !important;grid-row:auto !important}
+}
+/* wide landscape phones (860px and up): keep controls left and fretboard/tuner right side by side,
+   and span the notation panel across both columns underneath (1 / 3, since 1 / -1 stayed in column 1).
+   Column widths stay as they were before this fix. */
+@media (orientation:landscape) and (min-width:860px) and (max-height:500px){
+  .app > .card.layout > .how-row{grid-column:1 / 3 !important;grid-row:1 !important}
+  .app > .card.layout > .col-controls{grid-column:1 !important;grid-row:2 !important}
+  .app > .card.layout > .col-play{grid-column:2 !important;grid-row:2 !important}
+  .app > .card.layout > .col-wide{grid-column:1 / 3 !important;grid-row:3 !important}
 }
 </style>
 <style id="v171-tap">
